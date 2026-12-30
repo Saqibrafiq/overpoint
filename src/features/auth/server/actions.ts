@@ -1,25 +1,27 @@
 'use server';
 
-import { getLocale } from 'next-intl/server';
+import { hasLocale, type Locale } from 'next-intl';
 import { headers } from 'next/headers';
+import { routing } from '@/shared/i18n/routing';
 import { toActionResult } from '@/shared/lib/action-result';
 import { AppError } from '@/shared/lib/errors';
 import { toReturnPath } from '../domain/return-path';
-import { emailSchema, linkTokenSchema } from '../schemas';
+import { linkTokenSchema, signInSchema } from '../schemas';
 import { deleteMyAccount } from './account';
 import { endSession, redeemLink, sendLink } from './session';
 
 /** Emails a sign-in link that leads back to the page the user came from. */
-export async function requestLink(email: unknown, returnTo: unknown) {
+export async function requestLink(page: { locale: Locale; next: string }, email: unknown) {
   return toActionResult('auth', async () => {
-    const parsed = emailSchema.safeParse(email);
+    const parsed = signInSchema.safeParse({ email });
     const origin = (await headers()).get('origin');
     if (!parsed.success || !origin) throw new AppError('validation', 'validation');
 
-    const locale = await getLocale();
-    const page = new URL(`/${locale}/sign-in/confirm`, origin);
-    page.searchParams.set('next', toReturnPath(returnTo));
-    await sendLink({ email: parsed.data, locale, page: page.href });
+    // Actions can't read the language from the address, so the page sends it.
+    const locale = hasLocale(routing.locales, page.locale) ? page.locale : routing.defaultLocale;
+    const link = new URL(`/${locale}/sign-in/confirm`, origin);
+    link.searchParams.set('next', toReturnPath(page.next));
+    await sendLink({ ...parsed.data, locale, page: link.href });
   });
 }
 

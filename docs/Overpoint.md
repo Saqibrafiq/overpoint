@@ -1251,6 +1251,8 @@ Options considered:
 9. **Names reach the public only through `match_lineup()`**, which leaves out names without consent (FR-CL-04). Opposition players were never asked, so the public sees their initials.
 10. **The database guards the event log itself:** a trigger accepts an event only from the device with the lock, and only with the next sequence number. Nobody can change or delete events, the server included.
 11. **Taking over the lock** needs a device that has all synced events, but not the old device, whose battery may be flat (US-9).
+12. **Sign-in links open a page with a button.** Email scanners open every link they find, which would use up a link that signs in directly.
+13. **Users export and delete their own data through database functions** that only know the signed-in user, so the app needs no service-role key for it.
 
 ### Consequences
 

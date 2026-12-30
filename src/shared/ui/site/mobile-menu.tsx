@@ -1,6 +1,6 @@
 'use client';
 
-import { List, Menu as MenuIcon } from 'lucide-react';
+import { CircleUserRound, List, Menu as MenuIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { links } from '@/shared/config/links';
 import { Link } from '@/shared/i18n/navigation';
@@ -25,6 +25,12 @@ export function MobileMenu() {
           <Link href="/#matches">
             <List aria-hidden />
             {t('matches')}
+          </Link>
+        </MenuItem>
+        <MenuItem asChild>
+          <Link href="/account">
+            <CircleUserRound aria-hidden />
+            {t('account')}
           </Link>
         </MenuItem>
         <MenuItem asChild>

@@ -4,3 +4,7 @@ ignoredBuiltDependencies:
   - lefthook
   - sharp
   - unrs-resolver
+
+overrides:
+  # drizzle-kit brings an esbuild whose dev server answers any website (GHSA-67mh-4wv8-2f99).
+  '@esbuild-kit/core-utils>esbuild': ^0.25.12

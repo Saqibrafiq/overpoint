@@ -1,6 +1,6 @@
-import { execSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readEmail, readLocalSupabase } from '../../test/local-supabase';
 import { db } from './database';
 
 const cookies = new Map<string, string>();
@@ -13,20 +13,6 @@ vi.mock('next/headers', () => ({
         value ? cookies.set(name, value) : cookies.delete(name),
     }),
 }));
-const locale = vi.hoisted(() => ({ current: 'en' }));
-vi.mock('next-intl/server', () => ({ getLocale: () => Promise.resolve(locale.current) }));
-
-const mail = 'http://127.0.0.1:54324/api/v1';
-
-/** The newest email to this address, as the user gets it. */
-async function readEmail(address: string) {
-  const search = await fetch(`${mail}/search?query=${encodeURIComponent(`to:${address}`)}`);
-  const { messages } = (await search.json()) as { messages: { ID: string }[] };
-  const message = await fetch(`${mail}/message/${messages[0]?.ID ?? ''}`);
-  const { HTML } = (await message.json()) as { HTML: string };
-  const link = /href="([^"]+)"/.exec(HTML)?.[1]?.replaceAll('&amp;', '&') ?? '';
-  return { html: HTML, link: new URL(link) };
-}
 
 async function loadAuth() {
   const actions = await import('@/features/auth/server/actions');
@@ -36,29 +22,21 @@ async function loadAuth() {
 
 async function signIn(address: string) {
   const { requestLink, confirmLink } = await loadAuth();
-  expect(await requestLink(address, '/en/clubs?tab=1')).toEqual({ ok: true, data: undefined });
+  expect(await requestLink({ locale: 'en', next: '/en/clubs?tab=1' }, address)).toEqual({
+    ok: true,
+  });
   const { link } = await readEmail(address);
   const token = link.searchParams.get('token');
   return { link, token, result: await confirmLink(token) };
 }
 
 beforeAll(() => {
-  const status = execSync('pnpm exec supabase status -o json', {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'ignore'],
-  });
-  const { API_URL, ANON_KEY } = JSON.parse(status.slice(status.indexOf('{'))) as Record<
-    string,
-    string
-  >;
-  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', API_URL);
-  vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', ANON_KEY);
+  for (const [name, value] of Object.entries(readLocalSupabase())) vi.stubEnv(name, value);
 }, 30_000);
 
 let address: string;
 beforeEach(() => {
   cookies.clear();
-  locale.current = 'en';
   address = `${randomUUID()}@example.com`;
   return async () => {
     await db`delete from auth.users where email = ${address}`;
@@ -82,9 +60,8 @@ describe('sign-in', () => {
   });
 
   it('writes in German to people who use the app in German', async () => {
-    locale.current = 'de';
     const { requestLink } = await loadAuth();
-    await requestLink(address, '/de');
+    await requestLink({ locale: 'de', next: '/de' }, address);
     const { html, link } = await readEmail(address);
     expect(html).toContain('Bei Overpoint anmelden');
     expect(link.pathname).toBe('/de/sign-in/confirm');
@@ -92,7 +69,7 @@ describe('sign-in', () => {
 
   it.each(['', 'nobody', undefined])('refuses %s as an address', async (value) => {
     const { requestLink } = await loadAuth();
-    expect(await requestLink(value, '/')).toMatchObject({
+    expect(await requestLink({ locale: 'en', next: '/' }, value)).toMatchObject({
       ok: false,
       error: { kind: 'validation' },
     });

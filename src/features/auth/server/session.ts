@@ -32,6 +32,13 @@ export async function redeemLink(token: string) {
   if (error) throw toSignInError(error);
 }
 
+/** The email address of the signed-in user, or undefined for visitors. */
+export async function readEmail() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  return data?.claims.email;
+}
+
 export async function endSession() {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: 'local' });
