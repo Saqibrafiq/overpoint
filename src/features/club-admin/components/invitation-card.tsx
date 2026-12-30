@@ -8,7 +8,7 @@ import { useAction } from '@/shared/lib/use-action';
 import { Button } from '@/shared/ui/button';
 import { FieldError } from '@/shared/ui/feedback/field-error';
 import { StepCard } from '@/shared/ui/step-card';
-import type { Role } from '../schemas';
+import type { Role } from '@/shared/lib/schemas';
 
 interface InvitationCardProps {
   offer: { clubName: string; role: Role; isForMe: boolean; isSignedIn: boolean };

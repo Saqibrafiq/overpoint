@@ -3,7 +3,7 @@ import { AppError } from '@/shared/lib/errors';
 import { toDatabaseError } from '@/shared/lib/supabase/errors';
 import { signedInClient } from '@/shared/lib/supabase/signed-in';
 import type { PlayerProfile } from '../schemas';
-import { expectChange, type AdminClient } from './access';
+import { expectChange, type ClubClient } from '@/shared/lib/supabase/club-access';
 
 type Table = 'teams' | 'players';
 
@@ -18,7 +18,7 @@ const toPlayerRow = (player: PlayerProfile) => ({
 
 type Row = { name: string } | (ReturnType<typeof toPlayerRow> & { adult_confirmed?: true });
 
-async function insert({ supabase, clubId }: AdminClient, table: Table, row: Row) {
+async function insert({ supabase, clubId }: ClubClient, table: Table, row: Row) {
   return supabase
     .from(table)
     .insert({ ...row, club_id: clubId })
@@ -26,18 +26,18 @@ async function insert({ supabase, clubId }: AdminClient, table: Table, row: Row)
 }
 
 async function update(
-  { supabase, clubId }: AdminClient,
+  { supabase, clubId }: ClubClient,
   { table, id }: { table: Table; id: string },
   row: Row | { archived_at: string | null },
 ) {
   return supabase.from(table).update(row).match({ id, club_id: clubId }).select('id');
 }
 
-export async function addTeam(admin: AdminClient, name: string) {
+export async function addTeam(admin: ClubClient, name: string) {
   expectChange(await insert(admin, 'teams', { name }));
 }
 
-export async function renameTeam(admin: AdminClient, id: string, name: string) {
+export async function renameTeam(admin: ClubClient, id: string, name: string) {
   expectChange(await update(admin, { table: 'teams', id }, { name }));
 }
 
@@ -49,17 +49,17 @@ function expectPlayer(answer: PlayerAnswer) {
   expectChange(answer);
 }
 
-export async function addPlayer(admin: AdminClient, player: PlayerProfile) {
+export async function addPlayer(admin: ClubClient, player: PlayerProfile) {
   expectPlayer(await insert(admin, 'players', { ...toPlayerRow(player), adult_confirmed: true }));
 }
 
-export async function updatePlayer(admin: AdminClient, id: string, player: PlayerProfile) {
+export async function updatePlayer(admin: ClubClient, id: string, player: PlayerProfile) {
   expectPlayer(await update(admin, { table: 'players', id }, toPlayerRow(player)));
 }
 
 /** Old matches refer to teams and players, so they are archived and never deleted. */
 export async function setArchived(
-  admin: AdminClient,
+  admin: ClubClient,
   row: { table: Table; id: string },
   isArchived: boolean,
 ) {

@@ -10,6 +10,7 @@
     "otherAddress": "Diese Einladung ging an eine andere E-Mail-Adresse. Melde dich mit dieser an.",
     "alreadyMember": "Diese Person ist schon im Verein. Ihre Rolle kannst du in der Mitgliederliste ändern.",
     "memberTaken": "Dieses Mitglied ist schon mit einem anderen Spieler verknüpft.",
+    "matchStarted": "Das Spiel hat schon begonnen, deshalb lässt sich das nicht mehr ändern.",
     "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.",
     "rateLimited": "Du hast das Limit vorerst erreicht. Versuche es später noch einmal.",
     "unavailable": "Dieser Dienst antwortet gerade nicht. Versuche es gleich noch einmal.",

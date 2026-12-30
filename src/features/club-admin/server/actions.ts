@@ -2,17 +2,16 @@
 
 import { z } from 'zod';
 import { toActionResult } from '@/shared/lib/action-result';
+import { idSchema, roleSchema } from '@/shared/lib/schemas';
 import {
   clubSchema,
-  idSchema,
   invitationSchema,
   invitationTokenSchema,
   newPlayerSchema,
   playerSchema,
-  roleSchema,
   teamSchema,
 } from '../schemas';
-import { adminClient, parseInput, type AdminClient } from './access';
+import { clubClient, parseInput, type ClubClient } from '@/shared/lib/supabase/club-access';
 import * as clubs from './club';
 import * as invitations from './invitations';
 import * as members from './members';
@@ -20,8 +19,8 @@ import * as squad from './squad';
 
 const run = <Data>(action: () => Promise<Data>) => toActionResult('club-admin', action);
 
-const runAsAdmin = <Data>(clubId: unknown, action: (admin: AdminClient) => Promise<Data>) =>
-  run(async () => action(await adminClient(clubId)));
+const runAsAdmin = <Data>(clubId: unknown, action: (admin: ClubClient) => Promise<Data>) =>
+  run(async () => action(await clubClient(clubId, 'admin')));
 
 export async function saveClub(clubId: string, club: unknown) {
   return runAsAdmin(clubId, (admin) => clubs.updateClub(admin, parseInput(clubSchema, club)));

@@ -1,7 +1,7 @@
 import type { ClubProfile } from '../schemas';
-import { expectChange, type AdminClient } from './access';
+import { expectChange, type ClubClient } from '@/shared/lib/supabase/club-access';
 
-export async function updateClub({ supabase, clubId }: AdminClient, club: ClubProfile) {
+export async function updateClub({ supabase, clubId }: ClubClient, club: ClubProfile) {
   expectChange(
     await supabase
       .from('clubs')

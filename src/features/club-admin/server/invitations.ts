@@ -4,11 +4,12 @@ import { AppError } from '@/shared/lib/errors';
 import { toDatabaseError } from '@/shared/lib/supabase/errors';
 import { createClient } from '@/shared/lib/supabase/server';
 import { signedInClient } from '@/shared/lib/supabase/signed-in';
-import { idSchema, roleSchema, type Invitation } from '../schemas';
-import { expectChange, readRows, type AdminClient } from './access';
+import { idSchema, roleSchema } from '@/shared/lib/schemas';
+import type { Invitation } from '../schemas';
+import { expectChange, readRows, type ClubClient } from '@/shared/lib/supabase/club-access';
 import { readMembers } from './members';
 
-async function revokeWhere({ supabase, clubId }: AdminClient, filter: Record<string, string>) {
+async function revokeWhere({ supabase, clubId }: ClubClient, filter: Record<string, string>) {
   return supabase
     .from('invitations')
     .update({ revoked_at: new Date().toISOString() })
@@ -22,7 +23,7 @@ async function revokeWhere({ supabase, clubId }: AdminClient, filter: Record<str
  * Invites someone and returns the token for their link. It can't be read again, because only its
  * hash is stored. A second invitation to the same address replaces the first.
  */
-export async function createInvitation(admin: AdminClient, { email, role }: Invitation) {
+export async function createInvitation(admin: ClubClient, { email, role }: Invitation) {
   const members = await readMembers(admin);
   if (members.some((member) => member.email === email)) {
     throw new AppError('conflict', 'alreadyMember');
@@ -40,7 +41,7 @@ export async function createInvitation(admin: AdminClient, { email, role }: Invi
   return token;
 }
 
-export async function revokeInvitation(admin: AdminClient, id: string) {
+export async function revokeInvitation(admin: ClubClient, id: string) {
   expectChange(await revokeWhere(admin, { id }));
 }
 
@@ -51,7 +52,7 @@ const invitationRow = z
 export type OpenInvitation = z.infer<typeof invitationRow>;
 
 /** Open invitations, expired ones included, so that an admin can send them again. */
-export async function readInvitations({ supabase, clubId }: AdminClient) {
+export async function readInvitations({ supabase, clubId }: ClubClient) {
   const answer = await supabase
     .from('invitations')
     .select('id, email, role, expiresAt:expires_at')

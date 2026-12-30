@@ -1,9 +1,9 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { z } from 'zod';
-import { AppError } from '@/shared/lib/errors';
-import { toDatabaseError } from '@/shared/lib/supabase/errors';
-import { signedInClient } from '@/shared/lib/supabase/signed-in';
-import { idSchema } from '../schemas';
+import { AppError } from '../errors';
+import { idSchema, type Role, roleSchema } from '../schemas';
+import { toDatabaseError } from './errors';
+import { signedInClient } from './signed-in';
 
 /** Reads what someone sent. The database checks the rules once more. */
 export function parseInput<Schema extends z.ZodType>(schema: Schema, input: unknown) {
@@ -12,20 +12,25 @@ export function parseInput<Schema extends z.ZodType>(schema: Schema, input: unkn
   return parsed.data;
 }
 
-/** The database for an admin of this club. Row-level security is the final guard (ADR-0007). */
-export async function adminClient(club: unknown) {
+/**
+ * The database for someone who has this role in the club, or a stronger one. Row-level security is
+ * the final guard (ADR-0007).
+ */
+export async function clubClient(club: unknown, weakestRole: Role) {
   const clubId = parseInput(idSchema, club);
+  const roles = roleSchema.options.slice(0, roleSchema.options.indexOf(weakestRole) + 1);
   const { supabase, userId } = await signedInClient();
   const { data, error } = await supabase
     .from('memberships')
     .select('role')
-    .match({ club_id: clubId, user_id: userId, role: 'admin' });
+    .match({ club_id: clubId, user_id: userId })
+    .in('role', roles);
   if (error) throw toDatabaseError(error);
   if (data.length === 0) throw new AppError('forbidden', 'notAllowed');
   return { supabase, clubId };
 }
 
-export type AdminClient = Awaited<ReturnType<typeof adminClient>>;
+export type ClubClient = Awaited<ReturnType<typeof clubClient>>;
 
 interface Answer {
   data: unknown;

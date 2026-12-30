@@ -36,6 +36,13 @@
       "when": 1798655975403,
       "tag": "0004_add_invitation_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798660012813,
+      "tag": "0005_add_match_setup",
+      "breakpoints": true
     }
   ]
 }

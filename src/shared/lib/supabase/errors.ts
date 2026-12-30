@@ -4,6 +4,8 @@ import { AppError } from '../errors';
 /** The rules in the migrations say with a hint which one was broken. */
 const brokenRules: Record<string, () => AppError> = {
   'last-admin': () => new AppError('conflict', 'lastAdmin'),
+  'match-started': () => new AppError('conflict', 'matchStarted'),
+  match: () => new AppError('not-found', 'notFound'),
   invitation: () => new AppError('not-found', 'invitationExpired'),
   'other-address': () => new AppError('forbidden', 'otherAddress'),
 };

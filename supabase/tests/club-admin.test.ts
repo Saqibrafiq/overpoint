@@ -1,41 +1,18 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { readEmail } from '../../test/local-supabase';
-import { cookies, useLocalSupabase } from './browser';
+import { continueAs, done, failed, type Person, signUp, useLocalSupabase } from './browser';
 import { db } from './database';
 
 vi.mock('next/headers', async () => (await import('./browser')).nextHeaders);
 
 const load = async () => ({
-  ...(await import('@/features/club-admin/server/access')),
+  ...(await import('@/shared/lib/supabase/club-access')),
   ...(await import('@/features/club-admin/server/members')),
   ...(await import('@/features/club-admin/server/invitations')),
   ...(await import('@/features/club-admin/server/read-club')),
   // Last, because some actions are named after the function they call.
   ...(await import('@/features/club-admin/server/actions')),
 });
-
-interface Person {
-  id: string;
-  email: string;
-  session: [string, string][];
-}
-
-async function signUp(): Promise<Person> {
-  const { requestLink, confirmLink } = await import('@/features/auth/server/actions');
-  const email = `${randomUUID()}@example.com`;
-  cookies.clear();
-  await requestLink({ locale: 'en', next: '/en' }, email);
-  const { link } = await readEmail(email);
-  expect(await confirmLink(link.searchParams.get('token'))).toMatchObject({ ok: true });
-  const [user] = await db<{ id: string }[]>`select id from auth.users where email = ${email}`;
-  return { id: user?.id ?? '', email, session: [...cookies] };
-}
-
-function continueAs(person: Person | null) {
-  cookies.clear();
-  for (const [name, value] of person?.session ?? []) cookies.set(name, value);
-}
 
 let admin: Person;
 let guest: Person;
@@ -58,8 +35,6 @@ afterAll(async () => {
   await db`delete from auth.users where id in ${db([admin.id, guest.id])}`;
 });
 
-const done = { ok: true };
-const failed = (kind: string, messageKey: string) => ({ ok: false, error: { kind, messageKey } });
 const forbidden = failed('forbidden', 'notAllowed');
 const notFound = failed('not-found', 'notFound');
 
@@ -164,7 +139,7 @@ describe('invitations', () => {
     const first = await actions.invite(club, invitation);
     const second = await actions.invite(club, { ...invitation, role: 'scorer' });
     if (!first.ok || !second.ok) throw new Error('The invitation was not created');
-    const open = await actions.readInvitations(await actions.adminClient(club));
+    const open = await actions.readInvitations(await actions.clubClient(club, 'admin'));
     expect(open).toMatchObject([{ email: guest.email, role: 'scorer' }]);
 
     continueAs(null);
@@ -193,7 +168,7 @@ describe('invitations', () => {
     continueAs(admin);
     expect(await actions.invite(club, invitation)).toEqual(failed('conflict', 'alreadyMember'));
     expect(await actions.saveRole(club, guest.id, 'admin')).toMatchObject(done);
-    const members = await actions.readMembers(await actions.adminClient(club));
+    const members = await actions.readMembers(await actions.clubClient(club, 'admin'));
     expect(members.map(({ email, role }) => [email, role]).sort()).toEqual(
       [admin, guest].map(({ email }) => [email, 'admin']).sort(),
     );
@@ -203,7 +178,7 @@ describe('invitations', () => {
   });
 
   it('can be withdrawn once, and are only for the invited address', async () => {
-    const { invite, revokeInvitation, readInvitations, adminClient, acceptInvitation } =
+    const { invite, revokeInvitation, readInvitations, clubClient, acceptInvitation } =
       await load();
     continueAs(admin);
     const sent = await invite(club, { email: 'someone@example.com', role: 'member' });
@@ -213,7 +188,7 @@ describe('invitations', () => {
     expect(await acceptInvitation(sent.data)).toEqual(failed('forbidden', 'otherAddress'));
 
     continueAs(admin);
-    const [open] = await readInvitations(await adminClient(club));
+    const [open] = await readInvitations(await clubClient(club, 'admin'));
     expect(await revokeInvitation(club, open?.id ?? '')).toMatchObject(done);
     expect(await revokeInvitation(club, open?.id ?? '')).toEqual(notFound);
   });
