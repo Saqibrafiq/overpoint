@@ -4,16 +4,6 @@
   "count": "{count, plural, one {# Ergebnis} other {# Ergebnisse}}",
   "women": "Frauen",
   "didNotBat": "Nicht gebattet",
-  "outcome": {
-    "runs": "{team} gewann mit {margin, plural, one {# Run} other {# Runs}} Vorsprung",
-    "wickets": "{team} gewann mit {margin, plural, one {# Wicket} other {# Wickets}} Vorsprung",
-    "awarded": "{team} gewann, Spiel zugesprochen",
-    "tie": "Unentschieden",
-    "super-over": "Unentschieden · {team} gewann das Super Over",
-    "bowl-out": "Unentschieden · {team} gewann das Bowl-out",
-    "noResult": "Kein Ergebnis",
-    "rainRule": "{result} (D/L)"
-  },
   "tags": {
     "superOver": "Entschieden im Super Over",
     "oneRun": "Entschieden mit dem letzten Ball",
@@ -80,9 +70,5 @@
     "title": "Die Spielliste wurde nicht geladen",
     "description": "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal."
   },
-  "loading": "Spiele werden geladen",
-  "detail": {
-    "back": "Alle Spiele",
-    "title": "{first} gegen {second}"
-  }
+  "loading": "Spiele werden geladen"
 }

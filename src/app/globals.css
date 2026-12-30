@@ -209,6 +209,20 @@
     radial-gradient(circle at bottom right, var(--team-a-subtle), transparent 45%);
 }
 
+/* A match card turns into the scoreboard of its page. */
+::view-transition-group(.morph) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @utility focus-ring {
   @apply outline-2 outline-offset-2 outline-transparent focus-visible:outline-focus;
 }
@@ -221,6 +235,13 @@
   body {
     background: var(--canvas);
     color: var(--fg);
+  }
+
+  /* Keeps focused elements visible above a bar at the bottom of small screens. */
+  @media (width < 64rem) {
+    html:has([data-bottom-bar]) {
+      scroll-padding-bottom: 11rem;
+    }
   }
 
   h1,

@@ -1,0 +1,44 @@
+{
+  "title": "{first} gegen {second}",
+  "outcome": {
+    "runs": "{team} gewann mit {margin, plural, one {# Run} other {# Runs}} Vorsprung",
+    "wickets": "{team} gewann mit {margin, plural, one {# Wicket} other {# Wickets}} Vorsprung",
+    "awarded": "{team} gewann, Spiel zugesprochen",
+    "tie": "Unentschieden",
+    "super-over": "Unentschieden · {team} gewann das Super Over",
+    "bowl-out": "Unentschieden · {team} gewann das Bowl-out",
+    "noResult": "Kein Ergebnis",
+    "rainRule": "{result} (D/L)"
+  },
+  "dismissals": {
+    "bowled": "b {bowler}",
+    "caught": "c {fielder} b {bowler}",
+    "caught and bowled": "c & b {bowler}",
+    "lbw": "lbw b {bowler}",
+    "stumped": "st {fielder} b {bowler}",
+    "hit wicket": "hit wicket b {bowler}",
+    "run out": "run out ({fielder})",
+    "obstructing the field": "Behinderung der Feldspieler",
+    "handled the ball": "Ball mit der Hand berührt",
+    "hit the ball twice": "Ball zweimal geschlagen",
+    "timed out": "zu spät am Pitch",
+    "retired out": "ausgeschieden (out)",
+    "retired hurt": "verletzt ausgeschieden",
+    "retired not out": "ausgeschieden (not out)"
+  },
+  "runOutByUnknown": "run out",
+  "substitute": "Ersatz",
+  "ball": {
+    "none": "kein Run",
+    "runs": "{count, plural, one {# Run} other {# Runs}}",
+    "four": "Four",
+    "six": "Six",
+    "wides": "{count, plural, one {# Wide} other {# Wides}}",
+    "noBalls": "No-Ball",
+    "byes": "{count, plural, one {# Bye} other {# Byes}}",
+    "legByes": "{count, plural, one {# Leg Bye} other {# Leg Byes}}",
+    "penalty": "{count, plural, one {# Strafrun} other {# Strafruns}}",
+    "dismissal": "{player} {how}",
+    "description": "{bowler} zu {batter}, {outcome}"
+  }
+}

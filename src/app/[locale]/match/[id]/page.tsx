@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { getFeaturedMatches, getMatch, MatchHeader } from '@/features/match-browser';
+import { getFeaturedMatches, getMatch } from '@/features/match-browser';
+import { loadMatch, MatchReplay } from '@/features/replay';
 
 /** Finishes the page before answering, so that an unknown match gets the status 404. */
 export const ensureStatic = 'navigation';
@@ -24,15 +25,16 @@ async function findMatch({ params }: MatchPageProps) {
 
 export async function generateMetadata(props: MatchPageProps): Promise<Metadata> {
   const { teams } = await findMatch(props);
-  const t = await getTranslations('matches.detail');
+  const t = await getTranslations('cricket');
   return { title: `${t('title', { first: teams[0], second: teams[1] })} · Overpoint` };
 }
 
 export default async function MatchPage(props: MatchPageProps) {
-  const match = await findMatch(props);
+  const { id } = await findMatch(props);
+  const match = await loadMatch(id);
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:px-6 md:py-10">
-      <MatchHeader match={match} />
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-6 md:gap-6 md:px-6 md:pt-10 lg:pb-16">
+      <MatchReplay match={match} />
     </main>
   );
 }

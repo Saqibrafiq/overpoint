@@ -1,0 +1,133 @@
+{
+  "breadcrumbs": "Breadcrumbs",
+  "matches": "Matches",
+  "back": "Back to all matches",
+  "format": "{format} · {overs} overs",
+  "share": {
+    "label": "Share",
+    "copied": "Link copied",
+    "copiedHint": "It opens the match at this ball.",
+    "failed": "The link couldn’t be copied",
+    "failedHint": "Copy it from the address bar instead."
+  },
+  "shortcuts": {
+    "label": "Keyboard shortcuts",
+    "hint": "They work anywhere on this page, except while a menu or text field is in use.",
+    "play": "Play or pause",
+    "ball": "One ball back or forward",
+    "over": "One over back or forward",
+    "space": "Space",
+    "shift": "Shift"
+  },
+  "innings": {
+    "name": "{number, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} innings",
+    "short": "{number, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+    "superOverShort": "{number, plural, =1 {SO} other {SO #}}",
+    "superOver": "{number, plural, =1 {Super over} other {Super over #}}",
+    "choose": "Innings",
+    "option": "{innings} · {team}"
+  },
+  "board": {
+    "label": "Scoreboard",
+    "batting": "Batting",
+    "yetToBat": "Yet to bat",
+    "overs": "{overs} ov",
+    "rate": "RR {rate}",
+    "need": "Need",
+    "fromBalls": "from {count, plural, one {# ball} other {# balls}}",
+    "requiredRate": "Req. rate",
+    "perOver": "per over",
+    "runRate": "Run rate",
+    "ballsLeft": "Balls left",
+    "inInnings": "in this innings",
+    "partnership": "Partnership",
+    "partnershipDetail": "off {balls} · {wicket, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} wkt",
+    "target": "Target",
+    "innings": "Innings break",
+    "unknownTarget": "The target changed after rain",
+    "result": "Result",
+    "tied": "Scores level",
+    "tiedDetail": "A super over decides the match"
+  },
+  "player": {
+    "label": "Replay controls",
+    "previous": "Previous ball",
+    "next": "Next ball",
+    "play": "Play",
+    "pause": "Pause",
+    "position": "Position in the match",
+    "place": "{innings} · {overs} / {maxOvers}",
+    "before": "{innings}, before the first ball",
+    "speed": "Speed",
+    "end": "End of the match"
+  },
+  "announce": {
+    "ball": "{label}: {ball}. {score}",
+    "over": "End of over {number}: {team} {score}",
+    "innings": "End of the innings: {team} {score}"
+  },
+  "balls": {
+    "title": "Ball by ball",
+    "bowling": "{player} bowling",
+    "onStrike": "{player} on strike",
+    "over": "Over {number}",
+    "soFar": "{count, plural, one {# run} other {# runs}} so far",
+    "runs": "{count, plural, one {# run} other {# runs}}",
+    "wickets": "{count, plural, one {# wkt} other {# wkts}}",
+    "jump": "{label}, {ball}",
+    "showAll": "Show all {count} overs",
+    "showFewer": "Show fewer overs"
+  },
+  "scorecard": {
+    "title": "Scorecard",
+    "batting": "Batting",
+    "bowling": "Bowling",
+    "partnerships": "Partnerships",
+    "batter": "Batter",
+    "bowler": "Bowler",
+    "pair": "Pair",
+    "onStrike": "on strike",
+    "notOut": "not out",
+    "totals": "Extras {extras} · Total {score} ({overs})",
+    "empty": "Nothing yet: the first ball is still to come.",
+    "columns": {
+      "runs": {
+        "short": "R",
+        "long": "Runs"
+      },
+      "balls": {
+        "short": "B",
+        "long": "Balls"
+      },
+      "fours": {
+        "short": "4s",
+        "long": "Fours"
+      },
+      "strikeRate": {
+        "short": "SR",
+        "long": "Strike rate"
+      },
+      "overs": {
+        "short": "O",
+        "long": "Overs"
+      },
+      "maidens": {
+        "short": "M",
+        "long": "Maidens"
+      },
+      "wickets": {
+        "short": "W",
+        "long": "Wickets"
+      },
+      "economy": {
+        "short": "Econ",
+        "long": "Runs per over"
+      }
+    }
+  },
+  "loading": "Loading the replay",
+  "failed": {
+    "title": "The replay couldn’t be loaded",
+    "description": "Something went wrong with this match. Try again in a moment."
+  }
+}

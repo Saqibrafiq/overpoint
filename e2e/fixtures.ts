@@ -1,5 +1,23 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect, type Locator } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
+
+/** Waits for updates and fades to finish: a half-faded text has too little contrast. */
+async function waitUntilSettled(page: Page) {
+  await expect(page.locator('[aria-busy=true]:visible')).toHaveCount(0);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter(
+              ({ playState, effect }) =>
+                playState === 'running' && effect?.getComputedTiming().endTime !== Infinity,
+            ).length,
+      ),
+    )
+    .toBe(0);
+}
 
 /**
  * Use this `test` in every spec. After each passing test it scans the final page with axe
@@ -13,6 +31,7 @@ export const test = base.extend<{ axeCheck: undefined }>({
 
       // Next.js swaps the title for a moment during a navigation. It must always come back.
       await expect(page).toHaveTitle(/\S/);
+      await waitUntilSettled(page);
       const { violations } = await new AxeBuilder({ page }).analyze();
       const summary = violations.map(({ id, help, nodes }) => ({
         id,

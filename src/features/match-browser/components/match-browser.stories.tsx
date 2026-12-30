@@ -5,7 +5,6 @@ import { Hero } from './hero';
 import { ListError } from './list-error';
 import { ListSkeleton } from './list-skeleton';
 import { MatchCard } from './match-card';
-import { MatchHeader } from './match-header';
 import { MatchList } from './match-list';
 
 const meta = {
@@ -34,7 +33,6 @@ export const FeaturedCard: Story = {
     </div>
   ),
 };
-export const Header: Story = { render: () => <MatchHeader match={summary()} /> };
 export const List: Story = {
   render: () => (
     <NuqsTestingAdapter searchParams="?format=T20">

@@ -1,28 +1,36 @@
 import deCommon from './de/common.json';
+import deCricket from './de/cricket.json';
 import deErrors from './de/errors.json';
 import deFeedback from './de/feedback.json';
 import deHome from './de/home.json';
 import deMatches from './de/matches.json';
+import deReplay from './de/replay.json';
 import enCommon from './en/common.json';
+import enCricket from './en/cricket.json';
 import enErrors from './en/errors.json';
 import enFeedback from './en/feedback.json';
 import enHome from './en/home.json';
 import enMatches from './en/matches.json';
+import enReplay from './en/replay.json';
 
 /** One file per feature and locale. English defines the message types. */
 const en = {
   common: enCommon,
+  cricket: enCricket,
   errors: enErrors,
   feedback: enFeedback,
   home: enHome,
   matches: enMatches,
+  replay: enReplay,
 };
 const de = {
   common: deCommon,
+  cricket: deCricket,
   errors: deErrors,
   feedback: deFeedback,
   home: deHome,
   matches: deMatches,
+  replay: deReplay,
 } satisfies typeof en;
 
 export const messages = { en, de };
