@@ -43,6 +43,13 @@
       "when": 1798660012813,
       "tag": "0005_add_match_setup",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798668078052,
+      "tag": "0006_add_scoring_start",
+      "breakpoints": true
     }
   ]
 }

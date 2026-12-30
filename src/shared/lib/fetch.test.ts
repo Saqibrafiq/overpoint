@@ -56,7 +56,10 @@ describe('fetchJson', () => {
   it.each([
     [404, 'not-found'],
     [429, 'rate-limited'],
-    [400, 'unexpected'],
+    [400, 'validation'],
+    [401, 'unauthorized'],
+    [403, 'forbidden'],
+    [418, 'unexpected'],
   ])('maps status %i to %s without retrying', async (code, kind) => {
     const requests = respondWith(status(code));
 

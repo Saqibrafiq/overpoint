@@ -7,12 +7,17 @@ interface FetchOptions {
   /** Extra attempts after the first one, for retryable errors only. */
   retries?: number;
   signal?: AbortSignal;
+  /** Sent as JSON. Only for requests that can be repeated without harm. */
+  body?: object;
 }
 
 const firstDelayMs = 300;
 
 function fromStatus(status: number) {
   const options = { context: { status: String(status) } };
+  if (status === 400) return new AppError('validation', 'validation', options);
+  if (status === 401) return new AppError('unauthorized', 'signInFirst', options);
+  if (status === 403) return new AppError('forbidden', 'notAllowed', options);
   if (status === 404) return new AppError('not-found', 'notFound', options);
   if (status === 429) return new AppError('rate-limited', 'rateLimited', options);
   if (status >= 500)
@@ -20,10 +25,16 @@ function fromStatus(status: number) {
   return new AppError('unexpected', 'unexpected', options);
 }
 
-async function request(url: string, signal: AbortSignal): Promise<Result<unknown, AppError>> {
+const sending = (body: object): RequestInit => ({
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
+
+async function request(url: string, init: RequestInit): Promise<Result<unknown, AppError>> {
   let body: string;
   try {
-    const response = await fetch(url, { signal });
+    const response = await fetch(url, init);
     if (!response.ok) return err(fromStatus(response.status));
     body = await response.text();
   } catch (cause) {
@@ -36,6 +47,9 @@ async function request(url: string, signal: AbortSignal): Promise<Result<unknown
     return err(new AppError('unexpected', 'unexpected', { cause }));
   }
 }
+
+const mayRetry = ({ options }: AppError, signal?: AbortSignal) =>
+  options.retryable === true && !signal?.aborted;
 
 function withTimeout(signal: AbortSignal | undefined, ms: number) {
   const timeout = AbortSignal.timeout(ms);
@@ -52,17 +66,20 @@ function validate<T>(value: unknown, schema: z.ZodType<T>): Result<T, AppError> 
   return err(new AppError('unexpected', 'unexpected', { cause: parsed.error }));
 }
 
-/** Loads JSON and validates it. Features use this instead of `fetch`. */
+/** Loads JSON, or sends some first, and validates the answer. Features use this instead of `fetch`. */
 export async function fetchJson<T>(
   url: string,
   schema: z.ZodType<T>,
-  { timeoutMs = 8000, retries = 3, signal }: FetchOptions = {},
+  { timeoutMs = 8000, retries = 3, signal, body }: FetchOptions = {},
 ): Promise<Result<T, AppError>> {
   for (let attempt = 0; ; attempt += 1) {
-    const response = await request(url, withTimeout(signal, timeoutMs));
+    const response = await request(url, {
+      ...(body && sending(body)),
+      signal: withTimeout(signal, timeoutMs),
+    });
 
     if (response.ok) return validate(response.value, schema);
-    if (!response.error.options.retryable || attempt >= retries || signal?.aborted) return response;
+    if (attempt >= retries || !mayRetry(response.error, signal)) return response;
 
     await wait(firstDelayMs * 2 ** attempt);
   }

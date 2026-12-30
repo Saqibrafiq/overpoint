@@ -7,6 +7,7 @@ export type ErrorKind =
   | 'forbidden' // signed in, but the role or club doesn't allow it
   | 'conflict' // the current state doesn't allow it, e.g. a club's last admin leaves
   | 'network' // offline, timeout, failed fetch
+  | 'sync' // events could not be synced after retries
   | 'rate-limited' // AI report limit reached
   | 'unavailable' // AI provider or other dependency down
   | 'worker' // Web Worker or ONNX runtime failed
