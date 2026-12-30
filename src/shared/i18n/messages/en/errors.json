@@ -10,6 +10,7 @@
     "otherAddress": "This invitation was sent to another email address. Sign in with that one.",
     "alreadyMember": "This person is already in the club. You can change their role in the list of members.",
     "memberTaken": "This member is already linked to another player.",
+    "matchStarted": "The match has already started, so this can’t change any more.",
     "network": "We couldn’t reach the server. Check your connection and try again.",
     "rateLimited": "You’ve reached the limit for now. Try again later.",
     "unavailable": "This service isn’t responding right now. Try again in a moment.",

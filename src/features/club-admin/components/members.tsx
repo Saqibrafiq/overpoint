@@ -11,7 +11,7 @@ import { Button } from '@/shared/ui/button';
 import { FieldError } from '@/shared/ui/feedback/field-error';
 import { notify } from '@/shared/ui/feedback/notify';
 import { useClubAction } from '../hooks/use-club-action';
-import { roleSchema } from '../schemas';
+import { roleSchema } from '@/shared/lib/schemas';
 import type { Member } from '../server/members';
 import { useClub } from './club-context';
 import { EditButton, EditDialog } from './edit-dialog';

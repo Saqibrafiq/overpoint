@@ -1,23 +1,19 @@
 import { z } from 'zod';
-import { emailSchema, requiredText } from '@/shared/lib/text';
-
-/** An empty field in a form means "not known". */
-const optionalText = (maxLength: number) =>
-  z
-    .string()
-    .nullable()
-    .transform((text) => (text?.trim() ? text : null))
-    .pipe(requiredText(maxLength).nullable());
-
-export const idSchema = z.uuid();
-export const roleSchema = z.enum(['admin', 'scorer', 'member']);
+import {
+  emailSchema,
+  idSchema,
+  optionalText,
+  requiredText,
+  roleSchema,
+  visibilitySchema,
+} from '@/shared/lib/schemas';
 
 export const clubSchema = z.object({
   name: requiredText(80),
   shortName: requiredText(12),
   grounds: z.array(requiredText(80)).max(10),
   defaultLanguage: z.enum(['en', 'de']),
-  defaultVisibility: z.enum(['public', 'members']),
+  defaultVisibility: visibilitySchema,
 });
 
 export const teamSchema = z.object({ name: requiredText(60) });
@@ -62,4 +58,3 @@ export const playerFormSchema = playerSchema.extend({
 export type ClubProfile = z.infer<typeof clubSchema>;
 export type PlayerProfile = z.infer<typeof playerSchema>;
 export type Invitation = z.infer<typeof invitationSchema>;
-export type Role = z.infer<typeof roleSchema>;

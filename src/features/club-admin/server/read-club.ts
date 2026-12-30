@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { signedInClient } from '@/shared/lib/supabase/signed-in';
-import { clubSchema, idSchema, playerSchema, roleSchema } from '../schemas';
-import { readRows } from './access';
+import { idSchema, roleSchema } from '@/shared/lib/schemas';
+import { clubSchema, playerSchema } from '../schemas';
+import { readRows } from '@/shared/lib/supabase/club-access';
 import { readInvitations, type OpenInvitation } from './invitations';
 import { readMembers, type Member } from './members';
 

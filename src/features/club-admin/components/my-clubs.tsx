@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/shared/i18n/navigation';
 import { Card, CardTitle } from '@/shared/ui/card';
-import type { Role } from '../schemas';
+import type { Role } from '@/shared/lib/schemas';
 
 /** The user's clubs, on their account page. */
 export function MyClubs({
