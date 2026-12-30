@@ -20,6 +20,7 @@ export default defineConfig({
       exclude: [
         '**/*.test.{ts,tsx}',
         '**/*.stories.tsx',
+        'src/domain/testing/**',
         // The document shell needs next/font and a real browser: covered by the E2E tests.
         'src/app/**/layout.tsx',
         'src/app/fonts.ts',
