@@ -18,8 +18,10 @@ Then open http://localhost:3000.
 ## Checks
 
 ```bash
-pnpm check   # formatting, lint, types, architecture rules and unused code
-pnpm dupes   # duplicate-code report
+pnpm check      # formatting, lint, types, architecture rules, unused code and unit tests
+pnpm dupes      # duplicate-code report
+pnpm test       # unit tests in watch mode
+pnpm test:e2e   # browser tests; run `pnpm exec playwright install chromium webkit` once first
 ```
 
 Git hooks format and lint staged files, and commit messages follow [Conventional Commits](https://www.conventionalcommits.org).
