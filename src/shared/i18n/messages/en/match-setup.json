@@ -16,6 +16,8 @@
       "abandoned": "Abandoned"
     },
     "venue": { "home": "Home", "away": "Away" },
+    "start": "Start scoring",
+    "continue": "Continue scoring",
     "open": "Open",
     "finish": "Finish setup",
     "openOne": "{action}: match against {opponent}",
@@ -143,10 +145,9 @@
     },
     "later": "Everything else is saved, so the toss can wait until match day. <link>Back to our matches</link>",
     "incomplete": "Choose who won the toss and what they chose.",
-    "save": "Save toss",
-    "saved": "Toss saved. The match is ready.",
+    "save": "Start scoring",
     "link": {
-      "hint": "Scoring works on a phone. Send the link to the person who scores.",
+      "hint": "Scoring works on a phone, tablet or computer. Send the link to the person who scores.",
       "send": "Send link",
       "copied": "Link copied",
       "failed": "Your browser didn’t allow copying. Copy the address of this page yourself."
@@ -160,6 +161,6 @@
   "started": {
     "title": "This match has started",
     "description": "The teams, the rules and the toss can’t change any more.",
-    "action": "Back to our matches"
+    "action": "Continue scoring"
   }
 }

@@ -1206,6 +1206,7 @@ Options considered:
    - One `delivery_corrected` can change several balls at once, because some mistakes (the wrong batter given out) only make sense when the balls after them change too.
    - A correction that later balls contradict is refused, and the error names the ball. Bowler limits apply to new balls only, so the scorecard can show what really happened.
    - Batters are part of each recorded ball. Correcting the runs of an old ball does not swap the batters of later ones.
+   - When the scorer swaps the ends by hand, no event is needed: the next ball says who faced. Until then the device remembers the swap.
 6. **Events hold player ids, never names.** Names are looked up when they are shown, so consent (FR-CL-04) applies to past events as well.
 7. **Schemas live beside the domain.** The domain may not import packages (ADR-0003), so it defines the event types and `src/shared/match-events` holds the versioned Zod schemas. The compiler checks that both agree.
 8. **Sync uses API routes, not server actions.** The address of a server action changes with every release, so a phone that was offline during one could not send its balls. A route stays the same, and a request that hangs on a weak signal can be stopped and sent again.
@@ -1221,7 +1222,7 @@ Options considered:
 - **Negative:** state must be recomputed by folding; for a 50-over match (about 600 events) this is fast, and memoised per event index on the client.
 - **Negative:** event schemas must be versioned forever; old events must remain readable (DR-03).
 - **Negative:** iOS can evict website storage under pressure. Mitigated by requesting persistent storage, syncing as soon as possible, and warning on low storage.
-- **Finding (storage test, 2026-12-30):** Dexie works in WebKit 27 and Chromium 161 on a computer. Saving one ball takes 15 ms and 1 ms (median), well within NFR-PERF-01, and confirmed balls survive a reload while saving and closing the browser. Chromium confirms before the data is on the disk unless asked for strict durability, so the app asks for it. WebKit has no vibration, so haptics (FR-SC-13) are only for Android. Still open: the same test on a real iPhone and Android phone, including persistent storage.
+- **Finding (storage test, 2026-12-30):** Dexie works in WebKit 27 and Chromium 161 on a computer. Saving one ball takes 15 ms and 1 ms (median), well within NFR-PERF-01, and confirmed balls survive a reload while saving and closing the browser. Chromium confirms before the data is on the disk unless asked for strict durability, so the app asks for it. WebKit has no vibration, so haptics (FR-SC-13) are only for Android. On an iPhone (iOS 27.3) saving one ball takes 1 ms (median) and 12 ms at most. Still open: a real Android phone, and persistent storage, which browsers only offer on secure addresses.
 - **Testing obligation:** automated fault-injection tests (offline periods, reloads mid-over, duplicate sends, out-of-order delivery, lock handover) must prove zero loss and zero duplication (NFR-REL-01).
 
 ---

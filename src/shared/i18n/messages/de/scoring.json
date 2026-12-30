@@ -1,0 +1,155 @@
+{
+  "title": "Scoring",
+  "back": "Zurück zu unseren Spielen",
+  "names": {
+    "title": "{home} gegen {away}",
+    "unnamed": "Gegner {number}",
+    "substitute": "Ersatzspieler"
+  },
+  "sync": {
+    "saved": "Gespeichert",
+    "waiting": "{count} warten",
+    "problem": "Nicht gesendet",
+    "offline": "Kein Netz. {count, plural, one {# Eintrag ist} other {# Einträge sind}} auf diesem Gerät sicher. Einfach weiterscoren.",
+    "problemText": "{count, plural, one {# Eintrag wurde} other {# Einträge wurden}} nicht hochgeladen. Hier ist alles sicher.",
+    "retry": "Erneut versuchen"
+  },
+  "board": {
+    "overs": "{overs} Overs",
+    "of": "von {overs}",
+    "batting": "{team} schlägt",
+    "chase": "Noch {runs} aus {balls, plural, one {# Ball} other {# Bällen}}",
+    "runRate": "RR {rate}",
+    "requiredRate": "RRR {rate}",
+    "facing": "ist dran",
+    "bowling": "{name} · bowlt",
+    "bowlerOvers": "{overs} Ov",
+    "over": "Over {number}",
+    "balls": "Bälle dieses Overs",
+    "freeHit": "Free Hit"
+  },
+  "pad": {
+    "label": "Ball erfassen",
+    "runs": "{count, plural, one {# Run} other {# Runs}}",
+    "extras": "Extras",
+    "wicket": "Wicket",
+    "swap": "Seiten tauschen"
+  },
+  "undo": {
+    "dot": "Dot Ball zurück",
+    "runs": "{count, plural, one {# Run} other {# Runs}} zurück",
+    "extra": "Extra zurück",
+    "wicket": "Wicket zurück",
+    "start": "Start zurück",
+    "last": "Rückgängig"
+  },
+  "extras": {
+    "title": "Extras",
+    "kind": "Art des Extras",
+    "kinds": { "wide": "Wide", "noBall": "No-Ball", "bye": "Bye", "legBye": "Leg Bye" },
+    "runsAsWell": "Zusätzlich gelaufene Runs",
+    "runsOnBall": "Runs bei diesem Ball",
+    "runsRun": "Gelaufene Runs",
+    "source": "Wie kamen sie zustande?",
+    "sources": { "bat": "Vom Schläger", "byes": "Byes", "legByes": "Leg Byes" },
+    "summary": {
+      "wide": "{penalty} für das Wide.",
+      "wideWithRuns": "{penalty} für das Wide + {runs, plural, one {# Run} other {# Runs}}.",
+      "noBall": "{penalty} für den No-Ball.",
+      "noBallWithRuns": "{penalty} für den No-Ball + {runs, plural, one {# Run} other {# Runs}}.",
+      "bye": "Keine Runs.",
+      "byeWithRuns": "{runs, plural, one {# Bye} other {# Byes}}, nicht zulasten des Bowlers.",
+      "legBye": "Keine Runs.",
+      "legByeWithRuns": "{runs, plural, one {# Leg Bye} other {# Leg Byes}}, nicht zulasten des Bowlers.",
+      "again": "Der Ball wird wiederholt.",
+      "freeHit": "Der nächste Ball ist ein Free Hit.",
+      "faces": "Als Nächstes dran: {name}."
+    },
+    "addExtras": "{count, plural, one {# Extra} other {# Extras}} eintragen",
+    "addRuns": "{count, plural, one {# Run} other {# Runs}} eintragen"
+  },
+  "wicket": {
+    "title": "Wicket",
+    "subtitle": "Nach {overs} Overs · {bowler} zu {batter}",
+    "cancel": "Zurück ohne Wicket",
+    "how": "Wie ausgeschieden?",
+    "kinds": {
+      "bowled": "Bowled",
+      "caught": "Caught",
+      "lbw": "LBW",
+      "run out": "Run out",
+      "stumped": "Stumped",
+      "hit wicket": "Hit wicket",
+      "obstructing the field": "Behinderung",
+      "hit the ball twice": "Zweimal geschlagen"
+    },
+    "other": "Andere",
+    "which": "Welche?",
+    "freeHit": "Bei einem Free Hit gibt es kein Bowled, Caught, LBW, Stumped oder Hit wicket.",
+    "who": "Wer ist out?",
+    "runs": "Vorher gelaufene Runs",
+    "ball": "War der Ball ein Extra?",
+    "ballKinds": {
+      "normal": "Nein, ein normaler Ball",
+      "wide": "Wide",
+      "noBall": "No-Ball",
+      "bye": "Bye",
+      "legBye": "Leg Bye"
+    },
+    "fielder": "Feldspieler",
+    "choose": "Auswählen",
+    "unknown": "Nicht bekannt",
+    "next": "Nächster Batter",
+    "faces": "Wer ist als Nächstes dran?",
+    "save": "Wicket speichern · {score}",
+    "saveEmpty": "Wicket speichern"
+  },
+  "start": {
+    "first": "Erstes Innings starten",
+    "second": "Zweites Innings starten",
+    "toBat": "{team} schlägt",
+    "toBatTarget": "{team} schlägt · Ziel {target}",
+    "batters": "Die ersten beiden Batter",
+    "facesFirst": "Bekommt den ersten Ball",
+    "otherEnd": "Andere Seite",
+    "swap": "Reihenfolge tauschen",
+    "bowler": "Erster Bowler",
+    "showAll": "{count, plural, one {# Spieler} other {# Spieler}} anzeigen",
+    "start": "Innings starten"
+  },
+  "bowler": {
+    "title": "Ende von Over {over}",
+    "chase": "{score} · noch {runs} aus {balls}",
+    "summary": "{runs, plural, one {# Run} other {# Runs}}{wickets, plural, =0 {} one {, # Wicket} other {, # Wickets}}",
+    "who": "Wer bowlt Over {over}?",
+    "notBowled": "Noch nicht gebowlt",
+    "bowled": "{overs} Overs gebowlt",
+    "bowledOf": "{overs} von {max} Overs gebowlt",
+    "allBowled": "Alle {max} Overs gebowlt",
+    "justBowled": "Hat gerade gebowlt",
+    "start": "Over {over} starten"
+  },
+  "break": {
+    "title": "{team} braucht {target} zum Sieg",
+    "rate": "Das sind {rate} Runs pro Over aus {overs} Overs.",
+    "extras": "Extras",
+    "start": "Zweites Innings starten"
+  },
+  "result": {
+    "ballsLeft": "Noch {count, plural, one {# Ball} other {# Bälle}} übrig.",
+    "saved": "Alles ist gespeichert.",
+    "notSaved": "Einige Einträge warten noch auf diesem Gerät. Lass diese Seite offen, bis sie gesendet sind.",
+    "check": "Prüfe den Spielstand zuerst mit beiden Captains. Den letzten Ball kannst du noch zurücknehmen.",
+    "finish": "Spiel abschließen"
+  },
+  "held": {
+    "title": "Gerade scort ein anderes Gerät",
+    "description": "Nur ein Gerät kann scoren, damit kein Ball doppelt zählt.",
+    "score": "Spielstand",
+    "savedAt": "Letzter Ball gespeichert",
+    "hint": "Wenn du übernimmst, kann das andere Gerät nicht mehr scoren. Frag die Person zuerst.",
+    "unsent": "{count, plural, one {# Eintrag wurde} other {# Einträge wurden}} von diesem Gerät nie gesendet. Wenn du übernimmst, zählt der Stand des anderen Geräts, und deine Einträge bleiben hier gespeichert.",
+    "takeOver": "Scoring übernehmen",
+    "setAside": "Du scorst jetzt. {count, plural, one {# Eintrag} other {# Einträge}} dieses Geräts zählen nicht zum Spielstand."
+  }
+}

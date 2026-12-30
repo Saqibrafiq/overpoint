@@ -174,4 +174,16 @@ describe('OfflineNotice', () => {
     goOnline(true);
     expect(await screen.findByText('You’re back online')).toBeInTheDocument();
   });
+
+  it('leaves it to screens that fill the page', () => {
+    renderWithIntl(
+      <div data-full-screen>
+        <OfflineNotice />
+        <Toaster />
+      </div>,
+    );
+    goOnline(false);
+    goOnline(true);
+    expect(screen.queryByText(/online|offline/i)).not.toBeInTheDocument();
+  });
 });

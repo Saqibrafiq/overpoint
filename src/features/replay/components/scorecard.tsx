@@ -3,12 +3,13 @@
 import { useTranslations } from 'next-intl';
 import type { InningsState } from '@/domain/innings/state';
 import { Card, CardHeader, CardTitle } from '@/shared/ui/card';
+import { useRate } from '@/shared/ui/cricket/use-rate';
 import { scoreText } from '@/shared/ui/cricket/score-text';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import type { Position, Replay } from '../domain/replay';
 import { battingRows, bowlingRows, extrasIn, oversText } from '../domain/scorecard';
 import { useViewedInnings } from '../hooks/use-viewed-innings';
-import { useCricketText, useInningsName, useRate } from './cricket-text';
+import { useCricketText, useInningsName } from './cricket-text';
 import { InningsSwitch } from './innings-switch';
 import { ScoreTable } from './score-table';
 

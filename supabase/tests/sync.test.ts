@@ -141,7 +141,10 @@ it('stores a match as it is scored, and gives it to the next phone', async () =>
   expect(await statusOf()).toBe('abandoned');
 
   const { body } = await readEvents();
-  expect(body).toMatchObject([...events, end].map(({ event }) => ({ event })));
+  expect(body).toMatchObject({
+    lockedBy: phone,
+    events: [...events, end].map(({ event }) => ({ event })),
+  });
 
   const other = randomUUID();
   expect(await takeLock(other, 3)).toEqual(ok('behind'));
@@ -174,7 +177,7 @@ it('refuses what can not have happened, and stores nothing of it', async () => {
   for (const events of attempts) {
     expect(await store(events)).toEqual({ status: 400, body: null });
   }
-  expect(await readEvents()).toEqual({ status: 200, body: [] });
+  expect(await readEvents()).toMatchObject({ body: { events: [] } });
 });
 
 it('reads a match with more events than the database returns at once', async () => {
@@ -198,7 +201,7 @@ it('reads a match with more events than the database returns at once', async () 
   });
   continueAs(member);
   const { body } = await readEvents();
-  expect(body).toHaveLength(count);
+  expect((body as { events: unknown[] }).events).toHaveLength(count);
 });
 
 it('is only for scorers of the club', async () => {

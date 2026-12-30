@@ -3,8 +3,8 @@ import { idSchema } from '@/shared/lib/schemas';
 import { parseInput } from '@/shared/lib/supabase/club-access';
 import { toDatabaseError } from '@/shared/lib/supabase/errors';
 import { signedInClient } from '@/shared/lib/supabase/signed-in';
-import { type LockAnswer, lockRequestSchema, storeRequestSchema } from '../schemas';
-import { readEvents, storeEvents } from './events';
+import { type LockAnswer, lockRequestSchema, type MatchLog, storeRequestSchema } from '../schemas';
+import { readEvents, readLock, storeEvents } from './events';
 
 /**
  * These are API routes and not server actions: a phone that was offline during a release still
@@ -15,10 +15,14 @@ const respond = (run: () => Promise<unknown>) => toApiResponse('scoring', run);
 const readBody = (request: Request) => request.json().catch(() => null) as Promise<unknown>;
 
 export const eventsResponse = (match: string) =>
-  respond(async () => {
+  respond(async (): Promise<MatchLog> => {
     const matchId = parseInput(idSchema, match);
     const { supabase } = await signedInClient();
-    return readEvents(supabase, matchId);
+    const [events, lockedBy] = await Promise.all([
+      readEvents(supabase, matchId),
+      readLock(supabase, matchId),
+    ]);
+    return { events, lockedBy };
   });
 
 export const storeResponse = (match: string, request: Request) =>

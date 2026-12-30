@@ -7,6 +7,8 @@ const widths = {
   wide: 'max-w-3xl gap-6 py-10 md:py-16',
   // As wide as the header. Its content may end with a bar at the bottom of small screens.
   full: 'max-w-7xl gap-8 pt-6 md:px-6 lg:py-10',
+  // One column that fills a phone, and stays that narrow everywhere else.
+  app: 'max-w-lg gap-4 pt-2 md:py-4',
 };
 
 interface PanelPageProps {

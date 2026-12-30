@@ -50,6 +50,52 @@ function Venue({ ground, venue }: { ground: string | null; venue: 'home' | 'away
   );
 }
 
+interface RowLinkProps {
+  href: string;
+  action: string;
+  opponent: string;
+  isSecondary?: boolean;
+}
+
+function RowLink({ href, action, opponent, isSecondary = false }: RowLinkProps) {
+  const t = useTranslations('matchSetup.list');
+  return (
+    <Button variant={isSecondary ? 'secondary' : 'primary'} asChild>
+      <Link href={href} aria-label={t('openOne', { action, opponent })}>
+        {action}
+      </Link>
+    </Button>
+  );
+}
+
+/** The next thing to do comes first: score the match, or finish its setup. */
+function Actions({ match, page }: { match: MatchSummary; page: string }) {
+  const t = useTranslations('matchSetup.list');
+  const isScheduled = match.status === 'scheduled';
+  const isLive = match.status === 'live';
+  const isReady = isScheduled && match.hasToss && hasAllPlayers(match);
+  const opponent = match.opponentName;
+  return (
+    <>
+      {(isLive || isReady) && (
+        <RowLink
+          href={`${page}/score`}
+          action={t(isLive ? 'continue' : 'start')}
+          opponent={opponent}
+        />
+      )}
+      {isScheduled && (
+        <RowLink
+          isSecondary
+          href={page}
+          action={t(hasAllPlayers(match) ? 'open' : 'finish')}
+          opponent={opponent}
+        />
+      )}
+    </>
+  );
+}
+
 export interface MatchRowProps {
   match: MatchSummary;
   club: Pick<SetupClub, 'id' | 'name' | 'grounds' | 'teams'>;
@@ -58,13 +104,10 @@ export interface MatchRowProps {
 }
 
 export function MatchRow({ match, club, canEdit }: MatchRowProps) {
-  const t = useTranslations('matchSetup.list');
   const formatName = useFormatName();
   const venue = venueOf(match.ground, club.grounds);
   const team = club.teams.find(({ id }) => id === match.teamId);
   const opponent = <Team name={match.opponentName} side="b" />;
-  const action = t(hasAllPlayers(match) ? 'open' : 'finish');
-  const isEditable = canEdit && match.status === 'scheduled';
 
   return (
     <li
@@ -86,16 +129,7 @@ export function MatchRow({ match, club, canEdit }: MatchRowProps) {
       </ul>
       <div className="flex min-w-0 flex-col gap-2 lg:items-end">
         <Venue ground={match.ground} venue={venue} />
-        {isEditable && (
-          <Button variant="secondary" asChild>
-            <Link
-              href={`/club/${club.id}/matches/${match.id}`}
-              aria-label={t('openOne', { action, opponent: match.opponentName })}
-            >
-              {action}
-            </Link>
-          </Button>
-        )}
+        {canEdit && <Actions match={match} page={`/club/${club.id}/matches/${match.id}`} />}
       </div>
     </li>
   );

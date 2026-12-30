@@ -1,6 +1,6 @@
 'use client';
 
-import { Activity, Check, Share2, Smartphone, Target, Zap } from 'lucide-react';
+import { Activity, Play, Share2, Smartphone, Target, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { Toss } from '@/domain/events/events';
@@ -19,7 +19,8 @@ function SendLink({ title }: { title: string }) {
   const t = useTranslations('matchSetup.toss.link');
 
   async function send() {
-    const url = window.location.href;
+    const { origin, pathname } = window.location;
+    const url = `${origin}${pathname}/score`;
     // Phones offer their own way to send something. Closing it isn't an error.
     if ('share' in navigator) return navigator.share({ title, url }).catch(() => undefined);
     if (await copyText(url)) notify.success(t('copied'));
@@ -66,8 +67,7 @@ export function TossStep({ draft, goTo, toss }: StepProps & { toss: Toss | null 
     save(
       () => actions.saveToss(club.id, matchId, { winner, decision }),
       () => {
-        notify.success(t('toss.saved'));
-        router.push(list);
+        router.push(`${list}/${matchId}/score`);
       },
     );
   }
@@ -79,7 +79,7 @@ export function TossStep({ draft, goTo, toss }: StepProps & { toss: Toss | null 
       isPending={isPending}
       errorMessage={isIncomplete && !(winner && decision) ? t('toss.incomplete') : errorMessage}
       submitLabel={t('toss.save')}
-      submitIcon={<Check aria-hidden />}
+      submitIcon={<Play aria-hidden />}
       onSubmit={submit}
     >
       <ChoiceGroup title={t('toss.winner')}>

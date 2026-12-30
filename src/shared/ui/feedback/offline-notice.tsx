@@ -12,6 +12,8 @@ export function OfflineNotice() {
   const wasOffline = useRef(false);
 
   useEffect(() => {
+    // The scoring screens say it themselves, and a toast would cover their buttons.
+    if (document.querySelector('[data-full-screen]')) return;
     if (!online) {
       wasOffline.current = true;
       notify.offline(t('offline.title'), { description: t('offline.description') });

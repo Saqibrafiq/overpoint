@@ -63,7 +63,9 @@ test('a scorer sets up a match in four steps and copies it', async ({ page, isMo
   await winner.check({ force: true });
   await page.getByRole('radio', { name: 'Bowl' }).check({ force: true });
   await expect(page.getByText('Northgate Foxes bat first.')).toBeVisible();
-  await page.getByRole('button', { name: 'Save toss' }).click();
+  await page.getByRole('button', { name: 'Start scoring' }).click();
+  await expect(page.getByRole('heading', { name: 'Start first innings' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to our matches' }).click();
   await expect(page.getByRole('heading', { name: 'Our matches' })).toBeVisible();
   const row = page.getByRole('listitem').filter({ hasText: 'Ready to start' });
   await expect(row).toContainText('15 May 2027, 14:00 · 40 overs');
