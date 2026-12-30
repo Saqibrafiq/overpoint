@@ -3,7 +3,7 @@ import { z } from 'zod';
 const count = z.int().nonnegative();
 const teamIndex = z.union([z.literal(0), z.literal(1)]);
 
-const extrasSchema = z.object({
+export const extrasSchema = z.object({
   wides: count.exactOptional(),
   noBalls: count.exactOptional(),
   byes: count.exactOptional(),

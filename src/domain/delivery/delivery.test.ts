@@ -5,7 +5,7 @@ import {
   countsAsWicket,
   isBoundary,
   isBowlerWicket,
-  isLegal,
+  countsInOver,
   runsConceded,
   totalRuns,
   validateDelivery,
@@ -65,7 +65,7 @@ describe('runs and extras', () => {
       conceded: 1,
     },
   ])('counts $name', ({ delivery, legal, total, conceded }) => {
-    expect(isLegal(delivery)).toBe(legal);
+    expect(countsInOver(delivery)).toBe(legal);
     expect(totalRuns(delivery)).toBe(total);
     expect(runsConceded(delivery)).toBe(conceded);
   });

@@ -1,14 +1,15 @@
 import {
+  countsInOver,
   type Delivery,
+  type DeliveryRules,
   extraRuns,
   isBoundary,
   isBowlerWicket,
-  isLegal,
   isWide,
   runsConceded,
   totalRuns,
 } from '../delivery/delivery';
-import type { BatterCard, BowlerCard, CurrentOver, Partnership } from './state';
+import type { BatterCard, BatterDismissal, BowlerCard, CurrentOver, Partnership } from './state';
 
 /** Updates the player's card, adding a new one at the end the first time. */
 function upsert<T extends { player: string }>(
@@ -44,6 +45,10 @@ function atCrease(card: BatterCard): BatterCard {
   return { player, runs, balls, fours, sixes };
 }
 
+export function dismissBatter(cards: readonly BatterCard[], dismissal: BatterDismissal) {
+  return upsert(cards, newBatter(dismissal.playerOut), (card) => ({ ...card, dismissal }));
+}
+
 export function updateBatters(cards: readonly BatterCard[], delivery: Delivery) {
   const { batter, nonStriker, bowler, dismissals } = delivery;
   const withStriker = upsert(cards, newBatter(batter), (card) => ({
@@ -54,21 +59,22 @@ export function updateBatters(cards: readonly BatterCard[], delivery: Delivery) 
     fours: card.fours + (isBoundary(delivery, 4) ? 1 : 0),
     sixes: card.sixes + (isBoundary(delivery, 6) ? 1 : 0),
   }));
-  const withPair = upsert(withStriker, newBatter(nonStriker), atCrease);
+  const withPair =
+    nonStriker === null ? withStriker : upsert(withStriker, newBatter(nonStriker), atCrease);
 
   return dismissals.reduce(
-    (all, dismissal) =>
-      upsert(all, newBatter(dismissal.playerOut), (card) => ({
-        ...card,
-        dismissal: { ...dismissal, bowler },
-      })),
+    (all, dismissal) => dismissBatter(all, { ...dismissal, bowler }),
     withPair,
   );
 }
 
-export function updateOver(over: CurrentOver, delivery: Delivery): CurrentOver {
+export function updateOver(
+  over: CurrentOver,
+  delivery: Delivery,
+  rules: DeliveryRules,
+): CurrentOver {
   return {
-    legalBalls: over.legalBalls + (isLegal(delivery) ? 1 : 0),
+    legalBalls: over.legalBalls + (countsInOver(delivery, rules) ? 1 : 0),
     conceded: over.conceded + runsConceded(delivery),
     bowlers: over.bowlers.includes(delivery.bowler)
       ? over.bowlers
@@ -76,17 +82,23 @@ export function updateOver(over: CurrentOver, delivery: Delivery): CurrentOver {
   };
 }
 
+interface OverProgress {
+  countsInOver: boolean;
+  /** The over this ball completed, if it did. */
+  completedOver: CurrentOver | null;
+}
+
 /** A maiden is a complete over by one bowler without a run charged to them. */
 export function updateBowlers(
   cards: readonly BowlerCard[],
   delivery: Delivery,
-  completedOver: CurrentOver | null,
+  { countsInOver: counts, completedOver }: OverProgress,
 ) {
   const isMaiden = completedOver?.conceded === 0 && completedOver.bowlers.length === 1;
 
   return upsert(cards, newBowler(delivery.bowler), (card) => ({
     ...card,
-    legalBalls: card.legalBalls + (isLegal(delivery) ? 1 : 0),
+    legalBalls: card.legalBalls + (counts ? 1 : 0),
     maidens: card.maidens + (isMaiden ? 1 : 0),
     runs: card.runs + runsConceded(delivery),
     wickets: card.wickets + delivery.dismissals.filter(isBowlerWicket).length,
@@ -100,6 +112,7 @@ export function updatePartnerships(
   delivery: Delivery,
 ): readonly Partnership[] {
   const { batter, nonStriker } = delivery;
+  const together = nonStriker === null ? [batter] : [batter, nonStriker];
   const current = partnerships.at(-1);
   const add = ({ batters, runs, balls }: Partnership): Partnership => ({
     batters,
@@ -107,8 +120,11 @@ export function updatePartnerships(
     balls: balls + (isWide(delivery) ? 0 : 1),
   });
 
-  if (current?.batters.includes(batter) && current.batters.includes(nonStriker)) {
+  const isSame =
+    current?.batters.length === together.length &&
+    together.every((player) => current.batters.includes(player));
+  if (isSame) {
     return [...partnerships.slice(0, -1), add(current)];
   }
-  return [...partnerships, add({ batters: [batter, nonStriker], runs: 0, balls: 0 })];
+  return [...partnerships, add({ batters: together, runs: 0, balls: 0 })];
 }

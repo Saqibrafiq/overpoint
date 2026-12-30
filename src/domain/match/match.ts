@@ -3,21 +3,21 @@ import { wicketsInHand } from '../innings/rates';
 
 export const superOverRules: InningsRules = { ballsPerOver: 6, maxOvers: 1, maxWickets: 2 };
 
-interface TeamInnings {
-  team: string;
+interface TeamInnings<Team> {
+  team: Team;
   innings: InningsState;
 }
 
 /** Two innings in the order they were batted. The second one carries the target. */
-export interface Contest {
-  first: TeamInnings;
-  second: TeamInnings;
+export interface Contest<Team extends string = string> {
+  first: TeamInnings<Team>;
+  second: TeamInnings<Team>;
 }
 
-export type MatchResult =
-  | { type: 'win'; winner: string; by: 'runs' | 'wickets'; margin: number }
+export type MatchResult<Team extends string = string> =
+  | { type: 'win'; winner: Team; by: 'runs' | 'wickets'; margin: number }
   /** The winner is null if the tie was never broken. */
-  | { type: 'tie'; superOverWinner: string | null }
+  | { type: 'tie'; superOverWinner: Team | null }
   /** Play stopped before the innings could decide it. A result then needs the official record. */
   | { type: 'undecided' };
 
@@ -26,7 +26,7 @@ export function targetFor(firstInnings: InningsState, adjustedTarget?: number) {
   return adjustedTarget ?? firstInnings.runs + 1;
 }
 
-function decideContest({ first, second }: Contest): MatchResult {
+function decideContest<Team extends string>({ first, second }: Contest<Team>): MatchResult<Team> {
   const { target, runs, end } = second.innings;
   if (target === null || end === null || end === 'ended-early') return { type: 'undecided' };
   if (end === 'target') {
@@ -41,7 +41,10 @@ function decideContest({ first, second }: Contest): MatchResult {
 }
 
 /** The result of a match. Tied super overs are followed by another until one is won. */
-export function decideMatch(match: Contest, superOvers: readonly Contest[] = []): MatchResult {
+export function decideMatch<Team extends string>(
+  match: Contest<Team>,
+  superOvers: readonly Contest<Team>[] = [],
+): MatchResult<Team> {
   const result = decideContest(match);
   if (result.type !== 'tie') return result;
 
