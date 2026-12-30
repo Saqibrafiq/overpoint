@@ -33,7 +33,8 @@ interface Setup {
 }
 
 /** The database returns the details in another order. */
-const sorted = (value: unknown) => JSON.stringify(Object.entries(value ?? {}).toSorted());
+const sorted = (value: unknown) =>
+  JSON.stringify(Object.entries(value ?? {}).toSorted(([a], [b]) => a.localeCompare(b)));
 
 /** Whether a match starts with the rules, the toss and the players it was set up with. */
 export function fitsSetup(started: EventPayloads['match_started'], setup: Setup) {
