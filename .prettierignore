@@ -1,0 +1,12 @@
+# Local tool folders and notes; only shared config is formatted
+/.*/
+!/.github/
+!/.vscode/
+/*.md
+!/README.md
+
+/pnpm-lock.yaml
+/public/
+/src/design/
+/coverage/
+/reports/
