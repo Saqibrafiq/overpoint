@@ -180,12 +180,7 @@
 }
 
 @utility focus-ring {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-
-  &:focus-visible {
-    outline-color: var(--focus);
-  }
+  @apply outline-2 outline-offset-2 outline-transparent focus-visible:outline-focus;
 }
 
 @layer base {
