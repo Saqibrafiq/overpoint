@@ -676,7 +676,7 @@ Each requirement has acceptance criteria in Given / When / Then form.
 | Team            | id, club id, name, archived                                                                                                                                         |
 | Player          | id, club id, display name, initials, shirt number, batting hand, bowling style, adult confirmed, public-name consent (with timestamp and who recorded it), archived |
 | Match           | id, club id, team id, opponent name, date, ground, competition, visibility, rules (club rules), toss, status (scheduled, live, completed, abandoned)                |
-| Match player    | match id, side, player id or opposition name, batting order                                                                                                         |
+| Match player    | id (used in match events), match id, side, player id or opposition name, batting order                                                                              |
 | **Match event** | id (ULID), match id, sequence number, type, payload (JSON, schema-validated), created by, device id, client created at, server received at                          |
 | Scoring lock    | match id, holder user id, device id, acquired at                                                                                                                    |
 | Report          | match id, language, state version, model, claims, removed-claim count, created at                                                                                   |
@@ -1247,6 +1247,10 @@ Options considered:
 5. **Scoring lock** is a row per match (holder user and device), changed only through a database function that checks the role, so a handover is atomic.
 6. **Realtime:** viewers subscribe to inserts on `match_events` for one match, through Supabase Realtime, which respects RLS. If the realtime connection drops, the client falls back to polling every 10 seconds until it reconnects.
 7. **Supabase access is wrapped** behind small repository modules in each feature's `server/` folder, so the rest of the code does not depend on Supabase directly.
+8. **Closed by default.** Tables and functions are only reachable where a migration grants it, column by column where needed: token hashes, and who recorded an event on which device, are never readable.
+9. **Names reach the public only through `match_lineup()`**, which leaves out names without consent (FR-CL-04). Opposition players were never asked, so the public sees their initials.
+10. **The database guards the event log itself:** a trigger accepts an event only from the device with the lock, and only with the next sequence number. Nobody can change or delete events, the server included.
+11. **Taking over the lock** needs a device that has all synced events, but not the old device, whose battery may be flat (US-9).
 
 ### Consequences
 

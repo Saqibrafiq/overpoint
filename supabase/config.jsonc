@@ -1,0 +1,27 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Local development only. Everything not listed here keeps its default:
+  // https://supabase.com/docs/guides/local-development/cli/config
+  "project_id": "overpoint",
+
+  "api": {
+    "schemas": ["public"],
+    // Nothing is reachable through the API unless a migration grants it.
+    "auto_expose_new_tables": false,
+  },
+
+  "db": {
+    "major_version": 17,
+    // Drizzle owns the migrations: pnpm db:migrate.
+    "migrations": { "enabled": false },
+    "seed": { "enabled": false },
+  },
+
+  "auth": {
+    "site_url": "http://localhost:3000",
+    "email": {
+      // Magic links are valid for 15 minutes (FR-AC-01).
+      "otp_expiry": 900,
+    },
+  },
+}
