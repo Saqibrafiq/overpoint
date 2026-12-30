@@ -7,6 +7,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['{src,test,data}/**/*.test.{ts,tsx}'],
+    // next-intl imports next/navigation without an extension, which Node alone can't resolve.
+    server: { deps: { inline: ['next-intl'] } },
     setupFiles: ['./test/setup.ts'],
     restoreMocks: true,
     unstubEnvs: true,
