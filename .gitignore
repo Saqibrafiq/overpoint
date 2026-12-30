@@ -13,6 +13,7 @@
 # testing
 /coverage
 /reports
+/storybook-static
 
 # next.js
 /.next/

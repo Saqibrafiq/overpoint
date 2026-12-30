@@ -22,6 +22,7 @@ pnpm check      # formatting, lint, types, architecture rules, unused code and u
 pnpm dupes      # duplicate-code report
 pnpm test       # unit tests in watch mode
 pnpm test:e2e   # browser tests; run `pnpm exec playwright install chromium webkit` once first
+pnpm storybook  # component library at http://localhost:6006
 ```
 
 Git hooks format and lint staged files, and commit messages follow [Conventional Commits](https://www.conventionalcommits.org).

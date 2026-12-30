@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type Locator } from '@playwright/test';
 
 /**
  * Use this `test` in every spec. After each passing test it scans the final page with axe
@@ -22,5 +22,19 @@ export const test = base.extend<{ axeCheck: undefined }>({
     { auto: true },
   ],
 });
+
+/**
+ * Waits until React has attached its event handlers to a server-rendered element.
+ * Tests click faster than people do, and an earlier click would be lost.
+ */
+export async function waitForHydration(locator: Locator) {
+  await expect
+    .poll(() =>
+      locator.evaluate((element) =>
+        Object.keys(element).some((key) => key.startsWith('__reactProps')),
+      ),
+    )
+    .toBe(true);
+}
 
 export { expect };
