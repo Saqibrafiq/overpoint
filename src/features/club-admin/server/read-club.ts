@@ -72,7 +72,7 @@ export async function readClub(clubId: string): Promise<ClubData | null> {
   if (!club || !membership) return null;
 
   const isAdmin = membership.role === 'admin';
-  const admin = { supabase, clubId };
+  const admin = { supabase, clubId, role: membership.role };
   const [members, invitations] = isAdmin
     ? await Promise.all([readMembers(admin), readInvitations(admin)])
     : [[], []];

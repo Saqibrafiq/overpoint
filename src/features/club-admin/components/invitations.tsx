@@ -6,7 +6,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { FieldError } from '@/shared/ui/feedback/field-error';
 import { notify } from '@/shared/ui/feedback/notify';
-import { useClubAction } from '../hooks/use-club-action';
+import { useSave } from '@/shared/lib/use-save';
 import { useClub } from './club-context';
 import { ListSection, Row } from './list-section';
 
@@ -15,7 +15,7 @@ export function Invitations() {
   const t = useTranslations('club');
   const locale = useLocale();
   const { club, invitations, actions } = useClub();
-  const { save, isPending, errorMessage } = useClubAction();
+  const { save, isPending, errorMessage } = useSave();
 
   return (
     <ListSection title={t('invitations.title')}>

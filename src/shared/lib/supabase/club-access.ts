@@ -26,8 +26,9 @@ export async function clubClient(club: unknown, weakestRole: Role) {
     .match({ club_id: clubId, user_id: userId })
     .in('role', roles);
   if (error) throw toDatabaseError(error);
-  if (data.length === 0) throw new AppError('forbidden', 'notAllowed');
-  return { supabase, clubId };
+  const role = roleSchema.safeParse(data[0]?.role).data;
+  if (!role) throw new AppError('forbidden', 'notAllowed');
+  return { supabase, clubId, role };
 }
 
 export type ClubClient = Awaited<ReturnType<typeof clubClient>>;

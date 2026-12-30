@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/shared/ui/button';
 import { FieldError } from '@/shared/ui/feedback/field-error';
 import { notify } from '@/shared/ui/feedback/notify';
-import { useClubAction } from '../hooks/use-club-action';
+import { useSave } from '@/shared/lib/use-save';
 import { useClub } from './club-context';
 
 interface ArchiveButtonProps {
@@ -17,7 +17,7 @@ interface ArchiveButtonProps {
 export function ArchiveButton({ table, row, onDone }: ArchiveButtonProps) {
   const t = useTranslations('club.archive');
   const { club, actions } = useClub();
-  const { save, isPending, errorMessage } = useClubAction();
+  const { save, isPending, errorMessage } = useSave();
   const isArchived = row.archivedAt !== null;
 
   return (

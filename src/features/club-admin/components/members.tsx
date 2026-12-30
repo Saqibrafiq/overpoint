@@ -10,7 +10,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { FieldError } from '@/shared/ui/feedback/field-error';
 import { notify } from '@/shared/ui/feedback/notify';
-import { useClubAction } from '../hooks/use-club-action';
+import { useSave } from '@/shared/lib/use-save';
 import { roleSchema } from '@/shared/lib/schemas';
 import type { Member } from '../server/members';
 import { useClub } from './club-context';
@@ -26,7 +26,7 @@ const roleFormSchema = z.object({ role: roleSchema });
 function RoleForm({ member, onDone }: { member: Member; onDone: () => void }) {
   const t = useTranslations('club.form');
   const { club, actions } = useClub();
-  const { save, ...status } = useClubAction();
+  const { save, ...status } = useSave();
   const { register, handleSubmit } = useForm({
     resolver: zodResolver(roleFormSchema),
     defaultValues: { role: member.role },
@@ -53,7 +53,7 @@ function RemoveMember({ member }: { member: Member }) {
   const t = useTranslations('club.members');
   const { club, userId, actions } = useClub();
   const router = useRouter();
-  const { save, isPending, errorMessage } = useClubAction();
+  const { save, isPending, errorMessage } = useSave();
   const isMe = member.userId === userId;
 
   return (

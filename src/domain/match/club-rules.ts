@@ -31,8 +31,19 @@ export const clubRulePresets = {
   overs50: { ...standard, oversPerInnings: 50, maxOversPerBowler: 10 },
 } as const satisfies Record<string, ClubRules>;
 
+export type ClubRulePreset = keyof typeof clubRulePresets;
+
+/** The preset with exactly these rules, if there is one. */
+export function findPreset(rules: ClubRules) {
+  const presets = Object.keys(clubRulePresets) as ClubRulePreset[];
+  const names = Object.keys(rules) as (keyof ClubRules)[];
+  return presets.find((preset) =>
+    names.every((name) => clubRulePresets[preset][name] === rules[name]),
+  );
+}
+
 /** The limits match setup offers. Rain can shorten a match further. */
-const clubRuleLimits = {
+export const clubRuleLimits = {
   oversPerInnings: { min: 5, max: 50 },
   playersPerSide: { min: 6, max: 11 },
 } as const;
@@ -47,6 +58,21 @@ export function areValidRules(rules: ClubRules) {
     isWithin(playersPerSide, clubRuleLimits.playersPerSide) &&
     (maxOversPerBowler === null || isWithin(maxOversPerBowler, { min: 1, max: oversPerInnings }))
   );
+}
+
+/** The usual limit for one bowler: a fifth of the overs, rounded up. */
+export const fairShare = (overs: number) => Math.ceil(overs / 5);
+
+/** Changes the length. A bowler limit of a fifth stays a fifth, any other one is kept if it fits. */
+export function withOvers(rules: ClubRules, oversPerInnings: number): ClubRules {
+  const { maxOversPerBowler: limit } = rules;
+  const isFairShare = limit === fairShare(rules.oversPerInnings);
+  const newLimit = isFairShare ? fairShare(oversPerInnings) : limit;
+  return {
+    ...rules,
+    oversPerInnings,
+    maxOversPerBowler: newLimit === null ? null : Math.min(newLimit, oversPerInnings),
+  };
 }
 
 /** The rules of one innings, for a team that may have turned up short of players. */

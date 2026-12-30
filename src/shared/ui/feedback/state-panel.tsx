@@ -8,12 +8,20 @@ interface StatePanelProps {
   description: string;
   /** Always offer a way forward: a button or link. */
   action?: ReactNode;
+  /** Follows the headings above it. */
+  headingLevel?: 'h1' | 'h2' | 'h3';
   headingRef?: Ref<HTMLHeadingElement>;
   children?: ReactNode;
 }
 
 /** Shared layout of the empty and error states inside a card. */
-export function StatePanel({ icon, tone = 'neutral', headingRef, ...content }: StatePanelProps) {
+export function StatePanel({
+  icon,
+  tone = 'neutral',
+  headingRef,
+  headingLevel: Heading = 'h3',
+  ...content
+}: StatePanelProps) {
   return (
     <div className="flex flex-col items-center gap-3 px-4 py-8 text-center">
       <span
@@ -24,9 +32,9 @@ export function StatePanel({ icon, tone = 'neutral', headingRef, ...content }: S
       >
         {icon}
       </span>
-      <h3 ref={headingRef} tabIndex={-1} className="text-h4 focus-ring">
+      <Heading ref={headingRef} tabIndex={-1} className="text-h4 focus-ring">
         {content.title}
-      </h3>
+      </Heading>
       <p className="max-w-sm text-sm text-fg-muted">{content.description}</p>
       {content.action}
       {content.children}
