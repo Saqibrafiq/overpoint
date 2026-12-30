@@ -2,7 +2,7 @@
 
 Live scoring for cricket clubs: score a match ball by ball on a phone, even without signal, share a live scorecard, and look back at the turning points afterwards.
 
-> Early development. So far you can browse and replay professional matches from [Cricsheet](https://cricsheet.org), which later become the demo. The rules, events and database for club matches are in place; sign-in and scoring come next.
+> Early development. So far you can browse and replay professional matches from [Cricsheet](https://cricsheet.org), which later become the demo. The rules, events and database for club matches are in place, and you can sign in. Scoring comes next.
 
 The full plan is in [docs/Overpoint.md](docs/Overpoint.md).
 
@@ -47,7 +47,7 @@ Tables are defined in `src/db/schema`. After a change, `pnpm db:generate` writes
 pnpm check      # formatting, lint, types, architecture rules, unused code and unit tests
 pnpm dupes      # duplicate-code report
 pnpm test       # unit tests in watch mode
-pnpm test:e2e   # browser tests; run `pnpm exec playwright install chromium webkit` once first
+pnpm test:e2e   # browser tests, need the local database; run `pnpm exec playwright install chromium webkit` once first
 pnpm storybook  # component library at http://localhost:6006
 ```
 

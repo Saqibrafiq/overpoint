@@ -1,3 +1,4 @@
+import deAuth from './de/auth.json';
 import deCommon from './de/common.json';
 import deCricket from './de/cricket.json';
 import deErrors from './de/errors.json';
@@ -5,6 +6,7 @@ import deFeedback from './de/feedback.json';
 import deHome from './de/home.json';
 import deMatches from './de/matches.json';
 import deReplay from './de/replay.json';
+import enAuth from './en/auth.json';
 import enCommon from './en/common.json';
 import enCricket from './en/cricket.json';
 import enErrors from './en/errors.json';
@@ -15,6 +17,7 @@ import enReplay from './en/replay.json';
 
 /** One file per feature and locale. English defines the message types. */
 const en = {
+  auth: enAuth,
   common: enCommon,
   cricket: enCricket,
   errors: enErrors,
@@ -24,6 +27,7 @@ const en = {
   replay: enReplay,
 };
 const de = {
+  auth: deAuth,
   common: deCommon,
   cricket: deCricket,
   errors: deErrors,

@@ -2,6 +2,9 @@
   "messages": {
     "validation": "Diese Eingabe passt nicht. Bitte prüfe sie und versuche es noch einmal.",
     "notFound": "Wir konnten das Gesuchte nicht finden.",
+    "linkExpired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
+    "signInFirst": "Du bist abgemeldet. Melde dich an und versuche es noch einmal.",
+    "lastAdmin": "Du verwaltest einen Verein als einzige Person. Übertrage diese Rolle zuerst an jemand anderen.",
     "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.",
     "rateLimited": "Du hast das Limit vorerst erreicht. Versuche es später noch einmal.",
     "unavailable": "Dieser Dienst antwortet gerade nicht. Versuche es gleich noch einmal.",

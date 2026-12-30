@@ -8,7 +8,13 @@ interface ReportContext {
   modelVersion?: string;
 }
 
-const expectedKinds: ReadonlySet<ErrorKind> = new Set(['validation', 'not-found', 'rate-limited']);
+const expectedKinds: ReadonlySet<ErrorKind> = new Set([
+  'validation',
+  'not-found',
+  'unauthorized',
+  'conflict',
+  'rate-limited',
+]);
 
 /** A short code people can read out. It is stored as the searchable Sentry tag `reference`. */
 export function createReference() {

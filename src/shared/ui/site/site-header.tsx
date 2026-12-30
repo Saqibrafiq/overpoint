@@ -1,3 +1,4 @@
+import { CircleUserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 import { links } from '@/shared/config/links';
@@ -38,6 +39,11 @@ export function SiteHeader() {
             <a href={links.github} aria-label={t('github')}>
               <GitHubIcon />
             </a>
+          </Button>
+          <Button variant="secondary" size="icon" asChild className="hidden md:inline-flex">
+            <Link href="/account" aria-label={t('account')}>
+              <CircleUserRound aria-hidden />
+            </Link>
           </Button>
           <div className="md:hidden">
             <Suspense>

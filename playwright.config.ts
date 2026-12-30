@@ -1,7 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
+import { readLocalSupabase } from './test/local-supabase';
 
 const port = 3100;
 const baseURL = `http://localhost:${String(port)}`;
+// Every test process loads this file, but only the first one starts the app.
+const isFirstProcess = process.env.TEST_WORKER_INDEX === undefined;
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
@@ -21,7 +24,7 @@ export default defineConfig({
     // Tests run against the production build, as users get it.
     command: `pnpm build && pnpm start --port ${String(port)}`,
     url: baseURL,
-    env: { ENABLE_TEST_ROUTES: 'true' },
+    env: { ENABLE_TEST_ROUTES: 'true', ...(isFirstProcess && readLocalSupabase()) },
     reuseExistingServer: false,
     timeout: 120_000,
   },
