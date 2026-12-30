@@ -1,25 +1,214 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colours: src/design/00-foundations/foundations.png, converted to OKLCH. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: oklch(97.65% 0.0054 274.97);
+  --surface: oklch(100% 0 0);
+  --raised: oklch(100% 0 0);
+  --subtle: oklch(95.53% 0.0083 271.33);
+  --hover: oklch(93.43% 0.0126 271.28);
+  --primary: oklch(17.73% 0.0341 269.56);
+  --primary-hover: oklch(28.91% 0.0417 270.14);
+  --accent-subtle: oklch(96.97% 0.0569 118.11);
+  --ai-subtle: oklch(95.22% 0.0245 298.61);
+  --team-a-subtle: oklch(95.26% 0.02 233.85);
+  --team-b-subtle: oklch(96.27% 0.0267 69.3);
+  --danger-subtle: oklch(94.84% 0.0231 10.96);
+  --success-subtle: oklch(95.64% 0.024 163.14);
+  --line: oklch(90.93% 0.013 266.69);
+  --line-strong: oklch(83.87% 0.0176 267.77);
+  --focus: oklch(17.73% 0.0341 269.56);
+  --chart-team-a: oklch(53.19% 0.1313 244.05);
+  --chart-team-b: oklch(63.35% 0.1585 54.15);
+  --chart-wicket: oklch(55.67% 0.2056 24.61);
+  --chart-scenario: oklch(53.55% 0.1352 125.33);
+  --chart-grid: oklch(93.98% 0.01 267.36);
+  --chart-ai: oklch(54.13% 0.2466 293.01);
+  --fg: oklch(17.73% 0.0341 269.56);
+  --fg-muted: oklch(48.97% 0.0336 267.99);
+  --fg-faint: oklch(52.52% 0.0311 269.34);
+  --fg-on-primary: oklch(100% 0 0);
+  --fg-accent: oklch(46.73% 0.1158 123.82);
+  --fg-team-a: oklch(49.6% 0.124 244.68);
+  --fg-team-b: oklch(52.13% 0.1339 52.08);
+  --fg-danger: oklch(52.44% 0.1966 24.08);
+  --fg-ai: oklch(49.07% 0.2412 292.58);
+  --fg-success: oklch(50.95% 0.1315 150.49);
+  --shadow-color: oklch(17.5% 0.0337 268.6 / 0.12);
 }
 
+.dark {
+  --canvas: oklch(15.53% 0.0179 268.26);
+  --surface: oklch(19.66% 0.0212 267.55);
+  --raised: oklch(22.72% 0.0246 266.92);
+  --subtle: oklch(25.69% 0.0279 266.47);
+  --hover: oklch(28.97% 0.0311 266.16);
+  --primary: oklch(93.75% 0.2112 121.8);
+  --primary-hover: oklch(95.25% 0.1618 119.79);
+  --accent-subtle: oklch(27.34% 0.0487 122.49);
+  --ai-subtle: oklch(25.09% 0.0627 292.1);
+  --team-a-subtle: oklch(27.37% 0.0488 241.4);
+  --team-b-subtle: oklch(28.54% 0.0459 64.11);
+  --danger-subtle: oklch(25.42% 0.0587 15.6);
+  --success-subtle: oklch(27.36% 0.0434 165.19);
+  --line: oklch(29.77% 0.0308 266.2);
+  --line-strong: oklch(35.7% 0.0348 266.87);
+  --focus: oklch(93.75% 0.2112 121.8);
+  --chart-team-a: oklch(77.3% 0.1357 235.15);
+  --chart-team-b: oklch(80.04% 0.1541 66.98);
+  --chart-wicket: oklch(69.06% 0.1998 19.59);
+  --chart-scenario: oklch(93.75% 0.2112 121.8);
+  --chart-grid: oklch(26.16% 0.0296 267.48);
+  --chart-ai: oklch(76.97% 0.1307 294.1);
+  --fg: oklch(95.76% 0.0087 264.52);
+  --fg-muted: oklch(70.77% 0.0282 264.38);
+  --fg-faint: oklch(64.25% 0.0303 265.33);
+  --fg-on-primary: oklch(15.57% 0.021 126.42);
+  --fg-accent: oklch(93.75% 0.2112 121.8);
+  --fg-team-a: oklch(77.3% 0.1357 235.15);
+  --fg-team-b: oklch(80.04% 0.1541 66.98);
+  --fg-danger: oklch(69.06% 0.1998 19.59);
+  --fg-ai: oklch(76.97% 0.1307 294.1);
+  --fg-success: oklch(79.68% 0.1636 159.69);
+  --shadow-color: oklch(0% 0 0 / 0.45);
+}
+
+/* The theme starts empty: a colour, size, radius or shadow that is not a token does not exist. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-subtle: var(--subtle);
+  --color-hover: var(--hover);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-ai-subtle: var(--ai-subtle);
+  --color-team-a-subtle: var(--team-a-subtle);
+  --color-team-b-subtle: var(--team-b-subtle);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-success-subtle: var(--success-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-focus: var(--focus);
+  --color-chart-team-a: var(--chart-team-a);
+  --color-chart-team-b: var(--chart-team-b);
+  --color-chart-wicket: var(--chart-wicket);
+  --color-chart-scenario: var(--chart-scenario);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-ai: var(--chart-ai);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-fg-on-primary: var(--fg-on-primary);
+  --color-fg-accent: var(--fg-accent);
+  --color-fg-team-a: var(--fg-team-a);
+  --color-fg-team-b: var(--fg-team-b);
+  --color-fg-danger: var(--fg-danger);
+  --color-fg-ai: var(--fg-ai);
+  --color-fg-success: var(--fg-success);
+
+  --font-*: initial;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  --shadow-*: initial;
+  --shadow-low: 0 1px 2px var(--shadow-color);
+  --shadow-raised: 0 8px 24px var(--shadow-color);
+  --shadow-glow: 0 0 24px color-mix(in oklch, var(--chart-scenario) 35%, transparent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Headings shrink on small screens and reach the design size on desktop. */
+  --text-*: initial;
+  --text-display: clamp(2.5rem, 1.75rem + 3.2vw, 4rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2rem, 1.5rem + 2.1vw, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.625rem, 1.3rem + 1.35vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -0.01em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-score: clamp(2rem, 1.5rem + 2.1vw, 3rem);
+  --text-score--line-height: 1;
+  --text-mono-lg: 1.375rem;
+  --text-mono-lg--line-height: 1.3;
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: 1.4;
+
+  --radius-*: initial;
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Keep in step with src/shared/ui/motion/presets.ts */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Small uppercase label above headings and numbers. */
+@utility text-overline {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility focus-ring {
+  @apply outline-2 outline-offset-2 outline-transparent focus-visible:outline-focus;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+  body {
+    background: var(--canvas);
+    color: var(--fg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

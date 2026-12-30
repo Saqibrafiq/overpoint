@@ -7,7 +7,15 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'coverage/**', 'reports/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'coverage/**',
+    'reports/**',
+    'storybook-static/**',
+    'next-env.d.ts',
+  ]),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
 
   ...nextVitals,
@@ -31,6 +39,38 @@ export default defineConfig([
     // Correctness only: class order belongs to Prettier.
     extends: [tailwind.configs['correctness-error']],
     settings: { 'better-tailwindcss': { entryPoint: 'src/app/globals.css' } },
+    rules: {
+      'better-tailwindcss/no-restricted-classes': [
+        'error',
+        {
+          restrict: [
+            {
+              pattern: '^(?:.*:)?[^:\\[]*-\\[[^\\]]+\\](?:/.+)?!?$',
+              message: 'Use a design token from globals.css instead of an arbitrary value.',
+            },
+            {
+              pattern: '^(?:.*:)?\\[[^&\\]]+:[^\\]]+\\]!?$',
+              message: 'Use a utility or a design token instead of an arbitrary property.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...['Literal[value=PATTERN]', 'TemplateElement[value.raw=PATTERN]'].map((selector) => ({
+          selector: selector.replace(
+            'PATTERN',
+            '/#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\\b|\\b(?:rgb|hsl|oklch|oklab)a?\\(/i',
+          ),
+          message: 'Use a colour token from globals.css instead of a hard-coded colour.',
+        })),
+      ],
+    },
   },
 
   {

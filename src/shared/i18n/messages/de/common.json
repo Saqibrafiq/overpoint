@@ -7,5 +7,12 @@
     "label": "Sprache",
     "en": "English",
     "de": "Deutsch"
-  }
+  },
+  "actions": {
+    "close": "Schließen"
+  },
+  "theme": {
+    "toggle": "Zwischen hellem und dunklem Design wechseln"
+  },
+  "notifications": "Benachrichtigungen"
 }

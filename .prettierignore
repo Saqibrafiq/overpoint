@@ -2,6 +2,7 @@
 /.*/
 !/.github/
 !/.vscode/
+!/.storybook/
 /*.md
 !/README.md
 
@@ -10,3 +11,4 @@
 /src/design/
 /coverage/
 /reports/
+/storybook-static/
