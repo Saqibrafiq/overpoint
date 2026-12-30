@@ -10,7 +10,7 @@ import type { ReplayInnings } from '../domain/replay';
 
 const extraKinds: readonly ExtraKind[] = ['wides', 'noBalls', 'byes', 'legByes', 'penalty'];
 
-type HowOut = Pick<Dismissal, 'kind' | 'fielders'> & { bowler: string };
+type HowOut = Pick<Dismissal, 'kind' | 'fielders'> & { bowler: string | null };
 
 /** Turns balls and dismissals into words, in the visitor's language. */
 export function useCricketText() {
@@ -19,7 +19,7 @@ export function useCricketText() {
   const howOut = ({ kind, fielders, bowler }: HowOut) => {
     if (kind === 'run out' && fielders.length === 0) return t('runOutByUnknown');
     const fielder = fielders.join('/') || t('substitute');
-    return t(`dismissals.${kind}`, { bowler, fielder });
+    return t(`dismissals.${kind}`, { bowler: bowler ?? '', fielder });
   };
 
   const runs = (delivery: Delivery) => {

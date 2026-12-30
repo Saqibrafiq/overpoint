@@ -18,6 +18,12 @@ export type DismissalKind =
   | 'retired hurt'
   | 'retired not out';
 
+/** A batter who leaves, or never arrives, between two balls. */
+export type DepartureKind = Extract<
+  DismissalKind,
+  'timed out' | 'retired out' | 'retired hurt' | 'retired not out'
+>;
+
 export interface Dismissal {
   kind: DismissalKind;
   playerOut: string;
@@ -27,7 +33,8 @@ export interface Dismissal {
 /** One ball as it was bowled. Players are identified by id. */
 export interface Delivery {
   batter: string;
-  nonStriker: string;
+  /** Null for the last batter batting alone, where club rules allow it. */
+  nonStriker: string | null;
   bowler: string;
   batterRuns: number;
   extras: Readonly<Partial<Record<ExtraKind, number>>>;
@@ -35,6 +42,15 @@ export interface Delivery {
   dismissals: readonly Dismissal[];
   /** Set when four or six were run, or came from overthrows, instead of a boundary. */
   nonBoundary?: boolean;
+}
+
+/** What club rules can change about a single ball. Without them the Laws apply. */
+export interface DeliveryRules {
+  /** Runs a wide or no-ball is worth before the batters run. */
+  wideRuns?: number;
+  noBallRuns?: number;
+  /** False when a wide counts as one of the balls of the over. */
+  rebowlWides?: boolean;
 }
 
 export type DeliveryError =
@@ -60,7 +76,7 @@ const temporaryRetirements: ReadonlySet<DismissalKind> = new Set([
 ]);
 
 /** Not caused by the ball, so possible whatever was bowled. */
-const unrelatedToBall: readonly DismissalKind[] = [
+const unrelatedToBall: readonly DepartureKind[] = [
   'timed out',
   'retired out',
   'retired hurt',
@@ -89,13 +105,13 @@ export function isWide(delivery: Delivery) {
   return extraRuns(delivery, 'wides') > 0;
 }
 
-function isNoBall(delivery: Delivery) {
+export function isNoBall(delivery: Delivery) {
   return extraRuns(delivery, 'noBalls') > 0;
 }
 
-/** Wides and no-balls are bowled again and do not count towards the over. */
-export function isLegal(delivery: Delivery) {
-  return !isWide(delivery) && !isNoBall(delivery);
+/** Wides and no-balls are bowled again, unless club rules count wides towards the over. */
+export function countsInOver(delivery: Delivery, { rebowlWides = true }: DeliveryRules = {}) {
+  return !isNoBall(delivery) && (!isWide(delivery) || !rebowlWides);
 }
 
 export function totalRuns(delivery: Delivery) {
@@ -117,14 +133,26 @@ export function countsAsWicket({ kind }: Dismissal) {
   return !temporaryRetirements.has(kind);
 }
 
+export function isDeparture(kind: DismissalKind): kind is DepartureKind {
+  return unrelatedToBall.some((departure) => departure === kind);
+}
+
+/** Only these count off a no-ball, and off a free hit. */
+export function isPossibleOnNoBall({ kind }: Dismissal) {
+  return possibleOnNoBall.has(kind);
+}
+
 export function isBowlerWicket({ kind }: Dismissal) {
   return bowlerWickets.has(kind);
 }
 
 /** Whether the batters end up at swapped ends. Boundaries are even, so they never change this. */
-export function battersCrossed(delivery: Delivery) {
-  // One run of a wide or no-ball is the penalty itself; only the rest was run.
-  const automatic = isLegal(delivery) ? 0 : 1;
+export function battersCrossed(
+  delivery: Delivery,
+  { wideRuns = 1, noBallRuns = 1 }: DeliveryRules = {},
+) {
+  // The penalty for a wide or no-ball is not run; only the rest is.
+  const automatic = (isWide(delivery) ? wideRuns : 0) + (isNoBall(delivery) ? noBallRuns : 0);
   const ran =
     delivery.batterRuns + extraRuns(delivery, 'wides', 'noBalls', 'byes', 'legByes') - automatic;
   return ran % 2 === 1;
@@ -148,9 +176,9 @@ function hasPossibleExtras(delivery: Delivery) {
 }
 
 function hasPossibleDismissals(delivery: Delivery) {
-  return delivery.dismissals.every(({ kind }) => {
-    if (isWide(delivery)) return possibleOnWide.has(kind);
-    return !isNoBall(delivery) || possibleOnNoBall.has(kind);
+  return delivery.dismissals.every((dismissal) => {
+    if (isWide(delivery)) return possibleOnWide.has(dismissal.kind);
+    return !isNoBall(delivery) || isPossibleOnNoBall(dismissal);
   });
 }
 

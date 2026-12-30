@@ -1,13 +1,22 @@
-import type { Dismissal } from '../delivery/delivery';
+import type { DeliveryRules, Dismissal } from '../delivery/delivery';
 
-export interface InningsRules {
+export interface InningsRules extends DeliveryRules {
   ballsPerOver: number;
   maxOvers: number;
   /** Ten in a normal innings, two in a super over. */
   maxWickets: number;
   /** Legal balls in overs the umpires miscounted, by over index (the first over is 0). */
   miscountedOvers?: Readonly<Record<number, number>>;
+  /** The ball after a no-ball is a free hit. */
+  freeHit?: boolean;
+  /** The last batter may continue alone. `maxWickets` then includes that batter. */
+  lastManStands?: boolean;
+  /** Null when there is no limit. */
+  maxOversPerBowler?: number | null;
 }
+
+/** The bowler is null if the innings had none yet. */
+export type BatterDismissal = Dismissal & { bowler: string | null };
 
 export interface BatterCard {
   player: string;
@@ -16,7 +25,7 @@ export interface BatterCard {
   fours: number;
   sixes: number;
   /** Why the batter left. Missing while not out. Someone who retired hurt can return. */
-  dismissal?: Dismissal & { bowler: string };
+  dismissal?: BatterDismissal;
 }
 
 export interface BowlerCard {
@@ -30,7 +39,8 @@ export interface BowlerCard {
 }
 
 export interface Partnership {
-  batters: readonly [string, string];
+  /** One name while the last batter bats alone. */
+  batters: readonly string[];
   runs: number;
   balls: number;
 }
@@ -65,6 +75,10 @@ export interface InningsState {
   wickets: number;
   completedOvers: number;
   currentOver: CurrentOver;
+  /** Everyone who bowled in the over before this one. They may not bowl this one. */
+  previousBowlers: readonly string[];
+  /** Whether the next ball is a free hit. */
+  isFreeHit: boolean;
   ends: Ends;
   batters: readonly BatterCard[];
   bowlers: readonly BowlerCard[];

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ball, collapse, innings, out, play, repeat } from '../testing/builders';
-import { addPenaltyRuns, applyDelivery, closeInnings } from './innings';
+import { addPenaltyRuns, applyDelivery, closeInnings, raiseTarget } from './innings';
 
 const single = ball({ batterRuns: 1 });
 const wide = ball({ extras: { wides: 1 } });
@@ -111,6 +111,13 @@ describe('penalty runs', () => {
     const finished = play(innings({ maxOvers: 1 }), ...repeat(6, ball()));
 
     expect(addPenaltyRuns(finished, 5)).toMatchObject({ runs: 5, end: 'overs' });
+  });
+});
+
+describe('raiseTarget', () => {
+  it('changes nothing without a target', () => {
+    expect(raiseTarget(innings({}, 10), 5).target).toBe(15);
+    expect(raiseTarget(innings(), 5).target).toBeNull();
   });
 });
 
