@@ -9,7 +9,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "arch": "depcruise src --config .dependency-cruiser.mjs",
+    "knip": "knip",
+    "dupes": "jscpd src",
+    "check": "pnpm run \"/^(format:check|lint|typecheck|arch|knip)$/\"",
+    "prepare": "lefthook install"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -17,14 +25,27 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "jscpd": "^5.5.0",
+    "knip": "^6.59.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "typescript-eslint": "^8.79.0"
   },
   "packageManager": "pnpm@10.29.1"
 }
