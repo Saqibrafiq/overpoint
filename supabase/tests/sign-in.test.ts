@@ -1,18 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readEmail, readLocalSupabase } from '../../test/local-supabase';
+import { readEmail } from '../../test/local-supabase';
+import { cookies, useLocalSupabase } from './browser';
 import { db } from './database';
 
-const cookies = new Map<string, string>();
-vi.mock('next/headers', () => ({
-  headers: () => Promise.resolve(new Headers({ origin: 'http://localhost:3000' })),
-  cookies: () =>
-    Promise.resolve({
-      getAll: () => [...cookies].map(([name, value]) => ({ name, value })),
-      set: (name: string, value: string) =>
-        value ? cookies.set(name, value) : cookies.delete(name),
-    }),
-}));
+vi.mock('next/headers', async () => (await import('./browser')).nextHeaders);
 
 async function loadAuth() {
   const actions = await import('@/features/auth/server/actions');
@@ -30,9 +22,7 @@ async function signIn(address: string) {
   return { link, token, result: await confirmLink(token) };
 }
 
-beforeAll(() => {
-  for (const [name, value] of Object.entries(readLocalSupabase())) vi.stubEnv(name, value);
-}, 30_000);
+beforeAll(useLocalSupabase, 30_000);
 
 let address: string;
 beforeEach(() => {

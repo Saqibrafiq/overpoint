@@ -1,0 +1,1 @@
+ALTER TABLE "invitations" ADD CONSTRAINT "invitations_email_lower_case" CHECK ("invitations"."email" = lower("invitations"."email"));

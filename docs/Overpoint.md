@@ -476,6 +476,8 @@ Each requirement has acceptance criteria in Given / When / Then form.
 
 **FR-AC-03 (M) Invitations.** Admins MUST be able to invite people by email with a role. Invitations expire after 7 days and can be revoked.
 
+- _Given_ an invitation link, _when_ someone signs in with a different email address, _then_ they can't join the club.
+
 **FR-AC-04 (M) Club isolation.** Every read and write of club data MUST be authorised in the database by row-level security. _(ADR-0007)_
 
 - _Given_ a user who belongs only to Club A, _when_ they request any Club B data through any route or directly through the database API, _then_ the request returns nothing or is rejected.
@@ -1243,7 +1245,7 @@ Options considered:
 1. **Supabase** (EU region) provides Postgres, Auth (email magic links), Realtime and Storage (for weekly event exports).
 2. **Drizzle ORM** defines the schema in TypeScript and generates versioned SQL migrations. Migrations are the only way to change the schema (DR-07).
 3. **Row-level security on every club-data table.** Policies are written in SQL migrations, based on the user's membership and role in the row's club. The anon role can read only public matches and their events. Policies are tested in CI against a local Supabase instance, for every role and for cross-club access (NFR-SEC-01).
-4. **Writes go through server actions**, which validate input with Zod, check the role again and use the user's session. The service-role key is used only in tightly scoped server code (e.g. invitation acceptance) and never reaches the client.
+4. **Writes go through server actions**, which validate input with Zod, check the role again and use the user's session. The service-role key is used only in tightly scoped server code, if at all, and never reaches the client.
 5. **Scoring lock** is a row per match (holder user and device), changed only through a database function that checks the role, so a handover is atomic.
 6. **Realtime:** viewers subscribe to inserts on `match_events` for one match, through Supabase Realtime, which respects RLS. If the realtime connection drops, the client falls back to polling every 10 seconds until it reconnects.
 7. **Supabase access is wrapped** behind small repository modules in each feature's `server/` folder, so the rest of the code does not depend on Supabase directly.
@@ -1253,6 +1255,8 @@ Options considered:
 11. **Taking over the lock** needs a device that has all synced events, but not the old device, whose battery may be flat (US-9).
 12. **Sign-in links open a page with a button.** Email scanners open every link they find, which would use up a link that signs in directly.
 13. **Users export and delete their own data through database functions** that only know the signed-in user, so the app needs no service-role key for it.
+14. **An invitation needs two things:** its secret link, and a sign-in with the invited address. A forwarded link is useless to anyone else. Accepting it is a database function too.
+15. **The product owner creates clubs** with `private.create_club()` in the SQL editor of the project. It returns the invitation link for the first admin (FR-AC-06).
 
 ### Consequences
 
