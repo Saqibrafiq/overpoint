@@ -12,10 +12,21 @@
     "close": "Schließen",
     "tryAgain": "Noch einmal versuchen",
     "goHome": "Zur Startseite",
-    "reload": "Neu laden"
+    "reload": "Neu laden",
+    "browseMatches": "Alle Spiele ansehen"
   },
   "theme": {
     "toggle": "Zwischen hellem und dunklem Design wechseln"
   },
-  "notifications": "Benachrichtigungen"
+  "notifications": "Benachrichtigungen",
+  "site": {
+    "home": "Overpoint, Startseite",
+    "navigation": "Hauptnavigation",
+    "menu": "Menü",
+    "matches": "Spiele",
+    "github": "GitHub",
+    "product": "Produkt",
+    "project": "Projekt",
+    "attribution": "Ball-für-Ball-Daten von <link>Cricsheet</link>. Overpoint ist ein unabhängiges Projekt und steht in keiner Verbindung zu Cricketverbänden, Ligen, Teams oder Sendern."
+  }
 }

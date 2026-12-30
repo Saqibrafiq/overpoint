@@ -4,7 +4,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
   extend: {
     // Without these names, a size such as text-h1 would be mistaken for a colour.
-    theme: { text: ['display', 'h1', 'h2', 'h3', 'h4', 'score', 'mono-lg', 'mono-sm'] },
+    theme: { text: ['monogram', 'display', 'h1', 'h2', 'h3', 'h4', 'score', 'mono-lg', 'mono-sm'] },
     classGroups: {
       'font-size': ['text-overline'],
       shadow: ['shadow-low', 'shadow-raised', 'shadow-glow'],

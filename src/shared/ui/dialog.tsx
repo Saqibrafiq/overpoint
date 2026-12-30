@@ -12,9 +12,10 @@ export const DialogTrigger = DialogPrimitive.Trigger;
 
 export function DialogContent({
   className,
+  closeClassName,
   children,
   ...props
-}: ComponentProps<typeof DialogPrimitive.Content>) {
+}: ComponentProps<typeof DialogPrimitive.Content> & { closeClassName?: string }) {
   const t = useTranslations('common.actions');
 
   return (
@@ -33,7 +34,7 @@ export function DialogContent({
             variant="ghost"
             size="icon"
             aria-label={t('close')}
-            className="absolute top-4 right-4"
+            className={cn('absolute top-4 right-4', closeClassName)}
           >
             <X aria-hidden />
           </Button>

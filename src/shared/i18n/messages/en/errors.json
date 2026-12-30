@@ -12,7 +12,8 @@
     "notFound": {
       "badge": "404 · Page not found",
       "title": "This page left the chart",
-      "description": "We couldn’t find that match or page. The link may have a typo, or the match has moved."
+      "description": "We couldn’t find that match or page. The link may have a typo, or the match has moved.",
+      "suggestions": "Or replay one of these"
     },
     "broken": {
       "badge": "500 · Our mistake",

@@ -6,6 +6,8 @@ import { env } from './src/shared/config/env';
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The server reads the match list from disk, which the deployment would otherwise leave out.
+  outputFileTracingIncludes: { '/**': ['./public/data/index.json'] },
   turbopack: {
     rules: {
       '*.css': {

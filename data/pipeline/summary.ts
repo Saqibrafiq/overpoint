@@ -10,7 +10,8 @@ function formatOvers({ completedOvers, currentOver }: InningsState) {
 
 /** The entry of a match in the search index. Super overs only show in the outcome. */
 export function summariseMatch(match: MatchFile, finals: readonly InningsState[]): MatchSummary {
-  const { id, date, format, gender, competition, stage, venue, city, teams, outcome } = match;
+  const { id, date, season, format, gender, competition, stage, venue, city, teams, outcome } =
+    match;
   const scores = finals.flatMap((final, index) => {
     const innings = match.innings[index];
     if (!innings || innings.superOver) return [];
@@ -18,5 +19,5 @@ export function summariseMatch(match: MatchFile, finals: readonly InningsState[]
     return [{ team: innings.team, runs, wickets, overs: formatOvers(final) }];
   });
   const details = compact({ competition, stage, city });
-  return { id, date, format, gender, ...details, venue, teams, outcome, scores };
+  return { id, date, season, format, gender, ...details, venue, teams, outcome, scores };
 }

@@ -12,7 +12,8 @@
     "notFound": {
       "badge": "404 · Seite nicht gefunden",
       "title": "Diese Seite ist vom Kurs abgekommen",
-      "description": "Wir konnten dieses Spiel oder diese Seite nicht finden. Vielleicht enthält der Link einen Tippfehler, oder das Spiel ist umgezogen."
+      "description": "Wir konnten dieses Spiel oder diese Seite nicht finden. Vielleicht enthält der Link einen Tippfehler, oder das Spiel ist umgezogen.",
+      "suggestions": "Oder sieh dir eines dieser Spiele an"
     },
     "broken": {
       "badge": "500 · Unser Fehler",

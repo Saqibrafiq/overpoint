@@ -6,6 +6,8 @@ import type { ReactNode } from 'react';
 import { routing } from '@/shared/i18n/routing';
 import { OfflineNotice } from '@/shared/ui/feedback/offline-notice';
 import { MotionProvider } from '@/shared/ui/motion/motion-provider';
+import { SiteFooter } from '@/shared/ui/site/site-footer';
+import { SiteHeader } from '@/shared/ui/site/site-header';
 import { ThemeProvider } from '@/shared/ui/theme-provider';
 import { Toaster } from '@/shared/ui/toaster';
 import { fontVariables } from '../fonts';
@@ -30,7 +32,11 @@ export default async function LocaleLayout({ children }: Readonly<{ children: Re
         <ThemeProvider>
           <NextIntlClientProvider>
             <NuqsAdapter>
-              <MotionProvider>{children}</MotionProvider>
+              <MotionProvider>
+                <SiteHeader />
+                {children}
+                <SiteFooter />
+              </MotionProvider>
             </NuqsAdapter>
             <Toaster />
             <OfflineNotice />

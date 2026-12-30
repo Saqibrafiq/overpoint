@@ -1,1 +1,18 @@
-{ "title": "Overpoint", "tagline": "Every match, explained." }
+{
+  "badge": "Ball-by-ball match intelligence",
+  "title": "Every match,<br></br> <accent>explained.</accent>",
+  "tagline": "Replay any T20 or one-day match ball by ball. See win probability, the moments that turned it, and what could have changed the result.",
+  "data": "Open ball-by-ball data from Cricsheet · free, no account, no tracking",
+  "quickFilters": {
+    "label": "Quick filters",
+    "close": "Close finishes",
+    "chase": "Big chases",
+    "women": "Women’s T20",
+    "oneDay": "One-day"
+  },
+  "featured": {
+    "overline": "Featured",
+    "title": "Matches worth replaying",
+    "viewAll": "View all"
+  }
+}

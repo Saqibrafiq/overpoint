@@ -3,6 +3,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '../../../test/render';
 import { MotionProvider } from './motion/motion-provider';
 
+// Stories run without Next.js, which Storybook itself stands in for.
+vi.mock('next/navigation', async (original) => ({
+  ...(await original<typeof import('next/navigation')>()),
+  useRouter: () => ({}),
+}));
+
 type StoryModule = { default: Meta } & Record<string, StoryObj>;
 
 const modules = import.meta.glob<StoryModule>('../../**/*.stories.tsx', { eager: true });
