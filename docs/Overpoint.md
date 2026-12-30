@@ -1257,6 +1257,7 @@ Options considered:
 13. **Users export and delete their own data through database functions** that only know the signed-in user, so the app needs no service-role key for it.
 14. **An invitation needs two things:** its secret link, and a sign-in with the invited address. A forwarded link is useless to anyone else. Accepting it is a database function too.
 15. **The product owner creates clubs** with `private.create_club()` in the SQL editor of the project. It returns the invitation link for the first admin (FR-AC-06).
+16. **Admins send invitation links themselves** for now, in any app they like. Sending them by email follows with the email service that sign-in needs before real clubs join.
 
 ### Consequences
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { AuthPage, type AuthSearchParams, ConfirmPanel } from '@/features/auth';
+import { type AuthSearchParams, ConfirmPanel } from '@/features/auth';
+import { PanelPage } from '@/shared/ui/site/panel-page';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('auth.confirm');
@@ -10,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ConfirmPage({ searchParams }: AuthSearchParams) {
   return (
-    <AuthPage>
+    <PanelPage>
       <ConfirmPanel searchParams={searchParams} />
-    </AuthPage>
+    </PanelPage>
   );
 }

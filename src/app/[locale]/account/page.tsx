@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
-import { AccountPanel, AuthPage } from '@/features/auth';
+import { AccountPanel } from '@/features/auth';
+import { MyClubsPanel } from '@/features/club-admin';
+import { PanelPage } from '@/shared/ui/site/panel-page';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('auth.account');
@@ -11,8 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AccountPage() {
   const t = useTranslations('auth.account');
   return (
-    <AuthPage title={t('title')}>
+    <PanelPage title={t('title')} isWide>
+      <MyClubsPanel />
       <AccountPanel />
-    </AuthPage>
+    </PanelPage>
   );
 }

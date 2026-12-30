@@ -1,0 +1,146 @@
+{
+  "title": "Club",
+  "sections": "Sections of the club page",
+  "form": {
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved"
+  },
+  "archive": {
+    "show": "Archived ({count})",
+    "archive": "Archive",
+    "restore": "Restore",
+    "archived": "Archived",
+    "restored": "Back in use",
+    "hint": "Archived entries can’t be picked for new matches. Old matches keep them."
+  },
+  "players": {
+    "tab": "Players",
+    "title": "Players",
+    "add": "Add player",
+    "addHint": "Only the name is required. The public sees initials until the player agrees to more.",
+    "editOne": "Edit {name}",
+    "editHint": "Changes also show in old matches.",
+    "empty": "No players yet",
+    "emptyAdmin": "Add the people who play for your club.",
+    "emptyMember": "An admin of the club can add them.",
+    "name": "Name",
+    "shirtNumber": "Shirt number",
+    "battingHand": "Batting hand",
+    "unknown": "Not known",
+    "hands": { "right": "Right", "left": "Left" },
+    "bats": { "right": "Right-handed", "left": "Left-handed" },
+    "bowlingStyle": "Bowling style",
+    "bowlingPlaceholder": "Right-arm off spin",
+    "member": "Their account",
+    "noMember": "No account linked",
+    "adult": "This player is 18 or older",
+    "isPublic": "Name is public",
+    "invalid": {
+      "name": "Enter a name with up to 80 characters.",
+      "shirtNumber": "Enter a number from 0 to 999, or leave it empty.",
+      "bowlingStyle": "Use up to 40 characters.",
+      "adult": "Overpoint is for adult players only. Please confirm the age."
+    }
+  },
+  "consent": {
+    "label": "Show the full name to the public",
+    "hint": "Turn this on only if the player agreed. Otherwise the public sees “{name}”.",
+    "ownLabel": "Show my full name to the public",
+    "ownHint": "If this is off, the public sees you as “{name}”. Your club always sees your name."
+  },
+  "teams": {
+    "tab": "Teams",
+    "title": "Teams",
+    "add": "Add team",
+    "addHint": "For example your first and second team.",
+    "edit": "Edit team",
+    "editOne": "Edit {name}",
+    "editHint": "The new name also shows in old matches.",
+    "empty": "No teams yet",
+    "emptyAdmin": "Add your first team. Every match belongs to one.",
+    "emptyMember": "An admin of the club can add them.",
+    "name": "Team name",
+    "placeholder": "1st XI",
+    "invalid": "Enter a name with up to 60 characters."
+  },
+  "roles": {
+    "label": "Role",
+    "names": { "admin": "Admin", "scorer": "Scorer", "member": "Member" },
+    "choices": {
+      "admin": "Admin: manages the club",
+      "scorer": "Scorer: sets up and scores matches",
+      "member": "Member: watches all club matches"
+    },
+    "offers": {
+      "admin": "As an admin, you manage the club, its players and its matches.",
+      "scorer": "As a scorer, you set up and score the club’s matches.",
+      "member": "As a member, you can watch all matches of the club."
+    }
+  },
+  "members": {
+    "tab": "Members",
+    "title": "Members",
+    "you": "You",
+    "editOne": "Edit {email}",
+    "editHint": "Change what this person may do, or remove them.",
+    "remove": "Remove from club",
+    "leave": "Leave club",
+    "removed": "Removed from the club",
+    "removeHint": "Access ends right away. The player entry and old matches stay."
+  },
+  "invite": {
+    "action": "Invite",
+    "title": "Invite someone",
+    "description": "You get a link that you can send in any app. It is valid for 7 days.",
+    "email": "Their email",
+    "invalid": "Enter an email address like name@example.com.",
+    "create": "Create link",
+    "link": "Invitation link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Your browser didn’t allow copying. Select the link and copy it yourself.",
+    "linkHint": "Copy it now, because it won’t be shown again. It only works for the email address you entered."
+  },
+  "invitations": {
+    "title": "Open invitations",
+    "validUntil": "valid until {date}",
+    "expired": "Expired",
+    "withdraw": "Withdraw",
+    "withdrawOne": "Withdraw the invitation for {email}",
+    "withdrawn": "Invitation withdrawn"
+  },
+  "settings": {
+    "tab": "Settings",
+    "title": "Club settings",
+    "name": "Club name",
+    "shortName": "Short name",
+    "grounds": "Home grounds, one per line",
+    "language": "Language",
+    "visibility": "New matches are visible to",
+    "visibilities": { "members": "Club members only", "public": "Everyone with the link" },
+    "invalid": {
+      "name": "Enter a name with up to 80 characters.",
+      "shortName": "Enter a short name with up to 12 characters.",
+      "grounds": "Enter up to 10 grounds, each with up to 80 characters."
+    }
+  },
+  "invitation": {
+    "page": "Invitation",
+    "title": "Join {club}",
+    "join": "Join the club",
+    "signIn": "Sign in to join",
+    "signInHint": "Sign in with the email address that was invited. You don’t need a password.",
+    "otherAddress": "This invitation is for another email address than the one you’re signed in with.",
+    "switch": "Sign in with another email",
+    "over": {
+      "title": "This invitation is over",
+      "description": "It has expired, was withdrawn or was already used. Ask the club for a new one.",
+      "action": "Go to my clubs"
+    }
+  },
+  "mine": {
+    "title": "Your clubs",
+    "empty": "You’re not in a club yet. Ask an admin of your club for an invitation link."
+  }
+}

@@ -10,6 +10,8 @@ const memberRow = z
     joinedAt,
   }));
 
+export type Member = z.infer<typeof memberRow>;
+
 /** Everyone in the club with their email address, which only admins may see. */
 export async function readMembers({ supabase, clubId }: AdminClient) {
   return readRows(memberRow, await supabase.rpc('club_members', { club_id: clubId }));

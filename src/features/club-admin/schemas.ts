@@ -37,6 +37,28 @@ export const newPlayerSchema = playerSchema.extend({ adultConfirmed: z.literal(t
 export const invitationSchema = z.object({ email: emailSchema, role: roleSchema });
 export const invitationTokenSchema = z.string().regex(/^[\w-]{43,72}$/);
 
+/** The forms hold text only. These turn it into what the actions expect. */
+export const clubFormSchema = clubSchema.extend({
+  grounds: z
+    .string()
+    .transform((lines) => lines.split('\n').filter((line) => line.trim()))
+    .pipe(clubSchema.shape.grounds),
+});
+
+export const playerFormSchema = playerSchema.extend({
+  shirtNumber: z
+    .string()
+    .trim()
+    .transform((digits) => (digits ? Number(digits) : null))
+    .pipe(playerSchema.shape.shirtNumber),
+  battingHand: z.enum(['', 'right', 'left']).transform((hand) => hand || null),
+  userId: z
+    .string()
+    .transform((id) => id || null)
+    .pipe(playerSchema.shape.userId),
+  adultConfirmed: z.boolean().pipe(z.literal(true)),
+});
+
 export type ClubProfile = z.infer<typeof clubSchema>;
 export type PlayerProfile = z.infer<typeof playerSchema>;
 export type Invitation = z.infer<typeof invitationSchema>;

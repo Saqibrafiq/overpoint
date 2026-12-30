@@ -10,6 +10,7 @@ const load = async () => ({
   ...(await import('@/features/club-admin/server/access')),
   ...(await import('@/features/club-admin/server/members')),
   ...(await import('@/features/club-admin/server/invitations')),
+  ...(await import('@/features/club-admin/server/read-club')),
   // Last, because some actions are named after the function they call.
   ...(await import('@/features/club-admin/server/actions')),
 });
@@ -171,6 +172,7 @@ describe('invitations', () => {
       clubName: 'Action Cricket Club',
       role: 'scorer',
       isForMe: false,
+      isSignedIn: false,
     });
     expect(await actions.acceptInvitation(second.data)).toEqual(
       failed('unauthorized', 'signInFirst'),
@@ -182,6 +184,11 @@ describe('invitations', () => {
     await expect(actions.readOffer(first.data)).rejects.toMatchObject(over.error);
     expect(await actions.acceptInvitation(second.data)).toEqual({ ok: true, data: club });
     expect(await actions.saveClub(club, profile)).toEqual(forbidden);
+    expect(await actions.readMyClubs()).toMatchObject([{ role: 'scorer', club: { id: club } }]);
+    // Email addresses are for admins only.
+    const seen = await actions.readClub(club);
+    expect(seen).toMatchObject({ isAdmin: false, members: [], invitations: [] });
+    expect(seen?.club.players.length).toBeGreaterThan(0);
 
     continueAs(admin);
     expect(await actions.invite(club, invitation)).toEqual(failed('conflict', 'alreadyMember'));
@@ -213,6 +220,14 @@ describe('invitations', () => {
 });
 
 describe('everyone else', () => {
+  it('does not see the club', async () => {
+    const { readClub } = await load();
+    continueAs(guest);
+    expect(await readClub(club)).toBeNull();
+    continueAs(admin);
+    expect(await readClub(club)).toMatchObject({ isAdmin: true, club: { id: club } });
+  });
+
   const id = randomUUID();
   type Actions = Awaited<ReturnType<typeof load>>;
   const adminActions: [string, (actions: Actions, clubId: string) => Promise<unknown>][] = [

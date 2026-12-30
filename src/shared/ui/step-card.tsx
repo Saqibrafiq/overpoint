@@ -1,9 +1,9 @@
 'use client';
 
 import { type ReactNode, useEffect, useRef } from 'react';
-import { Card } from '@/shared/ui/card';
+import { Card } from './card';
 
-interface AuthCardProps {
+interface StepCardProps {
   icon: ReactNode;
   title: string;
   description: ReactNode;
@@ -12,8 +12,8 @@ interface AuthCardProps {
   children: ReactNode;
 }
 
-/** One step of signing in: what it is about, and one thing to do. */
-export function AuthCard({ icon, title, description, isUpdate = false, children }: AuthCardProps) {
+/** One step on its own page: what it is about, and one thing to do. */
+export function StepCard({ icon, title, description, isUpdate = false, children }: StepCardProps) {
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
