@@ -8,7 +8,7 @@ import type { ActionResult } from '@/shared/lib/action-result';
 import { useAction } from '@/shared/lib/use-action';
 import { Button } from '@/shared/ui/button';
 import { FieldError } from '@/shared/ui/feedback/field-error';
-import { AuthCard } from './auth-card';
+import { StepCard } from '@/shared/ui/step-card';
 
 interface ConfirmSignInProps {
   /** Signs in with the token of the link. */
@@ -25,7 +25,7 @@ export function ConfirmSignIn({ confirmLink, returnPath }: ConfirmSignInProps) {
   const { run, isPending, error } = useAction();
 
   return (
-    <AuthCard icon={<ShieldCheck aria-hidden />} title={t('title')} description={t('description')}>
+    <StepCard icon={<ShieldCheck aria-hidden />} title={t('title')} description={t('description')}>
       <div className="flex flex-col gap-4">
         {error?.kind === 'validation' ? (
           <Button size="lg" asChild>
@@ -46,6 +46,6 @@ export function ConfirmSignIn({ confirmLink, returnPath }: ConfirmSignInProps) {
         )}
         <FieldError id="confirm-error" message={error && errors(error.messageKey)} />
       </div>
-    </AuthCard>
+    </StepCard>
   );
 }

@@ -2,7 +2,7 @@
 
 Live scoring for cricket clubs: score a match ball by ball on a phone, even without signal, share a live scorecard, and look back at the turning points afterwards.
 
-> Early development. So far you can browse and replay professional matches from [Cricsheet](https://cricsheet.org), which later become the demo. The rules, events and database for club matches are in place, and you can sign in. Scoring comes next.
+> Early development. So far you can browse and replay professional matches from [Cricsheet](https://cricsheet.org), which later become the demo. The rules, events and database for club matches are in place, you can sign in, and clubs can manage their players, teams and members. Match setup and scoring come next.
 
 The full plan is in [docs/Overpoint.md](docs/Overpoint.md).
 
@@ -40,6 +40,12 @@ pnpm db:stop
 ```
 
 Tables are defined in `src/db/schema`. After a change, `pnpm db:generate` writes the migration. Access rules are SQL, in migrations made with `pnpm db:generate --custom`. These commands use the local database unless `DATABASE_URL` is set.
+
+Only the product owner creates clubs, with one query. It returns the path of the invitation link for the first admin:
+
+```sql
+select private.create_club('Riverside Cricket Club', 'RCC', 'admin@example.com');
+```
 
 ## Checks
 

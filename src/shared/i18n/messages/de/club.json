@@ -1,0 +1,146 @@
+{
+  "title": "Verein",
+  "sections": "Bereiche der Vereinsseite",
+  "form": {
+    "save": "Speichern",
+    "saving": "Wird gespeichert …",
+    "saved": "Gespeichert"
+  },
+  "archive": {
+    "show": "Archiviert ({count})",
+    "archive": "Archivieren",
+    "restore": "Wiederherstellen",
+    "archived": "Archiviert",
+    "restored": "Wieder verfügbar",
+    "hint": "Archivierte Einträge stehen für neue Spiele nicht zur Auswahl. In alten Spielen bleiben sie."
+  },
+  "players": {
+    "tab": "Spieler",
+    "title": "Spieler",
+    "add": "Hinzufügen",
+    "addHint": "Nur der Name ist nötig. Öffentlich erscheinen Initialen, bis die Person mehr erlaubt.",
+    "editOne": "{name} bearbeiten",
+    "editHint": "Änderungen erscheinen auch in alten Spielen.",
+    "empty": "Noch keine Spieler",
+    "emptyAdmin": "Füge die Leute hinzu, die für deinen Verein spielen.",
+    "emptyMember": "Ein Admin des Vereins kann sie hinzufügen.",
+    "name": "Name",
+    "shirtNumber": "Trikotnummer",
+    "battingHand": "Schlaghand",
+    "unknown": "Nicht bekannt",
+    "hands": { "right": "Rechts", "left": "Links" },
+    "bats": { "right": "Rechtshändig", "left": "Linkshändig" },
+    "bowlingStyle": "Bowling-Stil",
+    "bowlingPlaceholder": "Right-arm off spin",
+    "member": "Zugehöriges Konto",
+    "noMember": "Kein Konto verknüpft",
+    "adult": "Diese Person ist mindestens 18 Jahre alt",
+    "isPublic": "Name öffentlich",
+    "invalid": {
+      "name": "Gib einen Namen mit höchstens 80 Zeichen ein.",
+      "shirtNumber": "Gib eine Zahl von 0 bis 999 ein oder lass das Feld leer.",
+      "bowlingStyle": "Höchstens 40 Zeichen.",
+      "adult": "Overpoint ist nur für Erwachsene. Bitte bestätige das Alter."
+    }
+  },
+  "consent": {
+    "label": "Vollen Namen öffentlich zeigen",
+    "hint": "Nur einschalten, wenn die Person zugestimmt hat. Sonst erscheint öffentlich „{name}“.",
+    "ownLabel": "Meinen vollen Namen öffentlich zeigen",
+    "ownHint": "Ist das aus, erscheinst du öffentlich als „{name}“. Dein Verein sieht deinen Namen immer."
+  },
+  "teams": {
+    "tab": "Teams",
+    "title": "Teams",
+    "add": "Hinzufügen",
+    "addHint": "Zum Beispiel deine erste und zweite Mannschaft.",
+    "edit": "Team bearbeiten",
+    "editOne": "{name} bearbeiten",
+    "editHint": "Der neue Name erscheint auch in alten Spielen.",
+    "empty": "Noch keine Teams",
+    "emptyAdmin": "Füge dein erstes Team hinzu. Jedes Spiel gehört zu einem.",
+    "emptyMember": "Ein Admin des Vereins kann sie hinzufügen.",
+    "name": "Teamname",
+    "placeholder": "1. Mannschaft",
+    "invalid": "Gib einen Namen mit höchstens 60 Zeichen ein."
+  },
+  "roles": {
+    "label": "Rolle",
+    "names": { "admin": "Admin", "scorer": "Scorer", "member": "Mitglied" },
+    "choices": {
+      "admin": "Admin: verwaltet den Verein",
+      "scorer": "Scorer: legt Spiele an und scort",
+      "member": "Mitglied: sieht alle Vereinsspiele"
+    },
+    "offers": {
+      "admin": "Als Admin verwaltest du den Verein, seine Spieler und seine Spiele.",
+      "scorer": "Als Scorer legst du die Spiele des Vereins an und scorst sie.",
+      "member": "Als Mitglied kannst du alle Spiele des Vereins sehen."
+    }
+  },
+  "members": {
+    "tab": "Mitglieder",
+    "title": "Mitglieder",
+    "you": "Du",
+    "editOne": "{email} bearbeiten",
+    "editHint": "Ändere, was diese Person darf, oder entferne sie.",
+    "remove": "Aus dem Verein entfernen",
+    "leave": "Verein verlassen",
+    "removed": "Aus dem Verein entfernt",
+    "removeHint": "Der Zugang endet sofort. Der Spielereintrag und alte Spiele bleiben."
+  },
+  "invite": {
+    "action": "Einladen",
+    "title": "Jemanden einladen",
+    "description": "Du bekommst einen Link, den du in jeder App verschicken kannst. Er gilt 7 Tage.",
+    "email": "E-Mail der Person",
+    "invalid": "Gib eine E-Mail-Adresse wie name@example.com ein.",
+    "create": "Link erstellen",
+    "link": "Einladungslink",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "copyFailed": "Dein Browser hat das Kopieren nicht erlaubt. Markiere den Link und kopiere ihn selbst.",
+    "linkHint": "Kopiere ihn jetzt, denn er wird nicht noch einmal angezeigt. Er gilt nur für die eingegebene E-Mail-Adresse."
+  },
+  "invitations": {
+    "title": "Offene Einladungen",
+    "validUntil": "gültig bis {date}",
+    "expired": "Abgelaufen",
+    "withdraw": "Zurückziehen",
+    "withdrawOne": "Einladung für {email} zurückziehen",
+    "withdrawn": "Einladung zurückgezogen"
+  },
+  "settings": {
+    "tab": "Verein",
+    "title": "Vereinsdaten",
+    "name": "Vereinsname",
+    "shortName": "Kurzname",
+    "grounds": "Heimplätze, einer pro Zeile",
+    "language": "Sprache",
+    "visibility": "Neue Spiele sehen",
+    "visibilities": { "members": "Nur Vereinsmitglieder", "public": "Alle mit dem Link" },
+    "invalid": {
+      "name": "Gib einen Namen mit höchstens 80 Zeichen ein.",
+      "shortName": "Gib einen Kurznamen mit höchstens 12 Zeichen ein.",
+      "grounds": "Gib höchstens 10 Plätze mit je höchstens 80 Zeichen ein."
+    }
+  },
+  "invitation": {
+    "page": "Einladung",
+    "title": "{club} beitreten",
+    "join": "Dem Verein beitreten",
+    "signIn": "Anmelden und beitreten",
+    "signInHint": "Melde dich mit der eingeladenen E-Mail-Adresse an. Du brauchst kein Passwort.",
+    "otherAddress": "Diese Einladung gilt für eine andere E-Mail-Adresse als die, mit der du angemeldet bist.",
+    "switch": "Mit anderer E-Mail anmelden",
+    "over": {
+      "title": "Diese Einladung gilt nicht mehr",
+      "description": "Sie ist abgelaufen, wurde zurückgezogen oder schon benutzt. Bitte den Verein um eine neue.",
+      "action": "Zu meinen Vereinen"
+    }
+  },
+  "mine": {
+    "title": "Deine Vereine",
+    "empty": "Du bist noch in keinem Verein. Bitte einen Admin deines Vereins um einen Einladungslink."
+  }
+}

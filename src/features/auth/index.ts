@@ -4,5 +4,5 @@ export {
   SignInPanel,
   type AuthSearchParams,
 } from './components/panels';
-export { AuthPage } from './components/auth-page';
 export { exportResponse } from './server/export-response';
+export { requireSignIn } from './server/require-sign-in';

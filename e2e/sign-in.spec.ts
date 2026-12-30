@@ -1,22 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
-import type { Page } from '@playwright/test';
-import { readEmail } from '../test/local-supabase';
 import { expect, test, waitForHydration } from './fixtures';
-
-async function requestLink(page: Page, address: string) {
-  await waitForHydration(page.getByLabel('Email'));
-  await page.getByLabel('Email').fill(address);
-  await page.getByRole('button', { name: 'Send me a link' }).click();
-  await expect(page.getByRole('heading', { name: 'Check your email' })).toBeFocused();
-  return (await readEmail(address)).link.href;
-}
-
-async function confirm(page: Page) {
-  const button = page.getByRole('main').getByRole('button', { name: 'Sign in' });
-  await waitForHydration(button);
-  await button.click();
-}
+import { confirm, requestLink } from './sign-in';
 
 test('signs in with an emailed link, exports the data and deletes the account', async ({
   page,

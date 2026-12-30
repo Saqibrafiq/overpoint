@@ -45,14 +45,16 @@ export async function revokeInvitation(admin: AdminClient, id: string) {
 }
 
 const invitationRow = z
-  .object({ id: idSchema, email: z.string(), role: roleSchema, expires_at: z.string() })
-  .transform(({ expires_at: expiresAt, ...invitation }) => ({ ...invitation, expiresAt }));
+  .object({ id: idSchema, email: z.string(), role: roleSchema, expiresAt: z.string() })
+  .transform((row) => ({ ...row, isExpired: Date.parse(row.expiresAt) <= Date.now() }));
+
+export type OpenInvitation = z.infer<typeof invitationRow>;
 
 /** Open invitations, expired ones included, so that an admin can send them again. */
 export async function readInvitations({ supabase, clubId }: AdminClient) {
   const answer = await supabase
     .from('invitations')
-    .select('id, email, role, expires_at')
+    .select('id, email, role, expiresAt:expires_at')
     .eq('club_id', clubId)
     .is('accepted_at', null)
     .is('revoked_at', null)
@@ -67,9 +69,10 @@ const offerRow = z
 /** What the link offers, for the page that asks to accept it. Works before signing in. */
 export async function readOffer(token: string) {
   const supabase = await createClient();
+  const { data: session } = await supabase.auth.getClaims();
   const [offer] = readRows(offerRow, await supabase.rpc('read_invitation', { token }));
   if (!offer) throw new AppError('not-found', 'invitationExpired');
-  return offer;
+  return { ...offer, isSignedIn: Boolean(session) };
 }
 
 /** Joins the club and returns its id. */

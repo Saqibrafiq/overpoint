@@ -2,6 +2,7 @@
 
 import { Keyboard, Share2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { copyText } from '@/shared/lib/copy-text';
 import { Button } from '@/shared/ui/button';
 import {
   Dialog,
@@ -20,11 +21,10 @@ export function ShareButton({ ball }: { ball: string | null }) {
 
   const share = async () => {
     const { origin, pathname } = window.location;
-    try {
-      await navigator.clipboard.writeText(serializeReplay(`${origin}${pathname}`, { ball }));
+    if (await copyText(serializeReplay(`${origin}${pathname}`, { ball }))) {
       notify.success(t('copied'), { description: t('copiedHint') });
-    } catch {
-      // The browser or the visitor does not allow it. The address bar still has the link.
+    } else {
+      // The address bar still has the link.
       notify.error(t('failed'), { description: t('failedHint') });
     }
   };

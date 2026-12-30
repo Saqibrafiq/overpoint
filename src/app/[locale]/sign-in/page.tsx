@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { AuthPage, type AuthSearchParams, SignInPanel } from '@/features/auth';
+import { type AuthSearchParams, SignInPanel } from '@/features/auth';
+import { PanelPage } from '@/shared/ui/site/panel-page';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('auth.signIn');
@@ -9,8 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function SignInPage({ searchParams }: AuthSearchParams) {
   return (
-    <AuthPage>
+    <PanelPage>
       <SignInPanel searchParams={searchParams} />
-    </AuthPage>
+    </PanelPage>
   );
 }

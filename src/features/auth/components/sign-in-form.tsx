@@ -9,9 +9,10 @@ import type { ActionResult } from '@/shared/lib/action-result';
 import { useAction } from '@/shared/lib/use-action';
 import { Button } from '@/shared/ui/button';
 import { FieldError } from '@/shared/ui/feedback/field-error';
+import { StepCard } from '@/shared/ui/step-card';
+import { SubmitButton } from '@/shared/ui/submit-button';
 import { TextField } from '@/shared/ui/text-field';
 import { signInSchema } from '../schemas';
-import { AuthCard } from './auth-card';
 
 interface SignInFormProps {
   /** Emails the sign-in link. */
@@ -33,7 +34,7 @@ export function SignInForm({ requestLink }: SignInFormProps) {
 
   if (sentTo) {
     return (
-      <AuthCard
+      <StepCard
         key="sent"
         isUpdate
         icon={<MailCheck aria-hidden />}
@@ -52,7 +53,7 @@ export function SignInForm({ requestLink }: SignInFormProps) {
         >
           {t('checkEmail.back')}
         </Button>
-      </AuthCard>
+      </StepCard>
     );
   }
 
@@ -67,7 +68,7 @@ export function SignInForm({ requestLink }: SignInFormProps) {
   });
 
   return (
-    <AuthCard
+    <StepCard
       key="form"
       isUpdate={wasSent}
       icon={<LogIn aria-hidden />}
@@ -83,20 +84,11 @@ export function SignInForm({ requestLink }: SignInFormProps) {
           error={formState.errors.email && t('signIn.invalid')}
           {...register('email')}
         />
-        <Button
-          type="submit"
-          size="lg"
-          disabled={isPending}
-          // Keeps the focus in the field. Leaving it could show an error, which would push the
-          // button away in the middle of the click.
-          onMouseDown={(event) => {
-            event.preventDefault();
-          }}
-        >
+        <SubmitButton isPending={isPending}>
           {isPending ? t('signIn.sending') : t('signIn.submit')}
-        </Button>
+        </SubmitButton>
         <FieldError id="sign-in-error" message={error && errors(error.messageKey)} />
       </form>
-    </AuthCard>
+    </StepCard>
   );
 }

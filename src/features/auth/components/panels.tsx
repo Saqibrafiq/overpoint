@@ -1,9 +1,7 @@
 import { getLocale } from 'next-intl/server';
-import { connection } from 'next/server';
-import { redirect } from '@/shared/i18n/navigation';
 import { toReturnPath } from '../domain/return-path';
 import { confirmLink, deleteAccount, requestLink, signOut } from '../server/actions';
-import { readEmail } from '../server/session';
+import { requireSignIn } from '../server/require-sign-in';
 import { AccountDetails } from './account-details';
 import { ConfirmSignIn } from './confirm-sign-in';
 import { SignInForm } from './sign-in-form';
@@ -26,14 +24,6 @@ export async function ConfirmPanel({ searchParams }: AuthSearchParams) {
 }
 
 export async function AccountPanel() {
-  // Whether a session is still valid depends on the time, so this is never prepared in advance.
-  await connection();
-  const [email, locale] = await Promise.all([readEmail(), getLocale()]);
-  if (!email) {
-    return redirect({
-      href: { pathname: '/sign-in', query: { next: `/${locale}/account` } },
-      locale,
-    });
-  }
+  const email = await requireSignIn('/account');
   return <AccountDetails email={email} signOut={signOut} deleteAccount={deleteAccount} />;
 }

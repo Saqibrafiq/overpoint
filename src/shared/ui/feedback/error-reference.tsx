@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { copyText } from '@/shared/lib/copy-text';
 import { Button } from '../button';
 import { notify } from './notify';
 
@@ -18,12 +19,7 @@ export function ErrorReference({ reference }: { reference: string }) {
   );
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(reference);
-      notify.success(t('copied'));
-    } catch {
-      // Clipboard access can be blocked. The code stays visible and selectable.
-    }
+    if (await copyText(reference)) notify.success(t('copied'));
   }
 
   return (
