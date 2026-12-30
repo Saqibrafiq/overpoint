@@ -118,6 +118,7 @@ describe('validateDelivery', () => {
     ['the non-striker run out', ball(out('run out', 'bela'))],
     ['an injury on a no-ball', ball({ extras: { noBalls: 1 }, ...out('retired hurt') })],
     ['a new batter timed out', ball(out('timed out', 'dina'))],
+    ['a waiting batter retired out', ball(out('retired out', 'dina'))],
   ])('accepts %s', (_name, delivery) => {
     expect(validateDelivery(delivery)).toEqual({ ok: true, value: delivery });
   });

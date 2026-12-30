@@ -16,11 +16,12 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
-      include: ['src/**/*.{ts,tsx}'],
+      include: ['src/**/*.{ts,tsx}', 'data/pipeline/*.ts'],
       exclude: [
         '**/*.test.{ts,tsx}',
         '**/*.stories.tsx',
         'src/domain/testing/**',
+        'data/pipeline/testing/**',
         // The document shell needs next/font and a real browser: covered by the E2E tests.
         'src/app/**/layout.tsx',
         'src/app/fonts.ts',

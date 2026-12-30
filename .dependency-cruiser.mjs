@@ -57,6 +57,19 @@ const config = {
       to: { path: '^src/(app|features)/' },
     },
     {
+      name: 'pipeline-uses-domain-and-shared',
+      severity: 'error',
+      from: { path: '^data/pipeline/' },
+      to: { path: '^src/(app|features|workers)/' },
+    },
+    {
+      name: 'pipeline-stays-out-of-the-app',
+      comment: 'The pipeline runs at build time. The app only reads the files it generates.',
+      severity: 'error',
+      from: { path: '^src/' },
+      to: { path: '^data/' },
+    },
+    {
       name: 'designs-are-reference-only',
       severity: 'error',
       from: {},
