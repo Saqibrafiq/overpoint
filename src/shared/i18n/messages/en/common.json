@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "title": "Overpoint",
+    "description": "Replay cricket matches ball by ball, with win probability and what-if scenarios."
+  },
+  "languages": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch"
+  }
+}
