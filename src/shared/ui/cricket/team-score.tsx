@@ -1,4 +1,5 @@
 import { cn } from '@/shared/lib/cn';
+import { scoreText } from './score-text';
 import { TeamMonogram } from './team-monogram';
 
 interface TeamScoreProps {
@@ -13,8 +14,6 @@ interface TeamScoreProps {
   showOvers?: boolean;
 }
 
-const allOut = 10;
-
 /** One team's line: monogram, name and score. */
 export function TeamScore({ team, side, score, noScore, ...options }: TeamScoreProps) {
   const { isDimmed = false, showOvers = true } = options;
@@ -26,8 +25,7 @@ export function TeamScore({ team, side, score, noScore, ...options }: TeamScoreP
       <span className="min-w-0 flex-1 truncate">{team}</span>
       {score ? (
         <span className="font-mono whitespace-nowrap">
-          {score.runs}
-          {score.wickets < allOut && `/${String(score.wickets)}`}
+          {scoreText(score)}
           {showOvers && (
             <span className="pl-2 text-mono-sm font-normal text-fg-muted">({score.overs})</span>
           )}

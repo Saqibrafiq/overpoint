@@ -4,16 +4,6 @@
   "count": "{count, plural, one {# result} other {# results}}",
   "women": "Women",
   "didNotBat": "Did not bat",
-  "outcome": {
-    "runs": "{team} won by {margin, plural, one {# run} other {# runs}}",
-    "wickets": "{team} won by {margin, plural, one {# wicket} other {# wickets}}",
-    "awarded": "{team} won, match awarded",
-    "tie": "Match tied",
-    "super-over": "Tie · {team} won the super over",
-    "bowl-out": "Tie · {team} won the bowl-out",
-    "noResult": "No result",
-    "rainRule": "{result} (D/L)"
-  },
   "tags": {
     "superOver": "Decided by a super over",
     "oneRun": "Won off the last ball",
@@ -80,9 +70,5 @@
     "title": "We couldn’t load the match list",
     "description": "Something went wrong on our side. Try again in a moment."
   },
-  "loading": "Loading matches",
-  "detail": {
-    "back": "All matches",
-    "title": "{first} v {second}"
-  }
+  "loading": "Loading matches"
 }

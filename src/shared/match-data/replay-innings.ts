@@ -13,7 +13,8 @@ import type { BallData, InningsData, MatchFile } from './schema';
 
 const wicketsPerInnings = 10;
 
-function toDelivery(ball: BallData, players: readonly string[]): Delivery {
+/** One recorded ball with names instead of positions. */
+export function toDelivery(ball: BallData, players: readonly string[]): Delivery {
   const [batter, nonStriker, bowler, batterRuns, details = {}] = ball;
   // The pipeline guarantees valid positions; an empty name would fail its reconciliation.
   const name = (position: number) => players[position] ?? '';

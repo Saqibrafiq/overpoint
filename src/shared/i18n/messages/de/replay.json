@@ -1,0 +1,133 @@
+{
+  "breadcrumbs": "Brotkrumen-Navigation",
+  "matches": "Spiele",
+  "back": "Zurück zu allen Spielen",
+  "format": "{format} · {overs} Overs",
+  "share": {
+    "label": "Teilen",
+    "copied": "Link kopiert",
+    "copiedHint": "Er öffnet das Spiel genau bei diesem Ball.",
+    "failed": "Der Link konnte nicht kopiert werden",
+    "failedHint": "Kopiere ihn stattdessen aus der Adresszeile."
+  },
+  "shortcuts": {
+    "label": "Tastenkürzel",
+    "hint": "Sie funktionieren überall auf dieser Seite, außer in Menüs und Textfeldern.",
+    "play": "Abspielen oder pausieren",
+    "ball": "Einen Ball zurück oder vor",
+    "over": "Ein Over zurück oder vor",
+    "space": "Leertaste",
+    "shift": "Umschalt"
+  },
+  "innings": {
+    "name": "{number}. Innings",
+    "short": "{number}.",
+    "superOverShort": "{number, plural, =1 {SO} other {SO #}}",
+    "superOver": "{number, plural, =1 {Super Over} other {Super Over #}}",
+    "choose": "Innings",
+    "option": "{innings} · {team}"
+  },
+  "board": {
+    "label": "Spielstand",
+    "batting": "Am Schlag",
+    "yetToBat": "Noch nicht gebattet",
+    "overs": "{overs} Ov",
+    "rate": "RR {rate}",
+    "need": "Fehlen",
+    "fromBalls": "aus {count, plural, one {# Ball} other {# Bällen}}",
+    "requiredRate": "Nötige Rate",
+    "perOver": "pro Over",
+    "runRate": "Run-Rate",
+    "ballsLeft": "Bälle übrig",
+    "inInnings": "in diesem Innings",
+    "partnership": "Partnerschaft",
+    "partnershipDetail": "aus {balls} · {wicket}. Wkt",
+    "target": "Ziel",
+    "innings": "Innings-Pause",
+    "unknownTarget": "Das Ziel wurde nach Regen geändert",
+    "result": "Ergebnis",
+    "tied": "Gleichstand",
+    "tiedDetail": "Ein Super Over entscheidet das Spiel"
+  },
+  "player": {
+    "label": "Wiedergabe",
+    "previous": "Vorheriger Ball",
+    "next": "Nächster Ball",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "position": "Position im Spiel",
+    "place": "{innings} · {overs} / {maxOvers}",
+    "before": "{innings}, vor dem ersten Ball",
+    "speed": "Tempo",
+    "end": "Ende des Spiels"
+  },
+  "announce": {
+    "ball": "{label}: {ball}. {score}",
+    "over": "Ende von Over {number}: {team} {score}",
+    "innings": "Ende des Innings: {team} {score}"
+  },
+  "balls": {
+    "title": "Ball für Ball",
+    "bowling": "{player} bowlt",
+    "onStrike": "{player} am Schlag",
+    "over": "Over {number}",
+    "soFar": "Bisher {count, plural, one {# Run} other {# Runs}}",
+    "runs": "{count, plural, one {# Run} other {# Runs}}",
+    "wickets": "{count, plural, one {# Wkt} other {# Wkts}}",
+    "jump": "{label}, {ball}",
+    "showAll": "Alle {count} Overs zeigen",
+    "showFewer": "Weniger Overs zeigen"
+  },
+  "scorecard": {
+    "title": "Scorecard",
+    "batting": "Batting",
+    "bowling": "Bowling",
+    "partnerships": "Partnerschaften",
+    "batter": "Batter",
+    "bowler": "Bowler",
+    "pair": "Paar",
+    "onStrike": "am Schlag",
+    "notOut": "not out",
+    "totals": "Extras {extras} · Gesamt {score} ({overs})",
+    "empty": "Noch nichts: Der erste Ball kommt erst.",
+    "columns": {
+      "runs": {
+        "short": "R",
+        "long": "Runs"
+      },
+      "balls": {
+        "short": "B",
+        "long": "Bälle"
+      },
+      "fours": {
+        "short": "4s",
+        "long": "Fours"
+      },
+      "strikeRate": {
+        "short": "SR",
+        "long": "Strike-Rate"
+      },
+      "overs": {
+        "short": "O",
+        "long": "Overs"
+      },
+      "maidens": {
+        "short": "M",
+        "long": "Maidens"
+      },
+      "wickets": {
+        "short": "W",
+        "long": "Wickets"
+      },
+      "economy": {
+        "short": "Econ",
+        "long": "Runs pro Over"
+      }
+    }
+  },
+  "loading": "Das Replay wird geladen",
+  "failed": {
+    "title": "Das Replay konnte nicht geladen werden",
+    "description": "Bei diesem Spiel ist etwas schiefgelaufen. Versuche es gleich noch einmal."
+  }
+}

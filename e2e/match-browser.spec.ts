@@ -17,6 +17,22 @@ test('filters narrow the list and stay in the URL', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Season', exact: true })).toBeVisible();
 });
 
+test('filtering does not animate the page, which would swallow clicks', async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (options) => {
+      document.documentElement.dataset.animated = 'true';
+      return start(options);
+    };
+  });
+  await page.goto('/en');
+  await openMenu(page.getByRole('button', { name: 'Format', exact: true }));
+  await page.getByRole('option', { name: 'T20' }).click();
+  await expect(page).toHaveURL('/en?format=T20');
+  await expect(page.locator('[aria-busy=true]')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveAttribute('data-animated');
+});
+
 test('the list grows on request', async ({ page }) => {
   await page.goto('/en?result=tie');
   const matches = page.locator('#matches').getByRole('link');
