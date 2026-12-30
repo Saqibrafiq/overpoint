@@ -154,11 +154,14 @@ function hasPossibleDismissals(delivery: Delivery) {
   });
 }
 
-/** Only a player who is timed out leaves without having reached the crease. */
+/** Teams can time out or retire players who never reached the crease; others must be batting. */
 function dismissesBattersOnly({ batter, nonStriker, dismissals }: Delivery) {
   return dismissals.every(
     ({ kind, playerOut }) =>
-      kind === 'timed out' || playerOut === batter || playerOut === nonStriker,
+      kind === 'timed out' ||
+      kind === 'retired out' ||
+      playerOut === batter ||
+      playerOut === nonStriker,
   );
 }
 

@@ -46,3 +46,6 @@ next-env.d.ts
 # generated match data (pnpm data:build)
 /public/data/*
 !/public/data/.gitkeep
+
+# downloaded source data
+/data/cache
