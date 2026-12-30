@@ -12,6 +12,7 @@ const expectedKinds: ReadonlySet<ErrorKind> = new Set([
   'validation',
   'not-found',
   'unauthorized',
+  'forbidden',
   'conflict',
   'rate-limited',
 ]);

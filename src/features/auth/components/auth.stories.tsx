@@ -4,7 +4,7 @@ import { AccountDetails } from './account-details';
 import { ConfirmSignIn } from './confirm-sign-in';
 import { SignInForm } from './sign-in-form';
 
-const succeed = () => Promise.resolve<ActionResult>({ ok: true });
+const succeed = () => Promise.resolve<ActionResult>({ ok: true, data: undefined });
 
 const meta = {
   title: 'features/auth',

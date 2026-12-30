@@ -4,6 +4,7 @@ export type ErrorKind =
   | 'validation' // bad input from user, URL or data file
   | 'not-found' // match, delivery or route does not exist
   | 'unauthorized' // not signed in, or session expired
+  | 'forbidden' // signed in, but the role or club doesn't allow it
   | 'conflict' // the current state doesn't allow it, e.g. a club's last admin leaves
   | 'network' // offline, timeout, failed fetch
   | 'rate-limited' // AI report limit reached

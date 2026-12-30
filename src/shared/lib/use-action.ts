@@ -10,16 +10,16 @@ export function useAction() {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<Failure>();
 
-  function run(action: () => Promise<ActionResult>, onSuccess: () => void) {
+  function run<Data>(action: () => Promise<ActionResult<Data>>, onSuccess: (data: Data) => void) {
     startTransition(async () => {
       // The action itself never throws, so this means that the server wasn't reached.
-      const result = await action().catch((): ActionResult => ({
+      const result = await action().catch((): ActionResult<Data> => ({
         ok: false,
         error: { kind: 'network', messageKey: 'network' },
       }));
       startTransition(() => {
         setError(result.ok ? undefined : result.error);
-        if (result.ok) onSuccess();
+        if (result.ok) onSuccess(result.data);
       });
     });
   }
