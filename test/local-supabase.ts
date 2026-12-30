@@ -1,9 +1,11 @@
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+
+const cli = 'node_modules/supabase/dist/supabase.js';
 
 /** The settings of the local Supabase, for tests that need sign-in. */
 export function readLocalSupabase() {
   try {
-    const status = execSync('pnpm exec supabase status -o json', {
+    const status = execFileSync(process.execPath, [cli, 'status', '-o', 'json'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     });
