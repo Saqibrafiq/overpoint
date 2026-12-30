@@ -125,6 +125,28 @@ describe('the scoring lock', () => {
     }),
   );
 
+  it(
+    'can be given back before the first ball, by the device that holds it',
+    withClubs(async (sql, { ours, theirs, outsider }) => {
+      const match = ours.matches.public;
+      const release = (viewer: string | null, device: string) =>
+        as(sql, viewer, async (api) => {
+          const [row] = await api`select release_scoring_lock(${match}, ${device}) as released`;
+          return row?.released as boolean;
+        });
+      const { scorer, admin } = ours.users;
+      await expect(release(scorer, 'phone-1')).rejects.toMatchObject(conflict('match-started'));
+
+      await sql`delete from match_events where match_id = ${match}`;
+      expect(await release(scorer, 'phone-2')).toBe(false);
+      for (const viewer of [admin, theirs.users.scorer, outsider]) {
+        expect(await release(viewer, 'phone-1')).toBe(false);
+      }
+      await expect(release(null, 'phone-1')).rejects.toMatchObject(denied);
+      expect(await release(scorer, 'phone-1')).toBe(true);
+    }),
+  );
+
   it('makes an event wait for a handover that is under way, then refuses it', async () => {
     // Two connections only see each other's work once it is stored, so this test cleans up itself.
     const club = await db.begin((sql) => addClub(sql, 'Handover Club'));

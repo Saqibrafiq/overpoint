@@ -200,7 +200,10 @@ describe('the database', () => {
       await expect(change(`toss = '{}'`)).rejects.toMatchObject(started);
       expect((await change(`ground = 'Elsewhere'`)).count).toBe(1);
 
+      // A phone may already score without a connection, so the lock alone is enough.
       await sql`delete from match_events where match_id = ${match}`;
+      await expect(save(user, ours, match)(sql)).rejects.toMatchObject(started);
+      await sql`delete from scoring_locks where match_id = ${match}`;
       expect((await save(user, ours, match)(sql)).count).toBe(1);
       const lineup = await sql`select side from match_players where match_id = ${match}`;
       expect(lineup.count).toBe(2);
