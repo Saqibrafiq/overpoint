@@ -1,5 +1,12 @@
 const scopes = [
   // features
+  'auth',
+  'club-admin',
+  'match-setup',
+  'scoring',
+  'live-scorecard',
+  'debrief',
+  'demo',
   'match-browser',
   'replay',
   'win-probability',
@@ -7,12 +14,14 @@ const scopes = [
   'match-report',
   // layers
   'domain',
+  'db',
   'ui',
   'data',
   'model',
   'i18n',
   // cross-cutting
   'a11y',
+  'ci',
   'config',
   'deps',
 ];
