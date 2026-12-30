@@ -1,0 +1,37 @@
+{
+  "messages": {
+    "validation": "That input doesn’t look right. Check it and try again.",
+    "notFound": "We couldn’t find what you were looking for.",
+    "network": "We couldn’t reach the server. Check your connection and try again.",
+    "rateLimited": "You’ve reached the limit for now. Try again later.",
+    "unavailable": "This service isn’t responding right now. Try again in a moment.",
+    "worker": "Win probability couldn’t be calculated on this device. The replay still works.",
+    "unexpected": "Something went wrong on our side. Try again in a moment."
+  },
+  "pages": {
+    "notFound": {
+      "badge": "404 · Page not found",
+      "title": "This page left the chart",
+      "description": "We couldn’t find that match or page. The link may have a typo, or the match has moved."
+    },
+    "broken": {
+      "badge": "500 · Our mistake",
+      "title": "Something broke on our side",
+      "description": "It isn’t your device or your connection. Try again in a moment."
+    },
+    "offline": {
+      "badge": "Offline",
+      "title": "You’re offline",
+      "description": "This page needs a connection. We’ll try again as soon as you’re back online."
+    }
+  },
+  "section": {
+    "title": "This part didn’t load",
+    "description": "The rest of the page still works."
+  },
+  "reference": {
+    "label": "Error ID",
+    "copy": "Copy",
+    "copied": "Error ID copied"
+  }
+}
