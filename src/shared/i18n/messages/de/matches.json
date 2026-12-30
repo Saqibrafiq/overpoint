@@ -1,0 +1,88 @@
+{
+  "overline": "Entdecken",
+  "title": "Alle Spiele",
+  "count": "{count, plural, one {# Ergebnis} other {# Ergebnisse}}",
+  "women": "Frauen",
+  "didNotBat": "Nicht gebattet",
+  "outcome": {
+    "runs": "{team} gewann mit {margin, plural, one {# Run} other {# Runs}} Vorsprung",
+    "wickets": "{team} gewann mit {margin, plural, one {# Wicket} other {# Wickets}} Vorsprung",
+    "awarded": "{team} gewann, Spiel zugesprochen",
+    "tie": "Unentschieden",
+    "super-over": "Unentschieden · {team} gewann das Super Over",
+    "bowl-out": "Unentschieden · {team} gewann das Bowl-out",
+    "noResult": "Kein Ergebnis",
+    "rainRule": "{result} (D/L)"
+  },
+  "tags": {
+    "superOver": "Entschieden im Super Over",
+    "oneRun": "Entschieden mit dem letzten Ball",
+    "collapse": "Letzte 7 Wickets für 28 Runs"
+  },
+  "sort": {
+    "label": "Sortieren nach",
+    "newest": "Neueste",
+    "closest": "Knappste"
+  },
+  "filters": {
+    "label": "Filter",
+    "clear": "Filter zurücksetzen",
+    "any": "Alle",
+    "active": "{name}: {value}",
+    "find": "{name} suchen",
+    "nothing": "Nichts gefunden",
+    "loading": "Wird geladen …",
+    "failed": "Die Liste wurde nicht geladen. Schließe sie und versuche es noch einmal.",
+    "names": {
+      "format": "Format",
+      "competition": "Wettbewerb",
+      "season": "Saison",
+      "gender": "Geschlecht",
+      "result": "Ergebnis"
+    },
+    "format": {
+      "T20": "T20",
+      "ODI": "One-Day"
+    },
+    "gender": {
+      "female": "Frauen",
+      "male": "Männer"
+    },
+    "result": {
+      "close": "Knappes Spiel",
+      "chase": "Große Aufholjagd",
+      "runs": "Sieg nach Runs",
+      "wickets": "Sieg nach Wickets",
+      "tie": "Unentschieden",
+      "none": "Kein Ergebnis"
+    }
+  },
+  "more": "20 weitere laden",
+  "end": "Das sind die ersten 500 Spiele. Mit Suche und Filtern findest du weitere.",
+  "search": {
+    "label": "Spiele suchen",
+    "placeholder": "Teams, Wettbewerbe, Stadien suchen",
+    "hint": "Gib ein Team, einen Wettbewerb, ein Stadion oder ein Jahr ein.",
+    "searching": "Suche läuft …",
+    "showAll": "Alle anzeigen: {count, plural, one {# Spiel} other {# Spiele}}",
+    "none": "Keine Spiele für „{query}“",
+    "failed": "Die Suche funktioniert gerade nicht. Prüfe deine Verbindung und versuche es noch einmal."
+  },
+  "empty": {
+    "title": "Keine Spiele gefunden",
+    "titleSearch": "Keine Spiele für „{query}“",
+    "description": "Kein Spiel passt zu allen diesen Filtern.",
+    "descriptionSearch": "Prüfe die Schreibweise oder versuche ein Team, einen Wettbewerb oder ein Stadion.",
+    "didYouMean": "Meintest du {suggestion}?",
+    "search": "„{suggestion}“ suchen"
+  },
+  "failed": {
+    "title": "Die Spielliste wurde nicht geladen",
+    "description": "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal."
+  },
+  "loading": "Spiele werden geladen",
+  "detail": {
+    "back": "Alle Spiele",
+    "title": "{first} gegen {second}"
+  }
+}

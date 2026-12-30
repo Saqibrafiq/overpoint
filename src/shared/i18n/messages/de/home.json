@@ -1,1 +1,18 @@
-{ "title": "Overpoint", "tagline": "Jedes Spiel, erklärt." }
+{
+  "badge": "Spielanalyse Ball für Ball",
+  "title": "Jedes Spiel,<br></br> <accent>erklärt.</accent>",
+  "tagline": "Sieh dir jedes T20- oder One-Day-Spiel Ball für Ball an: mit Siegwahrscheinlichkeit, den Wendepunkten und dem, was das Ergebnis hätte ändern können.",
+  "data": "Offene Ball-für-Ball-Daten von Cricsheet · kostenlos, ohne Konto, ohne Tracking",
+  "quickFilters": {
+    "label": "Schnellfilter",
+    "close": "Knappe Spiele",
+    "chase": "Große Aufholjagden",
+    "women": "T20 der Frauen",
+    "oneDay": "One-Day"
+  },
+  "featured": {
+    "overline": "Empfohlen",
+    "title": "Spiele, die sich lohnen",
+    "viewAll": "Alle ansehen"
+  }
+}

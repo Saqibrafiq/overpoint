@@ -1,0 +1,88 @@
+{
+  "overline": "Browse",
+  "title": "All matches",
+  "count": "{count, plural, one {# result} other {# results}}",
+  "women": "Women",
+  "didNotBat": "Did not bat",
+  "outcome": {
+    "runs": "{team} won by {margin, plural, one {# run} other {# runs}}",
+    "wickets": "{team} won by {margin, plural, one {# wicket} other {# wickets}}",
+    "awarded": "{team} won, match awarded",
+    "tie": "Match tied",
+    "super-over": "Tie · {team} won the super over",
+    "bowl-out": "Tie · {team} won the bowl-out",
+    "noResult": "No result",
+    "rainRule": "{result} (D/L)"
+  },
+  "tags": {
+    "superOver": "Decided by a super over",
+    "oneRun": "Won off the last ball",
+    "collapse": "Last 7 wickets for 28 runs"
+  },
+  "sort": {
+    "label": "Sort by",
+    "newest": "Newest",
+    "closest": "Closest finish"
+  },
+  "filters": {
+    "label": "Filters",
+    "clear": "Clear filters",
+    "any": "Any",
+    "active": "{name}: {value}",
+    "find": "Find {name}",
+    "nothing": "Nothing found",
+    "loading": "Loading…",
+    "failed": "The list didn’t load. Close this and try again.",
+    "names": {
+      "format": "Format",
+      "competition": "Competition",
+      "season": "Season",
+      "gender": "Gender",
+      "result": "Result"
+    },
+    "format": {
+      "T20": "T20",
+      "ODI": "One-day"
+    },
+    "gender": {
+      "female": "Women",
+      "male": "Men"
+    },
+    "result": {
+      "close": "Close finish",
+      "chase": "Big chase",
+      "runs": "Won by runs",
+      "wickets": "Won by wickets",
+      "tie": "Tie",
+      "none": "No result"
+    }
+  },
+  "more": "Load 20 more",
+  "end": "That’s the first 500 matches. Search or filter to find others.",
+  "search": {
+    "label": "Search matches",
+    "placeholder": "Search teams, competitions, venues",
+    "hint": "Type a team, competition, venue or year.",
+    "searching": "Searching…",
+    "showAll": "Show all: {count, plural, one {# match} other {# matches}}",
+    "none": "No matches for “{query}”",
+    "failed": "Search isn’t working right now. Check your connection and try again."
+  },
+  "empty": {
+    "title": "No matches found",
+    "titleSearch": "No matches for “{query}”",
+    "description": "No match fits all of these filters.",
+    "descriptionSearch": "Check the spelling, or try a team, competition or venue.",
+    "didYouMean": "Did you mean {suggestion}?",
+    "search": "Search “{suggestion}”"
+  },
+  "failed": {
+    "title": "We couldn’t load the match list",
+    "description": "Something went wrong on our side. Try again in a moment."
+  },
+  "loading": "Loading matches",
+  "detail": {
+    "back": "All matches",
+    "title": "{first} v {second}"
+  }
+}

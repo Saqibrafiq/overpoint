@@ -11,6 +11,8 @@ export const test = base.extend<{ axeCheck: undefined }>({
       await use(undefined);
       if (testInfo.status !== testInfo.expectedStatus) return;
 
+      // Next.js swaps the title for a moment during a navigation. It must always come back.
+      await expect(page).toHaveTitle(/\S/);
       const { violations } = await new AxeBuilder({ page }).analyze();
       const summary = violations.map(({ id, help, nodes }) => ({
         id,
@@ -35,6 +37,12 @@ export async function waitForHydration(locator: Locator) {
       ),
     )
     .toBe(true);
+}
+
+/** Clicks something once React can react to it. */
+export async function openMenu(trigger: Locator) {
+  await waitForHydration(trigger);
+  await trigger.click();
 }
 
 export { expect };

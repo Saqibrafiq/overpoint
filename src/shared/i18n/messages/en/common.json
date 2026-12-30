@@ -12,10 +12,21 @@
     "close": "Close",
     "tryAgain": "Try again",
     "goHome": "Go to home",
-    "reload": "Reload"
+    "reload": "Reload",
+    "browseMatches": "Browse all matches"
   },
   "theme": {
     "toggle": "Switch between light and dark theme"
   },
-  "notifications": "Notifications"
+  "notifications": "Notifications",
+  "site": {
+    "home": "Overpoint, home",
+    "navigation": "Main",
+    "menu": "Menu",
+    "matches": "Matches",
+    "github": "GitHub",
+    "product": "Product",
+    "project": "Project",
+    "attribution": "Ball-by-ball data from <link>Cricsheet</link>. Overpoint is an independent project and is not affiliated with any cricket board, league, team or broadcaster."
+  }
 }

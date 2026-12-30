@@ -2,6 +2,7 @@ import { expect, test, waitForHydration } from './fixtures';
 
 const notFound = [
   { path: '/en/does-not-exist', title: 'This page left the chart' },
+  { path: '/en/match/999', title: 'This page left the chart' },
   { path: '/de/match/does-not-exist', title: 'Diese Seite ist vom Kurs abgekommen' },
 ];
 
@@ -42,7 +43,7 @@ test('a crash in one section leaves the rest of the page alone', async ({ page }
 
 test('losing the connection shows a notice', async ({ page, context }) => {
   await page.goto('/en');
-  await waitForHydration(page.getByRole('link', { name: 'Deutsch' }));
+  await waitForHydration(page.getByRole('button', { name: 'Switch between light and dark theme' }));
 
   await context.setOffline(true);
   await expect(page.getByText('You’re offline')).toBeVisible();

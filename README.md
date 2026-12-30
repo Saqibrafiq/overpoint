@@ -10,6 +10,7 @@ Requires Node.js 24 and pnpm (`corepack enable`).
 
 ```bash
 pnpm install
+pnpm data:build  # once, see Match data
 pnpm dev
 ```
 
@@ -21,7 +22,7 @@ Then open http://localhost:3000.
 pnpm data:build  # downloads the source files once (about 50 MB) and writes public/data
 ```
 
-The build covers men's and women's T20 and one-day internationals and the IPL, up to the snapshot date in `data/pipeline/config.ts`. It replays every match and fails if a replay doesn't give the recorded result. A few source files contradict themselves; they are left out and listed in the same file with the reason.
+The app and the browser tests need these files. The build covers men's and women's T20 and one-day internationals and the IPL, up to the snapshot date in `data/pipeline/config.ts`. It replays every match and fails if a replay doesn't give the recorded result. A few source files contradict themselves; they are left out and listed in the same file with the reason.
 
 The data is published by [Cricsheet](https://cricsheet.org) under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/).
 

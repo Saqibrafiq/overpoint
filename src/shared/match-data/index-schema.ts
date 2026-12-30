@@ -9,10 +9,11 @@ const scoreSchema = z.object({
   overs: z.string(),
 });
 
-const matchSummarySchema = matchFileSchema
+export const matchSummarySchema = matchFileSchema
   .pick({
     id: true,
     date: true,
+    season: true,
     format: true,
     gender: true,
     competition: true,
