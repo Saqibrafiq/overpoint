@@ -43,6 +43,17 @@ export const matchSchema = matchInfoSchema
     [home, away].every(({ length }) => length <= rules.playersPerSide),
   );
 
+/** The first step of match setup. The server tidies the text, so here it only has to fit. */
+export const detailsSchema = z.object({
+  teamId: idSchema,
+  opponentName: requiredText(80),
+  date: z.iso.date(),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  ground: z.string().max(80),
+  competition: z.string().max(80),
+  visibility: visibilitySchema,
+});
+
 export const tossSchema = z.object({
   winner: z.enum(['home', 'away']),
   decision: z.enum(['bat', 'bowl']),
@@ -50,5 +61,6 @@ export const tossSchema = z.object({
 
 export const opponentSchema = z.object({ name: optionalText(80) });
 
+export type MatchDetails = z.infer<typeof detailsSchema>;
 export type MatchInfo = z.infer<typeof matchInfoSchema>;
 export type MatchSetup = z.infer<typeof matchSchema>;

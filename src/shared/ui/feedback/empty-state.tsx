@@ -7,6 +7,7 @@ interface EmptyStateProps {
   description: string;
   icon?: ReactNode;
   action?: ReactNode;
+  headingLevel?: 'h1' | 'h2' | 'h3';
 }
 
 /** Nothing to show yet, with a next step. */

@@ -15,6 +15,10 @@
     "reload": "Neu laden",
     "browseMatches": "Alle Spiele ansehen"
   },
+  "stepper": {
+    "less": "{label}: weniger",
+    "more": "{label}: mehr"
+  },
   "theme": {
     "toggle": "Zwischen hellem und dunklem Design wechseln"
   },

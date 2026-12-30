@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { areValidRules, clubRulePresets, toInningsRules } from './club-rules';
+import {
+  areValidRules,
+  clubRulePresets,
+  findPreset,
+  toInningsRules,
+  withOvers,
+} from './club-rules';
 
 const { t20, overs40, overs50 } = clubRulePresets;
 
@@ -22,6 +28,24 @@ describe('club rules', () => {
     ['a limit above the length of the innings', { maxOversPerBowler: 21 }, false],
   ])('checks %s', (_name, changes, valid) => {
     expect(areValidRules({ ...t20, ...changes })).toBe(valid);
+  });
+
+  it('recognises a preset, until any rule changes', () => {
+    expect(findPreset({ ...overs40 })).toBe('overs40');
+    expect(findPreset({ ...overs40, freeHit: false })).toBeUndefined();
+  });
+
+  it.each([
+    ['a fifth, rounded up', { from: t20.maxOversPerBowler, overs: 32, to: 7 }],
+    ['another limit', { from: 6, overs: 32, to: 6 }],
+    ['another limit, down to the length', { from: 6, overs: 5, to: 5 }],
+    ['no limit', { from: null, overs: 5, to: null }],
+  ])('keeps %s when the length changes', (_name, { from, overs, to }) => {
+    expect(withOvers({ ...t20, maxOversPerBowler: from }, overs)).toEqual({
+      ...t20,
+      oversPerInnings: overs,
+      maxOversPerBowler: to,
+    });
   });
 
   it('ends an innings one wicket short of the players, unless the last one may go on alone', () => {

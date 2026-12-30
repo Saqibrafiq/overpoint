@@ -15,6 +15,10 @@
     "reload": "Reload",
     "browseMatches": "Browse all matches"
   },
+  "stepper": {
+    "less": "{label}: less",
+    "more": "{label}: more"
+  },
   "theme": {
     "toggle": "Switch between light and dark theme"
   },

@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ClubPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <PanelPage isWide>
+    <PanelPage width="wide">
       <ClubPanel params={params} />
     </PanelPage>
   );

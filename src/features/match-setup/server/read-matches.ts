@@ -16,14 +16,26 @@ const summaryRow = z.object({
 const summaryColumns = `id, teamId:team_id, opponentName:opponent_name, startsAt:starts_at, ground,
   competition, visibility, status`;
 
+const listRow = summaryRow
+  .extend({ rules: rulesSchema, players: z.array(z.object({ count: z.number() })) })
+  .transform(({ rules, players, ...match }) => ({
+    ...match,
+    oversPerInnings: rules.oversPerInnings,
+    playersPerSide: rules.playersPerSide,
+    homePlayers: players[0]?.count ?? 0,
+  }));
+
+export type MatchSummary = z.infer<typeof listRow>;
+
 /** The club's matches, newest first. */
 export async function readMatches({ supabase, clubId }: ClubClient) {
   const answer = await supabase
     .from('matches')
-    .select(summaryColumns)
+    .select(`${summaryColumns}, rules, players:match_players(count)`)
     .eq('club_id', clubId)
+    .eq('players.side', 'home')
     .order('starts_at', { ascending: false });
-  return readRows(summaryRow, answer);
+  return readRows(listRow, answer);
 }
 
 const matchRow = summaryRow.extend({

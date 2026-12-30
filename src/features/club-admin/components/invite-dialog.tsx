@@ -9,7 +9,7 @@ import { copyText } from '@/shared/lib/copy-text';
 import { Button } from '@/shared/ui/button';
 import { notify } from '@/shared/ui/feedback/notify';
 import { TextField } from '@/shared/ui/text-field';
-import { useClubAction } from '../hooks/use-club-action';
+import { useSave } from '@/shared/lib/use-save';
 import { invitationSchema } from '../schemas';
 import { useClub } from './club-context';
 import { EditDialog } from './edit-dialog';
@@ -54,7 +54,7 @@ function InvitationLink({ link }: { link: string }) {
 function InviteForm({ onInvited }: { onInvited: (token: string) => void }) {
   const t = useTranslations('club.invite');
   const { club, actions } = useClub();
-  const { save, ...status } = useClubAction();
+  const { save, ...status } = useSave();
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(invitationSchema),
     mode: 'onBlur',

@@ -1,34 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import type { Page } from '@playwright/test';
-import postgres from 'postgres';
-import { expect, openMenu, test, waitForHydration } from './fixtures';
+import { createClub, join, newAddress } from './club';
+import { expect, openMenu, test } from './fixtures';
 import { confirm, requestLink } from './sign-in';
-
-const newAddress = () => `${randomUUID()}@example.com`;
-
-/** Creates a club as the product owner does, and returns the invitation for its admin. */
-async function createClub(name: string, admin: string) {
-  const db = postgres('postgresql://postgres:postgres@127.0.0.1:54322/postgres');
-  try {
-    const [club] = await db<{ path: string }[]>`
-      select private.create_club(${name}, 'E2E', ${admin}) as path`;
-    return `/en${club?.path ?? ''}`;
-  } finally {
-    await db.end();
-  }
-}
-
-/** Opens an invitation, signs in with the address and joins. */
-async function join(page: Page, { invitation, address }: { invitation: string; address: string }) {
-  await page.goto(invitation);
-  await page.getByRole('link', { name: 'Sign in to join' }).click();
-  await page.goto(await requestLink(page, address));
-  await confirm(page);
-  const button = page.getByRole('button', { name: 'Join the club' });
-  await waitForHydration(button);
-  await button.click();
-  await expect(page).toHaveURL(/\/en\/club\//);
-}
 
 test('an admin sets up the club and invites a member', async ({ page, browser }) => {
   test.slow();

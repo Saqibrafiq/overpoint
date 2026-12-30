@@ -7,7 +7,7 @@ import { CheckboxField } from '@/shared/ui/checkbox-field';
 import { notify } from '@/shared/ui/feedback/notify';
 import { SelectField } from '@/shared/ui/select-field';
 import { TextField } from '@/shared/ui/text-field';
-import { useClubAction } from '../hooks/use-club-action';
+import { useSave } from '@/shared/lib/use-save';
 import { playerFormSchema } from '../schemas';
 import type { Player } from '../server/read-club';
 import { useClub } from './club-context';
@@ -35,7 +35,7 @@ const toFormValues = (player: Player) => ({
 export function PlayerForm({ player, onDone }: { player?: Player; onDone: () => void }) {
   const t = useTranslations('club');
   const { club, members, actions } = useClub();
-  const { save, ...status } = useClubAction();
+  const { save, ...status } = useSave();
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(playerFormSchema),
     mode: 'onBlur',

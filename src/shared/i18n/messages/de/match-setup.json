@@ -1,0 +1,165 @@
+{
+  "title": "Neues Spiel",
+  "teams": "{club} gegen {opponent}",
+  "formats": { "t20": "T20", "overs": "{overs} Overs" },
+  "list": {
+    "title": "Unsere Spiele",
+    "new": "Neues Spiel",
+    "filter": "Welche Spiele angezeigt werden",
+    "filters": { "all": "Alle", "live": "Live", "upcoming": "Geplant", "finished": "Beendet" },
+    "groups": { "live": "Jetzt live", "upcoming": "Geplant", "finished": "Beendet" },
+    "status": {
+      "live": "Live",
+      "ready": "Startbereit",
+      "playersMissing": "Spieler fehlen",
+      "completed": "Beendet",
+      "abandoned": "Abgebrochen"
+    },
+    "venue": { "home": "Heim", "away": "Auswärts" },
+    "open": "Öffnen",
+    "finish": "Fertig einrichten",
+    "openOne": "{action}: Spiel gegen {opponent}",
+    "empty": {
+      "all": "Noch keine Spiele",
+      "live": "Gerade läuft kein Spiel",
+      "upcoming": "Keine geplanten Spiele",
+      "finished": "Noch keine beendeten Spiele",
+      "scorer": "Richte das nächste Spiel in vier kurzen Schritten ein.",
+      "member": "Ein Scorer des Vereins kann sie anlegen."
+    }
+  },
+  "steps": {
+    "label": "Schritte",
+    "progress": "Schritt {step} von {count}",
+    "names": { "details": "Details", "rules": "Regeln", "players": "Spieler", "toss": "Münzwurf" },
+    "done": "erledigt",
+    "back": "Zurück",
+    "next": {
+      "rules": "Weiter: Regeln",
+      "players": "Weiter: Spieler",
+      "opponents": "Weiter: Gegner",
+      "toss": "Weiter: Münzwurf"
+    }
+  },
+  "copy": {
+    "title": "Früheres Spiel kopieren",
+    "hint": "Übernimmt Platz, Regeln und Spieler.",
+    "choose": "Auswählen",
+    "description": "Wähle ein Spiel mit demselben Team. Du kannst danach alles ändern."
+  },
+  "details": {
+    "teams": "Teams",
+    "team": "Unser Team",
+    "opponent": "Gegner",
+    "whenAndWhere": "Wann und wo",
+    "date": "Datum",
+    "time": "Beginn",
+    "ground": "Platz",
+    "competition": "Wettbewerb",
+    "visibility": "Wer kann es sehen?",
+    "visibilities": {
+      "public": { "title": "Alle", "hint": "Jeder mit dem Link" },
+      "members": { "title": "Mitglieder", "hint": "Nur Leute aus deinem Verein" }
+    },
+    "invalid": {
+      "opponent": "Gib den Namen des anderen Teams mit höchstens 80 Zeichen ein.",
+      "date": "Wähle ein Datum.",
+      "time": "Wähle eine Uhrzeit.",
+      "tooLong": "Verwende höchstens 80 Zeichen."
+    }
+  },
+  "rules": {
+    "presets": {
+      "title": "Mit einer Vorlage beginnen",
+      "t20": "T20",
+      "overs40": "40 Overs",
+      "overs50": "50 Overs",
+      "custom": "Eigene"
+    },
+    "oversAndPlayers": "Overs und Spieler",
+    "overs": { "label": "Overs pro Team", "hint": "Jedes Team schlägt {overs} Overs lang" },
+    "players": { "label": "Spieler pro Team", "hint": "Üblich sind 11" },
+    "bowler": {
+      "label": "Höchstens Overs pro Bowler",
+      "fifth": "Ein Fünftel der Overs",
+      "other": "Üblich ist ein Fünftel der Overs",
+      "noLimit": "Keine Grenze"
+    },
+    "extras": "Extras",
+    "wideRuns": { "label": "Runs für ein Wide", "hint": "Zählen zum Spielstand" },
+    "noBallRuns": { "label": "Runs für einen No-Ball", "hint": "Zählen zum Spielstand" },
+    "rebowlWides": {
+      "label": "Wides wiederholen",
+      "on": "Ein Wide zählt nicht zu den sechs Bällen",
+      "off": "Ein Wide zählt zu den sechs Bällen"
+    },
+    "freeHit": { "label": "Free Hit", "on": "Nach jedem No-Ball", "off": "Keine Free Hits" },
+    "lastBatter": "Letzter Batter",
+    "lastManStands": {
+      "label": "Letzter Batter darf allein weiterspielen",
+      "on": "Das Innings geht nach {wickets} Wickets weiter",
+      "off": "Das Innings endet nach {wickets} Wickets"
+    }
+  },
+  "players": {
+    "ours": "Unsere Spieler: {count} von {size}",
+    "hint": "Tippe die Spieler in der Reihenfolge an, in der sie schlagen.",
+    "place": "Schlägt an Position",
+    "bats": { "right": "Rechtshänder", "left": "Linkshänder" },
+    "full": "Team ist voll",
+    "notPlaying": "Nicht dabei",
+    "empty": {
+      "title": "Noch keine Spieler",
+      "description": "Lege zuerst die Leute an, die für deinen Verein spielen. Dieses Spiel ist gespeichert.",
+      "action": "Zur Vereinsseite"
+    }
+  },
+  "opponents": {
+    "title": "{team}: {count} von {size}",
+    "ways": {
+      "label": "Wie du die Gegner eingibst",
+      "names": "Namen",
+      "placeholders": "Gegner 1…{size}",
+      "paste": "Liste einfügen"
+    },
+    "player": "Gegnerischer Spieler {number}",
+    "hint": "Du kennst einen Namen nicht? Lass das Feld leer, dann heißt er „Gegner 7“. Du kannst ihn später ergänzen.",
+    "placeholders": "Sie heißen Gegner 1 bis Gegner {size}. Du kannst ihre Namen später ergänzen.",
+    "paste": {
+      "label": "Namen, einer pro Zeile",
+      "placeholder": "1. H. Brandt\n2. O. Keane",
+      "hint": "Kopiere sie aus einer Nachricht. Nummern davor stören nicht.",
+      "tooMany": "Das sind {count} Namen. Nur die ersten {size} werden übernommen.",
+      "use": "{count, plural, one {# Namen} other {# Namen}} übernehmen"
+    }
+  },
+  "toss": {
+    "winner": "Wer hat den Münzwurf gewonnen?",
+    "decision": "Was wurde gewählt?",
+    "decisions": { "bat": "Schlagen", "bowl": "Bowlen" },
+    "summary": {
+      "bat": "{winner} hat den Münzwurf gewonnen und schlägt zuerst. {other} bowlt.",
+      "bowl": "{winner} hat den Münzwurf gewonnen und bowlt zuerst. {other} schlägt."
+    },
+    "later": "Alles andere ist gespeichert, der Münzwurf kann also bis zum Spieltag warten. <link>Zurück zu unseren Spielen</link>",
+    "incomplete": "Wähle, wer den Münzwurf gewonnen hat und was gewählt wurde.",
+    "save": "Münzwurf speichern",
+    "saved": "Münzwurf gespeichert. Das Spiel ist bereit.",
+    "link": {
+      "hint": "Scoren geht am Handy. Schick den Link an die Person, die scort.",
+      "send": "Link senden",
+      "copied": "Link kopiert",
+      "failed": "Dein Browser hat das Kopieren nicht erlaubt. Kopiere die Adresse dieser Seite selbst."
+    }
+  },
+  "noTeams": {
+    "title": "Dein Verein braucht zuerst ein Team",
+    "description": "Jedes Spiel gehört zu einem Team des Vereins, zum Beispiel eurer 1. Mannschaft. Ein Admin kann es anlegen.",
+    "action": "Zu den Teams"
+  },
+  "started": {
+    "title": "Dieses Spiel hat begonnen",
+    "description": "Teams, Regeln und Münzwurf lassen sich nicht mehr ändern.",
+    "action": "Zurück zu unseren Spielen"
+  }
+}

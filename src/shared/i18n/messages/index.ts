@@ -5,6 +5,7 @@ import deCricket from './de/cricket.json';
 import deErrors from './de/errors.json';
 import deFeedback from './de/feedback.json';
 import deHome from './de/home.json';
+import deMatchSetup from './de/match-setup.json';
 import deMatches from './de/matches.json';
 import deReplay from './de/replay.json';
 import enAuth from './en/auth.json';
@@ -14,6 +15,7 @@ import enCricket from './en/cricket.json';
 import enErrors from './en/errors.json';
 import enFeedback from './en/feedback.json';
 import enHome from './en/home.json';
+import enMatchSetup from './en/match-setup.json';
 import enMatches from './en/matches.json';
 import enReplay from './en/replay.json';
 
@@ -26,6 +28,7 @@ const en = {
   errors: enErrors,
   feedback: enFeedback,
   home: enHome,
+  matchSetup: enMatchSetup,
   matches: enMatches,
   replay: enReplay,
 };
@@ -37,6 +40,7 @@ const de = {
   errors: deErrors,
   feedback: deFeedback,
   home: deHome,
+  matchSetup: deMatchSetup,
   matches: deMatches,
   replay: deReplay,
 } satisfies typeof en;

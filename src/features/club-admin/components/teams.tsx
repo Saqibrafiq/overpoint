@@ -8,7 +8,7 @@ import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/feedback/empty-state';
 import { notify } from '@/shared/ui/feedback/notify';
 import { TextField } from '@/shared/ui/text-field';
-import { useClubAction } from '../hooks/use-club-action';
+import { useSave } from '@/shared/lib/use-save';
 import { teamSchema } from '../schemas';
 import type { Team } from '../server/read-club';
 import { ArchiveButton } from './archive-button';
@@ -20,7 +20,7 @@ import { SaveForm } from './save-form';
 function TeamForm({ team, onDone }: { team?: Team; onDone: () => void }) {
   const t = useTranslations('club');
   const { club, actions } = useClub();
-  const { save, ...status } = useClubAction();
+  const { save, ...status } = useSave();
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(teamSchema),
     mode: 'onBlur',

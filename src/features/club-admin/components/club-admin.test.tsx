@@ -137,7 +137,9 @@ describe('members', () => {
     type('Their email', 'new@example.com');
     click('Create link');
     const link = await screen.findByLabelText<HTMLInputElement>('Invitation link');
-    expect(link).toHaveFocus();
+    await waitFor(() => {
+      expect(link).toHaveFocus();
+    });
     expect(link.value).toMatch(/\/en\/invitation\?token=a{43}$/);
     click('Copy link');
     expect(writeText).toHaveBeenCalledWith(link.value);

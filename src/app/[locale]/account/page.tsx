@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AccountPage() {
   const t = useTranslations('auth.account');
   return (
-    <PanelPage title={t('title')} isWide>
+    <PanelPage title={t('title')} width="wide">
       <MyClubsPanel />
       <AccountPanel />
     </PanelPage>

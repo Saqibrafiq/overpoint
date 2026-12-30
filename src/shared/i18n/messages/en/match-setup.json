@@ -1,0 +1,165 @@
+{
+  "title": "New match",
+  "teams": "{club} v {opponent}",
+  "formats": { "t20": "T20", "overs": "{overs} overs" },
+  "list": {
+    "title": "Our matches",
+    "new": "New match",
+    "filter": "Which matches to show",
+    "filters": { "all": "All", "live": "Live", "upcoming": "Upcoming", "finished": "Finished" },
+    "groups": { "live": "Live now", "upcoming": "Upcoming", "finished": "Finished" },
+    "status": {
+      "live": "Live",
+      "ready": "Ready to start",
+      "playersMissing": "Players missing",
+      "completed": "Finished",
+      "abandoned": "Abandoned"
+    },
+    "venue": { "home": "Home", "away": "Away" },
+    "open": "Open",
+    "finish": "Finish setup",
+    "openOne": "{action}: match against {opponent}",
+    "empty": {
+      "all": "No matches yet",
+      "live": "No match is live right now",
+      "upcoming": "No upcoming matches",
+      "finished": "No finished matches yet",
+      "scorer": "Set up the next match in four short steps.",
+      "member": "A scorer of the club can add them."
+    }
+  },
+  "steps": {
+    "label": "Steps",
+    "progress": "Step {step} of {count}",
+    "names": { "details": "Details", "rules": "Rules", "players": "Players", "toss": "Toss" },
+    "done": "done",
+    "back": "Back",
+    "next": {
+      "rules": "Next: rules",
+      "players": "Next: players",
+      "opponents": "Next: opponents",
+      "toss": "Next: toss"
+    }
+  },
+  "copy": {
+    "title": "Copy a previous match",
+    "hint": "Fills in the ground, rules and players.",
+    "choose": "Choose",
+    "description": "Choose a match with the same team. You can change everything afterwards."
+  },
+  "details": {
+    "teams": "Teams",
+    "team": "Our team",
+    "opponent": "Opponent",
+    "whenAndWhere": "When and where",
+    "date": "Date",
+    "time": "Start time",
+    "ground": "Ground",
+    "competition": "Competition",
+    "visibility": "Who can see it?",
+    "visibilities": {
+      "public": { "title": "Everyone", "hint": "Anyone with the link" },
+      "members": { "title": "Members", "hint": "People in your club only" }
+    },
+    "invalid": {
+      "opponent": "Enter the name of the other team, with up to 80 characters.",
+      "date": "Choose a date.",
+      "time": "Choose a time.",
+      "tooLong": "Use up to 80 characters."
+    }
+  },
+  "rules": {
+    "presets": {
+      "title": "Start from a preset",
+      "t20": "T20",
+      "overs40": "40 overs",
+      "overs50": "50 overs",
+      "custom": "Custom"
+    },
+    "oversAndPlayers": "Overs and players",
+    "overs": { "label": "Overs per side", "hint": "Each team bats for {overs}" },
+    "players": { "label": "Players per side", "hint": "Usually 11" },
+    "bowler": {
+      "label": "Most overs per bowler",
+      "fifth": "One fifth of the overs",
+      "other": "Usually one fifth of the overs",
+      "noLimit": "No limit"
+    },
+    "extras": "Extras",
+    "wideRuns": { "label": "Runs for a wide", "hint": "Added to the total" },
+    "noBallRuns": { "label": "Runs for a no-ball", "hint": "Added to the total" },
+    "rebowlWides": {
+      "label": "Bowl wides again",
+      "on": "A wide is not one of the six balls",
+      "off": "A wide is one of the six balls"
+    },
+    "freeHit": { "label": "Free hit", "on": "After every no-ball", "off": "No free hits" },
+    "lastBatter": "Last batter",
+    "lastManStands": {
+      "label": "Last batter can bat alone",
+      "on": "The innings goes on after {wickets} wickets",
+      "off": "The innings ends after {wickets} wickets"
+    }
+  },
+  "players": {
+    "ours": "Our players: {count} of {size}",
+    "hint": "Tap the players in the order they bat.",
+    "place": "Bats at",
+    "bats": { "right": "Right-handed", "left": "Left-handed" },
+    "full": "Team is full",
+    "notPlaying": "Not playing",
+    "empty": {
+      "title": "No players yet",
+      "description": "Add the people who play for your club first. This match is saved.",
+      "action": "Go to the club page"
+    }
+  },
+  "opponents": {
+    "title": "{team}: {count} of {size}",
+    "ways": {
+      "label": "How to enter the opposition",
+      "names": "Type names",
+      "placeholders": "Opposition 1…{size}",
+      "paste": "Paste a list"
+    },
+    "player": "Opposition player {number}",
+    "hint": "Don’t know a name? Leave it empty and it becomes “Opposition 7”. You can fix it later.",
+    "placeholders": "They will be called Opposition 1 to Opposition {size}. You can add their names later.",
+    "paste": {
+      "label": "Names, one per line",
+      "placeholder": "1. H. Brandt\n2. O. Keane",
+      "hint": "Copy them from a message. Numbers in front don’t matter.",
+      "tooMany": "That’s {count} names. Only the first {size} will be used.",
+      "use": "Use {count, plural, one {# name} other {# names}}"
+    }
+  },
+  "toss": {
+    "winner": "Who won the toss?",
+    "decision": "What did they choose?",
+    "decisions": { "bat": "Bat", "bowl": "Bowl" },
+    "summary": {
+      "bat": "{winner} won the toss and chose to bat. {other} bowl first.",
+      "bowl": "{winner} won the toss and chose to bowl. {other} bat first."
+    },
+    "later": "Everything else is saved, so the toss can wait until match day. <link>Back to our matches</link>",
+    "incomplete": "Choose who won the toss and what they chose.",
+    "save": "Save toss",
+    "saved": "Toss saved. The match is ready.",
+    "link": {
+      "hint": "Scoring works on a phone. Send the link to the person who scores.",
+      "send": "Send link",
+      "copied": "Link copied",
+      "failed": "Your browser didn’t allow copying. Copy the address of this page yourself."
+    }
+  },
+  "noTeams": {
+    "title": "Your club needs a team first",
+    "description": "Every match belongs to one of the club’s teams, for example your 1st XI. An admin can add it.",
+    "action": "Go to teams"
+  },
+  "started": {
+    "title": "This match has started",
+    "description": "The teams, the rules and the toss can’t change any more.",
+    "action": "Back to our matches"
+  }
+}

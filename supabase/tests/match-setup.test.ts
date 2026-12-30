@@ -10,6 +10,7 @@ vi.mock('next/headers', async () => (await import('./browser')).nextHeaders);
 const load = async () => ({
   ...(await import('@/features/match-setup/server/actions')),
   ...(await import('@/features/match-setup/server/read-matches')),
+  ...(await import('@/features/match-setup/server/read-setup')),
   ...(await import('@/shared/lib/supabase/club-access')),
 });
 
@@ -89,8 +90,20 @@ describe('scorers', () => {
     });
     expect(match?.home.map(({ playerId }) => playerId)).toEqual(players.toReversed());
     expect(match?.away.map(({ opponentName }) => opponentName)).toEqual(['Sam', null]);
-    expect(await readMatches(client)).toMatchObject([{ id, status: 'scheduled' }]);
+    expect(await readMatches(client)).toMatchObject([
+      { id, status: 'scheduled', oversPerInnings: 20, playersPerSide: 11, homePlayers: 3 },
+    ]);
     expect(await readMatch(client, randomUUID())).toBeNull();
+  });
+
+  it('get what matches are made of', async () => {
+    const { clubClient, readClubForMatches } = await load();
+    continueAs(scorer);
+    const client = await clubClient(club, 'member');
+    expect(client.role).toBe('scorer');
+    const { teams, players: squad } = await readClubForMatches(client);
+    expect(teams).toEqual([{ id: team, name: '1st XI', archivedAt: null }]);
+    expect(squad.map(({ displayName }) => displayName)).toEqual(['Ann', 'Bea', 'Cat']);
   });
 
   it('correct details and name opponents', async () => {

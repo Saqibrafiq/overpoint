@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { notify } from '@/shared/ui/feedback/notify';
 import { SelectField } from '@/shared/ui/select-field';
 import { TextAreaField, TextField } from '@/shared/ui/text-field';
-import { useClubAction } from '../hooks/use-club-action';
+import { useSave } from '@/shared/lib/use-save';
 import { clubFormSchema } from '../schemas';
 import { useClub } from './club-context';
 import { ListSection } from './list-section';
@@ -16,7 +16,7 @@ export function ClubForm() {
   const t = useTranslations('club');
   const languages = useTranslations('common.languages');
   const { club, actions } = useClub();
-  const { save, ...status } = useClubAction();
+  const { save, ...status } = useSave();
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(clubFormSchema),
     mode: 'onBlur',
