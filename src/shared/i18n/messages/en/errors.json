@@ -2,6 +2,9 @@
   "messages": {
     "validation": "That input doesn’t look right. Check it and try again.",
     "notFound": "We couldn’t find what you were looking for.",
+    "linkExpired": "This link has expired or was already used. Ask for a new one.",
+    "signInFirst": "You’re signed out. Sign in and try again.",
+    "lastAdmin": "You’re the only admin of a club. Make someone else an admin first.",
     "network": "We couldn’t reach the server. Check your connection and try again.",
     "rateLimited": "You’ve reached the limit for now. Try again later.",
     "unavailable": "This service isn’t responding right now. Try again in a moment.",

@@ -19,9 +19,22 @@
 
   "auth": {
     "site_url": "http://localhost:3000",
+    // The sign-in page of the dev server and of the browser tests.
+    "additional_redirect_urls": ["http://localhost:3000/**", "http://localhost:3100/**"],
     "email": {
       // Magic links are valid for 15 minutes (FR-AC-01).
       "otp_expiry": 900,
+      // New addresses get the "confirmation" email, known ones the "magic_link".
+      "template": {
+        "confirmation": {
+          "subject": "Overpoint",
+          "content_path": "./supabase/templates/sign-in.html",
+        },
+        "magic_link": {
+          "subject": "Overpoint",
+          "content_path": "./supabase/templates/sign-in.html",
+        },
+      },
     },
   },
 }

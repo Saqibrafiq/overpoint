@@ -1,0 +1,13 @@
+{{ $link := printf "%s&token=%s" .RedirectTo .TokenHash }} {{ if eq (printf "%v" .Data.locale) "de"
+}}
+<h2>Bei Overpoint anmelden</h2>
+<p><a href="{{ $link }}">Anmelden</a></p>
+<p>
+  Der Link gilt 15 Minuten und nur einmal. Du wolltest dich nicht anmelden? Dann ignoriere diese
+  E-Mail.
+</p>
+{{ else }}
+<h2>Sign in to Overpoint</h2>
+<p><a href="{{ $link }}">Sign in</a></p>
+<p>The link works once, for 15 minutes. If you didn’t ask for it, ignore this email.</p>
+{{ end }}

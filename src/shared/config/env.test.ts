@@ -7,6 +7,8 @@ const names = [
   'RATE_LIMIT_REPORTS_PER_DAY',
   'SENTRY_DSN',
   'NEXT_PUBLIC_SENTRY_DSN',
+  'NEXT_PUBLIC_SUPABASE_URL',
+  'NEXT_PUBLIC_SUPABASE_ANON_KEY',
 ];
 
 async function loadEnv(values: Record<string, string> = {}) {
@@ -58,6 +60,9 @@ describe('env', () => {
     ['NEXT_PUBLIC_SENTRY_DSN', 'not-a-url'],
     ['RATE_LIMIT_REPORTS_PER_DAY', '0'],
     ['AI_PROVIDER', 'unknown'],
+    ['NEXT_PUBLIC_SUPABASE_URL', 'not-a-url'],
+    ['NEXT_PUBLIC_SUPABASE_ANON_KEY', 'sb_secret_test'],
+    ['NEXT_PUBLIC_SUPABASE_ANON_KEY', `x.${btoa('{"role":"service_role"}')}.x`],
   ])('rejects an invalid %s and names it', async (name, value) => {
     expect(await loadInvalidEnv({ [name]: value })).toContain(name);
   });
