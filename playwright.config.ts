@@ -21,6 +21,7 @@ export default defineConfig({
     // Tests run against the production build, as users get it.
     command: `pnpm build && pnpm start --port ${String(port)}`,
     url: baseURL,
+    env: { ENABLE_TEST_ROUTES: 'true' },
     reuseExistingServer: false,
     timeout: 120_000,
   },

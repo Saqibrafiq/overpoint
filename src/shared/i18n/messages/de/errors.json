@@ -1,0 +1,37 @@
+{
+  "messages": {
+    "validation": "Diese Eingabe passt nicht. Bitte prüfe sie und versuche es noch einmal.",
+    "notFound": "Wir konnten das Gesuchte nicht finden.",
+    "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.",
+    "rateLimited": "Du hast das Limit vorerst erreicht. Versuche es später noch einmal.",
+    "unavailable": "Dieser Dienst antwortet gerade nicht. Versuche es gleich noch einmal.",
+    "worker": "Die Siegwahrscheinlichkeit konnte auf diesem Gerät nicht berechnet werden. Das Spiel lässt sich weiterhin nacherleben.",
+    "unexpected": "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal."
+  },
+  "pages": {
+    "notFound": {
+      "badge": "404 · Seite nicht gefunden",
+      "title": "Diese Seite ist vom Kurs abgekommen",
+      "description": "Wir konnten dieses Spiel oder diese Seite nicht finden. Vielleicht enthält der Link einen Tippfehler, oder das Spiel ist umgezogen."
+    },
+    "broken": {
+      "badge": "500 · Unser Fehler",
+      "title": "Bei uns ist etwas kaputtgegangen",
+      "description": "Es liegt nicht an deinem Gerät oder deiner Verbindung. Versuche es gleich noch einmal."
+    },
+    "offline": {
+      "badge": "Offline",
+      "title": "Du bist offline",
+      "description": "Diese Seite braucht eine Verbindung. Sobald du wieder online bist, versuchen wir es noch einmal."
+    }
+  },
+  "section": {
+    "title": "Dieser Bereich wurde nicht geladen",
+    "description": "Der Rest der Seite funktioniert weiterhin."
+  },
+  "reference": {
+    "label": "Fehler-ID",
+    "copy": "Kopieren",
+    "copied": "Fehler-ID kopiert"
+  }
+}

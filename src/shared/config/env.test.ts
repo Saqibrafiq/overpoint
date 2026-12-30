@@ -40,6 +40,12 @@ describe('env', () => {
     expect(env.RATE_LIMIT_REPORTS_PER_DAY).toBe(25);
   });
 
+  it('accepts a DSN from the EU region', async () => {
+    const dsn = 'https://key@o1.ingest.de.sentry.io/1';
+
+    expect((await loadEnv({ SENTRY_DSN: dsn })).SENTRY_DSN).toBe(dsn);
+  });
+
   it('accepts a provider that has its key', async () => {
     const env = await loadEnv({ AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'test-key' });
 
@@ -48,6 +54,7 @@ describe('env', () => {
 
   it.each([
     ['SENTRY_DSN', 'not-a-url'],
+    ['SENTRY_DSN', 'https://key@o1.ingest.us.sentry.io/1'],
     ['NEXT_PUBLIC_SENTRY_DSN', 'not-a-url'],
     ['RATE_LIMIT_REPORTS_PER_DAY', '0'],
     ['AI_PROVIDER', 'unknown'],

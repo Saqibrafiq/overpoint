@@ -1,0 +1,9 @@
+{
+  "offline": {
+    "title": "You’re offline",
+    "description": "Some things won’t load until you’re back."
+  },
+  "online": {
+    "title": "You’re back online"
+  }
+}

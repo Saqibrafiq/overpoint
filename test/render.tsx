@@ -5,9 +5,11 @@ import { messages } from '@/shared/i18n/messages';
 
 /** Renders with real translations, as the app does. */
 export function renderWithIntl(ui: ReactNode, locale: Locale = 'en') {
-  return render(
-    <NextIntlClientProvider locale={locale} messages={messages[locale]} timeZone="UTC">
-      {ui}
-    </NextIntlClientProvider>,
-  );
+  return render(ui, {
+    wrapper: ({ children }) => (
+      <NextIntlClientProvider locale={locale} messages={messages[locale]} timeZone="UTC">
+        {children}
+      </NextIntlClientProvider>
+    ),
+  });
 }

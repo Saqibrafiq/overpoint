@@ -168,6 +168,27 @@
   /* Keep in step with src/shared/ui/motion/presets.ts */
   --default-transition-duration: 150ms;
   --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Chart line that draws itself. The path needs pathLength={1}. */
+  --animate-draw: draw 1.2s cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-appear: appear 0.4s 1s ease-out both;
+
+  @keyframes draw {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 /* Small uppercase label above headings and numbers. */
@@ -205,6 +226,7 @@
     *,
     ::before,
     ::after {
+      animation-delay: 0s !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;

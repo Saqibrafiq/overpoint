@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import type { ReactNode } from 'react';
 import { routing } from '@/shared/i18n/routing';
+import { OfflineNotice } from '@/shared/ui/feedback/offline-notice';
 import { MotionProvider } from '@/shared/ui/motion/motion-provider';
 import { ThemeProvider } from '@/shared/ui/theme-provider';
 import { Toaster } from '@/shared/ui/toaster';
@@ -32,6 +33,7 @@ export default async function LocaleLayout({ children }: Readonly<{ children: Re
               <MotionProvider>{children}</MotionProvider>
             </NuqsAdapter>
             <Toaster />
+            <OfflineNotice />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

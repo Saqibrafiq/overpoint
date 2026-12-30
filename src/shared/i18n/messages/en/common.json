@@ -9,7 +9,10 @@
     "de": "Deutsch"
   },
   "actions": {
-    "close": "Close"
+    "close": "Close",
+    "tryAgain": "Try again",
+    "goHome": "Go to home",
+    "reload": "Reload"
   },
   "theme": {
     "toggle": "Switch between light and dark theme"

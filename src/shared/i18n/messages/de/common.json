@@ -9,7 +9,10 @@
     "de": "Deutsch"
   },
   "actions": {
-    "close": "Schließen"
+    "close": "Schließen",
+    "tryAgain": "Noch einmal versuchen",
+    "goHome": "Zur Startseite",
+    "reload": "Neu laden"
   },
   "theme": {
     "toggle": "Zwischen hellem und dunklem Design wechseln"
