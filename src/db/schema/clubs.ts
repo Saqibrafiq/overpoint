@@ -80,6 +80,7 @@ export const invitations = pgTable(
   },
   (table) => [
     index('invitations_club_id_index').on(table.clubId),
+    check('invitations_email_lower_case', sql`${table.email} = lower(${table.email})`),
     check('invitations_email_length', sql`char_length(${table.email}) between 3 and 254`),
   ],
 );
