@@ -1,8 +1,10 @@
 # Overpoint
 
-Replay T20 and one-day cricket matches ball by ball, with win probability, turning points and what-if scenarios.
+Live scoring for cricket clubs: score a match ball by ball on a phone, even without signal, share a live scorecard, and look back at the turning points afterwards.
 
-> Early development. Ball-by-ball data comes from [Cricsheet](https://cricsheet.org).
+> Early development. So far you can browse and replay professional matches from [Cricsheet](https://cricsheet.org), which later become the demo. The rules and events of club matches are in place; scoring them comes next.
+
+The full plan is in [docs/Overpoint.md](docs/Overpoint.md).
 
 ## Getting started
 
