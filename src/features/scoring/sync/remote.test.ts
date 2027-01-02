@@ -19,18 +19,18 @@ it('sends events and reads the answer', async () => {
   expect(body).toEqual(request);
 });
 
-it('reads events and takes the lock', async () => {
-  const stored = [recorded(1)];
+it('reads the match and takes the lock', async () => {
+  const stored = { lockedBy: null, events: [recorded(1)] };
   server.use(
     http.get(events, () => HttpResponse.json(stored)),
     http.post('*/api/matches/m1/lock', () => HttpResponse.json({ status: 'taken' })),
   );
-  expect(await remote.readEvents('m1')).toEqual(stored);
+  expect(await remote.readMatch('m1')).toEqual(stored);
   const lock = await remote.takeLock('m1', { deviceId: 'phone', lastSequence: 1 });
   expect(lock).toEqual({ status: 'taken' });
 });
 
 it('throws what went wrong', async () => {
   server.use(http.get(events, () => new HttpResponse(null, { status: 401 })));
-  await expect(remote.readEvents('m1')).rejects.toMatchObject({ kind: 'unauthorized' });
+  await expect(remote.readMatch('m1')).rejects.toMatchObject({ kind: 'unauthorized' });
 });

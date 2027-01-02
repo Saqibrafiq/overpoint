@@ -33,6 +33,13 @@ export async function readEvents(supabase: SupabaseClient, matchId: string) {
   }
 }
 
+/** The device that scores the match. Only members of the club can see it. */
+export async function readLock(supabase: SupabaseClient, matchId: string) {
+  const answer = await supabase.from('scoring_locks').select('device_id').eq('match_id', matchId);
+  const [lock] = readRows(z.object({ device_id: z.string() }), answer);
+  return lock?.device_id ?? null;
+}
+
 const setupRow = z.object({
   status: z.string(),
   rules: z.unknown(),

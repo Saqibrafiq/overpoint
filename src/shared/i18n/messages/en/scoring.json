@@ -1,0 +1,155 @@
+{
+  "title": "Scoring",
+  "back": "Back to our matches",
+  "names": {
+    "title": "{home} v {away}",
+    "unnamed": "Opposition player {number}",
+    "substitute": "Substitute"
+  },
+  "sync": {
+    "saved": "All saved",
+    "waiting": "{count} waiting",
+    "problem": "Not synced",
+    "offline": "No signal. {count, plural, one {# entry is} other {# entries are}} safe on this device. Keep scoring.",
+    "problemText": "{count, plural, one {# entry} other {# entries}} didn’t upload. Everything is safe here.",
+    "retry": "Try again"
+  },
+  "board": {
+    "overs": "{overs} overs",
+    "of": "of {overs}",
+    "batting": "{team} batting",
+    "chase": "Need {runs} from {balls, plural, one {# ball} other {# balls}}",
+    "runRate": "RR {rate}",
+    "requiredRate": "RRR {rate}",
+    "facing": "facing",
+    "bowling": "{name} · bowling",
+    "bowlerOvers": "{overs} ov",
+    "over": "Over {number}",
+    "balls": "Balls of this over",
+    "freeHit": "Free hit"
+  },
+  "pad": {
+    "label": "Record a ball",
+    "runs": "{count, plural, one {# run} other {# runs}}",
+    "extras": "Extras",
+    "wicket": "Wicket",
+    "swap": "Swap ends"
+  },
+  "undo": {
+    "dot": "Undo dot ball",
+    "runs": "Undo {count, plural, one {# run} other {# runs}}",
+    "extra": "Undo extra",
+    "wicket": "Undo wicket",
+    "start": "Undo start",
+    "last": "Undo"
+  },
+  "extras": {
+    "title": "Extras",
+    "kind": "Kind of extra",
+    "kinds": { "wide": "Wide", "noBall": "No-ball", "bye": "Bye", "legBye": "Leg bye" },
+    "runsAsWell": "Runs they ran as well",
+    "runsOnBall": "Runs on this ball",
+    "runsRun": "Runs they ran",
+    "source": "How were they scored?",
+    "sources": { "bat": "Off the bat", "byes": "Byes", "legByes": "Leg byes" },
+    "summary": {
+      "wide": "{penalty} for the wide.",
+      "wideWithRuns": "{penalty} for the wide + {runs, plural, one {# run} other {# runs}}.",
+      "noBall": "{penalty} for the no-ball.",
+      "noBallWithRuns": "{penalty} for the no-ball + {runs, plural, one {# run} other {# runs}}.",
+      "bye": "No runs.",
+      "byeWithRuns": "{runs, plural, one {# bye} other {# byes}}, not charged to the bowler.",
+      "legBye": "No runs.",
+      "legByeWithRuns": "{runs, plural, one {# leg bye} other {# leg byes}}, not charged to the bowler.",
+      "again": "The ball is bowled again.",
+      "freeHit": "The next ball is a free hit.",
+      "faces": "{name} faces next."
+    },
+    "addExtras": "Add {count, plural, one {# extra} other {# extras}}",
+    "addRuns": "Add {count, plural, one {# run} other {# runs}}"
+  },
+  "wicket": {
+    "title": "Wicket",
+    "subtitle": "After {overs} overs · {bowler} to {batter}",
+    "cancel": "Back without a wicket",
+    "how": "How out",
+    "kinds": {
+      "bowled": "Bowled",
+      "caught": "Caught",
+      "lbw": "LBW",
+      "run out": "Run out",
+      "stumped": "Stumped",
+      "hit wicket": "Hit wicket",
+      "obstructing the field": "Obstructing",
+      "hit the ball twice": "Hit twice"
+    },
+    "other": "Other",
+    "which": "Which one?",
+    "freeHit": "On a free hit, a batter can’t be bowled, caught, LBW, stumped or hit wicket.",
+    "who": "Who is out?",
+    "runs": "Runs completed first",
+    "ball": "Was the ball an extra?",
+    "ballKinds": {
+      "normal": "No, a normal ball",
+      "wide": "Wide",
+      "noBall": "No-ball",
+      "bye": "Bye",
+      "legBye": "Leg bye"
+    },
+    "fielder": "Fielder",
+    "choose": "Choose",
+    "unknown": "Not known",
+    "next": "Next batter",
+    "faces": "Who faces next?",
+    "save": "Save wicket · {score}",
+    "saveEmpty": "Save wicket"
+  },
+  "start": {
+    "first": "Start first innings",
+    "second": "Start second innings",
+    "toBat": "{team} to bat",
+    "toBatTarget": "{team} to bat · target {target}",
+    "batters": "Opening batters",
+    "facesFirst": "Faces the first ball",
+    "otherEnd": "Other end",
+    "swap": "Swap who faces first",
+    "bowler": "Opening bowler",
+    "showAll": "Show all {count, plural, one {# player} other {# players}}",
+    "start": "Start innings"
+  },
+  "bowler": {
+    "title": "End of over {over}",
+    "chase": "{score} · need {runs} from {balls}",
+    "summary": "{runs, plural, one {# run} other {# runs}}{wickets, plural, =0 {} one {, # wicket} other {, # wickets}}",
+    "who": "Who bowls over {over}?",
+    "notBowled": "Not bowled yet",
+    "bowled": "{overs} overs bowled",
+    "bowledOf": "{overs} of {max} overs bowled",
+    "allBowled": "All {max} overs bowled",
+    "justBowled": "Just bowled the last over",
+    "start": "Start over {over}"
+  },
+  "break": {
+    "title": "{team} need {target} to win",
+    "rate": "That is {rate} runs an over from {overs} overs.",
+    "extras": "Extras",
+    "start": "Start second innings"
+  },
+  "result": {
+    "ballsLeft": "{count, plural, one {# ball} other {# balls}} left.",
+    "saved": "Everything is saved.",
+    "notSaved": "Some entries still wait on this device. Keep this page open until they are sent.",
+    "check": "Check the score with both captains first. You can still undo the last ball.",
+    "finish": "Finish match"
+  },
+  "held": {
+    "title": "Another device is scoring now",
+    "description": "Only one device can score at a time, so no ball is counted twice.",
+    "score": "Score",
+    "savedAt": "Last ball saved",
+    "hint": "If you take over, the other device stops scoring. Ask that person first.",
+    "unsent": "{count, plural, one {# entry was} other {# entries were}} never sent from this device. If you take over, the score of the other device counts and yours stays stored here.",
+    "takeOver": "Take over scoring",
+    "setAside": "You are scoring now. {count, plural, one {# entry} other {# entries}} of this device stayed out of the score."
+  }
+}

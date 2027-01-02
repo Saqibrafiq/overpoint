@@ -32,21 +32,25 @@ const scoredBall = z.strictObject({
   incomingBatter: playerId.exactOptional(),
 });
 
+export const clubRulesSchema = z.strictObject({
+  oversPerInnings: positive,
+  playersPerSide: positive,
+  maxOversPerBowler: positive.nullable(),
+  wideRuns: penaltyRuns,
+  noBallRuns: penaltyRuns,
+  freeHit: z.boolean(),
+  rebowlWides: z.boolean(),
+  lastManStands: z.boolean(),
+});
+
+export const tossSchema = z.strictObject({ winner: side, decision: z.enum(['bat', 'bowl']) });
+
 /** The compiler checks that every event has a schema, and that it fits the domain type. */
 const payloads = {
   match_started: z.strictObject({
-    rules: z.strictObject({
-      oversPerInnings: positive,
-      playersPerSide: positive,
-      maxOversPerBowler: positive.nullable(),
-      wideRuns: penaltyRuns,
-      noBallRuns: penaltyRuns,
-      freeHit: z.boolean(),
-      rebowlWides: z.boolean(),
-      lastManStands: z.boolean(),
-    }),
+    rules: clubRulesSchema,
     lineups: z.strictObject({ home: lineup, away: lineup }),
-    toss: z.strictObject({ winner: side, decision: z.enum(['bat', 'bowl']) }),
+    toss: tossSchema,
   }),
   innings_started: z.strictObject({
     batting: side,

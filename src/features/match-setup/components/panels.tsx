@@ -82,7 +82,8 @@ export async function MatchPanel({ params }: { params: Promise<{ id: string; mat
   const { client, club, matches } = await open(id, `/${matchId}`, 'scorer');
   const match = await readMatch(client, matchId);
   if (!match) notFound();
-  if (match.hasStarted) return <HasStarted clubId={club.id} />;
+  if (match.hasStarted)
+    return <HasStarted scorePage={`/club/${club.id}/matches/${match.id}/score`} />;
   return (
     <SetupSteps
       key={randomUUID()}
@@ -115,7 +116,7 @@ async function NoTeams({ clubId }: { clubId: string }) {
   );
 }
 
-async function HasStarted({ clubId }: { clubId: string }) {
+async function HasStarted({ scorePage }: { scorePage: string }) {
   const t = await getTranslations('matchSetup.started');
   return (
     <Card>
@@ -126,7 +127,7 @@ async function HasStarted({ clubId }: { clubId: string }) {
         description={t('description')}
         action={
           <Button asChild>
-            <Link href={`/club/${clubId}/matches`}>{t('action')}</Link>
+            <Link href={scorePage}>{t('action')}</Link>
           </Button>
         }
       />

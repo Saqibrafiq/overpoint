@@ -169,16 +169,16 @@ describe('players', () => {
 describe('the toss', () => {
   it('is where a match with all players opens, and is saved with both answers', async () => {
     open('');
-    click('Save toss');
+    click('Start scoring');
     expect(await screen.findByText(/Choose who won the toss and/)).toBeVisible();
     fireEvent.click(screen.getByRole('radio', { name: 'Northgate Foxes' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Bowl' }));
     expect(
       screen.getByText(/Northgate Foxes won the toss and chose to bowl. Harbourside Kestrels bat/),
     ).toBeVisible();
-    click('Save toss');
+    click('Start scoring');
     await waitFor(() => {
-      expect(router.push).toHaveBeenCalledWith('/en/club/club/matches');
+      expect(router.push).toHaveBeenCalledWith('/en/club/club/matches/match/score');
     });
     expect(saveToss).toHaveBeenCalledWith('club', 'match', { winner: 'away', decision: 'bowl' });
   });

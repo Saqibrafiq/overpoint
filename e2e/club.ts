@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import postgres from 'postgres';
+import { clubRulePresets } from '../src/domain/match/club-rules';
 import { expect, waitForHydration } from './fixtures';
 import { confirm, requestLink } from './sign-in';
 
@@ -46,3 +47,27 @@ export async function addSquad(clubId: string, players: string[]) {
     })),
   )}`;
 }
+
+/** A match that is ready to score: five overs, six players a side, and the home team bats. */
+export async function addMatch(clubId: string) {
+  const rules = { ...clubRulePresets.t20, oversPerInnings: 5, playersPerSide: 6 };
+  const toss = { winner: 'home', decision: 'bat' };
+  const [match] = await db<{ id: string }[]>`
+    insert into matches (club_id, team_id, opponent_name, starts_at, visibility, rules, toss)
+    select ${clubId}, id, 'Northgate Foxes', now(), 'members', ${db.json(rules)}, ${db.json(toss)}
+    from teams where club_id = ${clubId} limit 1 returning id`;
+  const id = match?.id ?? '';
+  await db`
+    insert into match_players (match_id, club_id, side, player_id, position)
+    select ${id}, ${clubId}, 'home', id, row_number() over (order by display_name)
+    from players where club_id = ${clubId} order by display_name limit 6`;
+  await db`
+    insert into match_players (match_id, club_id, side, opponent_name, position)
+    select ${id}, ${clubId}, 'away', 'Fox ' || number, number from generate_series(1, 6) as number`;
+  return id;
+}
+
+/** What the server has of a match, in order. */
+export const readEvents = (matchId: string) =>
+  db<{ id: string; sequence: number; type: string }[]>`
+    select id, sequence, type from match_events where match_id = ${matchId} order by sequence`;

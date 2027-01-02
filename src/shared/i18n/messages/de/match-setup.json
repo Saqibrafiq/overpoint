@@ -16,6 +16,8 @@
       "abandoned": "Abgebrochen"
     },
     "venue": { "home": "Heim", "away": "Auswärts" },
+    "start": "Scoring starten",
+    "continue": "Weiterscoren",
     "open": "Öffnen",
     "finish": "Fertig einrichten",
     "openOne": "{action}: Spiel gegen {opponent}",
@@ -143,10 +145,9 @@
     },
     "later": "Alles andere ist gespeichert, der Münzwurf kann also bis zum Spieltag warten. <link>Zurück zu unseren Spielen</link>",
     "incomplete": "Wähle, wer den Münzwurf gewonnen hat und was gewählt wurde.",
-    "save": "Münzwurf speichern",
-    "saved": "Münzwurf gespeichert. Das Spiel ist bereit.",
+    "save": "Scoring starten",
     "link": {
-      "hint": "Scoren geht am Handy. Schick den Link an die Person, die scort.",
+      "hint": "Scoren geht am Handy, Tablet oder Computer. Schick den Link an die Person, die scort.",
       "send": "Link senden",
       "copied": "Link kopiert",
       "failed": "Dein Browser hat das Kopieren nicht erlaubt. Kopiere die Adresse dieser Seite selbst."
@@ -160,6 +161,6 @@
   "started": {
     "title": "Dieses Spiel hat begonnen",
     "description": "Teams, Regeln und Münzwurf lassen sich nicht mehr ändern.",
-    "action": "Zurück zu unseren Spielen"
+    "action": "Weiterscoren"
   }
 }

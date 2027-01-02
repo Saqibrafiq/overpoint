@@ -6,7 +6,7 @@ import { matchEventSchema } from '@/shared/match-events/schema';
 export const batchSize = 50;
 
 /** An event as it travels between phone and server, with the time it was recorded. */
-export const recordedEventSchema = z.object({
+const recordedEventSchema = z.object({
   event: matchEventSchema,
   recordedAt: z.iso.datetime({ offset: true }),
 });
@@ -25,6 +25,13 @@ export const storeAnswerSchema = z.discriminatedUnion('status', [
   z.object({ status: z.literal('out-of-order'), expected: z.int().positive() }),
 ]);
 
+/** A match as the server has it. */
+export const matchLogSchema = z.object({
+  /** The device that scores, if there is one. */
+  lockedBy: z.string().nullable(),
+  events: z.array(recordedEventSchema),
+});
+
 export const lockRequestSchema = z.object({
   deviceId: idSchema,
   /** The last event that the device has from the server, or zero. */
@@ -35,6 +42,7 @@ export const lockRequestSchema = z.object({
 export const lockAnswerSchema = z.object({ status: z.enum(['taken', 'behind']) });
 
 export type RecordedEvent = z.infer<typeof recordedEventSchema>;
+export type MatchLog = z.infer<typeof matchLogSchema>;
 export type StoreRequest = z.infer<typeof storeRequestSchema>;
 export type StoreAnswer = z.infer<typeof storeAnswerSchema>;
 export type LockRequest = z.infer<typeof lockRequestSchema>;

@@ -1,4 +1,4 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import {
   type Delivery,
   type Dismissal,
@@ -58,13 +58,4 @@ export function useInningsName() {
     superOver > 0
       ? t(isShort ? 'superOverShort' : 'superOver', { number: superOver })
       : t(isShort ? 'short' : 'name', { number: index + 1 });
-}
-
-/** Rates have two decimals, strike rates none. */
-export function useRate() {
-  const format = useFormatter();
-  return (rate: number | null, digits = 2) =>
-    rate === null
-      ? '–'
-      : format.number(rate, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }

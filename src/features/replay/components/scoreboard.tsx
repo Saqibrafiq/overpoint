@@ -1,12 +1,13 @@
 import { useTranslations } from 'next-intl';
 import type { MatchFile } from '@/shared/match-data/schema';
 import { Badge } from '@/shared/ui/badge';
+import { useRate } from '@/shared/ui/cricket/use-rate';
 import { ScoreCell } from '@/shared/ui/cricket/score-cell';
 import { scoreText } from '@/shared/ui/cricket/score-text';
 import { Stat } from '@/shared/ui/cricket/stat';
 import { useOutcome } from '@/shared/ui/cricket/use-outcome';
 import type { Situation, scoreboard } from '../domain/scoreboard';
-import { useInningsName, useRate } from './cricket-text';
+import { useInningsName } from './cricket-text';
 
 type Board = ReturnType<typeof scoreboard>;
 

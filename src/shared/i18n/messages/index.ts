@@ -8,6 +8,7 @@ import deHome from './de/home.json';
 import deMatchSetup from './de/match-setup.json';
 import deMatches from './de/matches.json';
 import deReplay from './de/replay.json';
+import deScoring from './de/scoring.json';
 import enAuth from './en/auth.json';
 import enClub from './en/club.json';
 import enCommon from './en/common.json';
@@ -18,6 +19,7 @@ import enHome from './en/home.json';
 import enMatchSetup from './en/match-setup.json';
 import enMatches from './en/matches.json';
 import enReplay from './en/replay.json';
+import enScoring from './en/scoring.json';
 
 /** One file per feature and locale. English defines the message types. */
 const en = {
@@ -31,6 +33,7 @@ const en = {
   matchSetup: enMatchSetup,
   matches: enMatches,
   replay: enReplay,
+  scoring: enScoring,
 };
 const de = {
   auth: deAuth,
@@ -43,6 +46,7 @@ const de = {
   matchSetup: deMatchSetup,
   matches: deMatches,
   replay: deReplay,
+  scoring: deScoring,
 } satisfies typeof en;
 
 export const messages = { en, de };

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ballMark } from '@/shared/ui/cricket/ball-mark';
 import { matchFile } from '../testing/match';
-import { ballMark, oversUpTo } from './overs';
+import { oversUpTo } from './overs';
 import { createReplay, type ReplayInnings } from './replay';
 import { ball, out } from '@/domain/testing/builders';
 

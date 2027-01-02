@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 import { fetchJson } from '@/shared/lib/fetch';
 import {
   type LockAnswer,
   lockAnswerSchema,
   type LockRequest,
-  recordedEventSchema,
-  type RecordedEvent,
+  type MatchLog,
+  matchLogSchema,
   type StoreAnswer,
   storeAnswerSchema,
   type StoreRequest,
@@ -14,7 +14,7 @@ import {
 /** What the phone asks the server. Everything can be asked twice without harm. */
 export interface Remote {
   store: (matchId: string, request: StoreRequest) => Promise<StoreAnswer>;
-  readEvents: (matchId: string) => Promise<RecordedEvent[]>;
+  readMatch: (matchId: string) => Promise<MatchLog>;
   takeLock: (matchId: string, request: LockRequest) => Promise<LockAnswer>;
 }
 
@@ -32,6 +32,6 @@ async function ask<Answer>(path: string, schema: z.ZodType<Answer>, body?: objec
 
 export const remote: Remote = {
   store: (matchId, request) => ask(`${matchId}/events`, storeAnswerSchema, request),
-  readEvents: (matchId) => ask(`${matchId}/events`, z.array(recordedEventSchema)),
+  readMatch: (matchId) => ask(`${matchId}/events`, matchLogSchema),
   takeLock: (matchId, request) => ask(`${matchId}/lock`, lockAnswerSchema, request),
 };

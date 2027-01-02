@@ -31,6 +31,7 @@ const match: MatchSummary = {
   oversPerInnings: 20,
   playersPerSide: 11,
   homePlayers: 4,
+  hasToss: false,
 };
 
 export const matches: MatchSummary[] = [
@@ -43,6 +44,7 @@ export const matches: MatchSummary[] = [
     ground: 'Clifftop Park',
     oversPerInnings: 40,
     homePlayers: 11,
+    hasToss: false,
   },
   {
     ...match,

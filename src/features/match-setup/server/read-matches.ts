@@ -17,12 +17,17 @@ const summaryColumns = `id, teamId:team_id, opponentName:opponent_name, startsAt
   competition, visibility, status`;
 
 const listRow = summaryRow
-  .extend({ rules: rulesSchema, players: z.array(z.object({ count: z.number() })) })
-  .transform(({ rules, players, ...match }) => ({
+  .extend({
+    rules: rulesSchema,
+    toss: tossSchema.nullable(),
+    players: z.array(z.object({ count: z.number() })),
+  })
+  .transform(({ rules, toss, players, ...match }) => ({
     ...match,
     oversPerInnings: rules.oversPerInnings,
     playersPerSide: rules.playersPerSide,
     homePlayers: players[0]?.count ?? 0,
+    hasToss: toss !== null,
   }));
 
 export type MatchSummary = z.infer<typeof listRow>;
@@ -31,7 +36,7 @@ export type MatchSummary = z.infer<typeof listRow>;
 export async function readMatches({ supabase, clubId }: ClubClient) {
   const answer = await supabase
     .from('matches')
-    .select(`${summaryColumns}, rules, players:match_players(count)`)
+    .select(`${summaryColumns}, rules, toss, players:match_players(count)`)
     .eq('club_id', clubId)
     .eq('players.side', 'home')
     .order('starts_at', { ascending: false });

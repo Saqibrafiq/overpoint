@@ -7,7 +7,7 @@ type Fault = 'request-lost' | 'answer-lost' | null;
 /** Follows the rules of the database: one device, in order, and never twice. */
 export function createFakeServer(nextFault: () => Fault = () => null) {
   const events: RecordedEvent[] = [];
-  let holder: string | undefined;
+  let holder: string | null = null;
 
   function overNetwork<Answer>(answer: () => Answer): Promise<Answer> {
     const fault = nextFault();
@@ -30,7 +30,7 @@ export function createFakeServer(nextFault: () => Fault = () => null) {
         events.push(...added);
         return { status: 'stored' };
       }),
-    readEvents: () => overNetwork(() => [...events]),
+    readMatch: () => overNetwork(() => ({ lockedBy: holder, events: [...events] })),
     takeLock: (_match, { deviceId, lastSequence }) =>
       overNetwork(() => {
         if (lastSequence !== events.length) return { status: 'behind' };

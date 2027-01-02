@@ -3,7 +3,7 @@ import type { RecordedEvent } from '../schemas';
 import { recorded } from '../testing/events';
 import { createFakeServer } from '../testing/fake-server';
 import { createMemoryLog } from '../testing/memory-log';
-import { syncMatch, takeOver } from './sync-match';
+import { claimMatch, keepInSync, syncMatch } from './sync-match';
 
 const match = 'match';
 const ids = (events: readonly RecordedEvent[]) => events.map(({ event }) => event.id);
@@ -14,7 +14,8 @@ function phone(remote: ReturnType<typeof createFakeServer>, deviceId: string) {
   return {
     log,
     sync: () => syncMatch(parts, match),
-    takeOver: () => takeOver(parts, match),
+    keepInSync: () => keepInSync(parts, match),
+    takeOver: () => claimMatch(parts, match, { isForced: true }),
     score: async (balls = 1) => {
       for (let ball = 0; ball < balls; ball += 1) {
         await log.add(match, recorded((await log.readAll(match)).length + 1));
@@ -70,7 +71,7 @@ describe('syncMatch', () => {
   });
 });
 
-describe('takeOver', () => {
+describe('taking over', () => {
   it('gives the new phone every event, and the old one stops', async () => {
     const server = createFakeServer();
     const [first, second] = [phone(server, 'one'), phone(server, 'two')];
@@ -108,11 +109,11 @@ describe('takeOver', () => {
     const [first, second] = [phone(server, 'one'), phone(server, 'two')];
     await first.takeOver();
     await first.score(2);
-    const readEvents = server.readEvents;
-    vi.spyOn(server, 'readEvents').mockImplementationOnce(async (id) => {
-      const events = await readEvents(id);
+    const readMatch = server.readMatch;
+    vi.spyOn(server, 'readMatch').mockImplementationOnce(async (id) => {
+      const log = await readMatch(id);
       await first.sync();
-      return events;
+      return log;
     });
 
     await second.takeOver();
@@ -124,6 +125,34 @@ describe('takeOver', () => {
     vi.spyOn(server, 'takeLock').mockResolvedValue({ status: 'behind' });
 
     await expect(phone(server, 'one').takeOver()).rejects.toMatchObject({ kind: 'sync' });
+  });
+});
+
+describe('keepInSync', () => {
+  it('takes a match that nobody scores, also when it was started offline', async () => {
+    const server = createFakeServer();
+    const scorer = phone(server, 'one');
+    await scorer.score(3);
+    expect(await scorer.keepInSync()).toBe('saved');
+    expect(server.events).toHaveLength(3);
+  });
+
+  it('never takes a match from another phone by itself', async () => {
+    const server = createFakeServer();
+    const [first, second] = [phone(server, 'one'), phone(server, 'two')];
+    await first.takeOver();
+    await second.score();
+    expect(await second.keepInSync()).toBe('lock-lost');
+    expect(await second.log.countUnsent(match)).toBe(1);
+  });
+
+  it('asks before it sets balls aside, even if nobody holds the lock', async () => {
+    const server = createFakeServer();
+    server.events.push(recorded(1));
+    const scorer = phone(server, 'one');
+    await scorer.score();
+    expect(await scorer.keepInSync()).toBe('lock-lost');
+    expect(scorer.log.setAside).toEqual([]);
   });
 });
 

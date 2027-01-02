@@ -244,6 +244,13 @@
     }
   }
 
+  /* Screens that people use like an app get the whole phone. */
+  @media (width < 48rem) {
+    body:has([data-full-screen]) > :is(header, footer) {
+      display: none;
+    }
+  }
+
   h1,
   h2,
   h3,
