@@ -3,15 +3,22 @@
 import { Info, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { countsInOver, totalRuns } from '@/domain/delivery/delivery';
+import { countsInOver, type Delivery, totalRuns } from '@/domain/delivery/delivery';
 import type { MatchState } from '@/domain/events/state';
 import type { InningsState } from '@/domain/innings/state';
 import { Button } from '@/shared/ui/button';
-import { DialogContent, DialogTitle } from '@/shared/ui/dialog';
-import { type BallKind, createBall, creaseOf, type Crease, type RunSource } from '../domain/balls';
+import {
+  type BallKind,
+  createBall,
+  creaseOf,
+  type Crease,
+  outcomeOf,
+  type RunSource,
+} from '../domain/balls';
 import { type EventDraft, preview } from '../domain/match-view';
 import { Choices, toRunOptions } from './choices';
 import { useNames } from './match-context';
+import { Sheet } from './sheet';
 
 type ExtraKind = Exclude<BallKind, 'normal'>;
 
@@ -24,21 +31,40 @@ const runChoices: Record<ExtraKind, readonly number[]> = {
   legBye: [1, 2, 3, 4],
 };
 
+interface Extra {
+  kind: ExtraKind;
+  runs: number;
+  source: RunSource;
+}
+
+/** A wide without runs is the most common extra. */
+function startWith(saved: Delivery | undefined, { rules }: MatchState): Extra {
+  const outcome = saved && outcomeOf(saved, rules);
+  if (!outcome || outcome.kind === 'normal') return { kind: 'wide', runs: 0, source: 'bat' };
+  return { ...outcome, kind: outcome.kind };
+}
+
 interface ExtrasSheetProps {
   match: MatchState;
   crease: Crease;
-  onSave: (draft: EventDraft) => void;
+  onSave: (draft: EventDraft<'delivery_recorded'>) => void;
+  /** What a ball was saved as, when it is corrected. */
+  saved?: Delivery;
 }
 
 /** Wides, no-balls, byes and leg byes, in two or three taps (FR-SC-03). */
-export function ExtrasSheet({ match, crease, onSave }: ExtrasSheetProps) {
+export function ExtrasSheet({ match, crease, onSave, saved }: ExtrasSheetProps) {
   const t = useTranslations('scoring.extras');
-  const [kind, setKind] = useState<ExtraKind>('wide');
-  const [runs, setRuns] = useState(0);
-  const [source, setSource] = useState<RunSource>('bat');
+  const initial = startWith(saved, match);
+  const [kind, setKind] = useState(initial.kind);
+  const [runs, setRuns] = useState(initial.runs);
+  const [source, setSource] = useState(initial.source);
 
   const delivery = createBall(crease, { kind, runs, source }, match.rules);
-  const draft: EventDraft = { type: 'delivery_recorded', payload: { delivery } };
+  const draft: EventDraft<'delivery_recorded'> = {
+    type: 'delivery_recorded',
+    payload: { delivery },
+  };
   const total = totalRuns(delivery);
   const isOffTheBat = kind === 'noBall' && delivery.batterRuns > 0;
 
@@ -48,11 +74,7 @@ export function ExtrasSheet({ match, crease, onSave }: ExtrasSheetProps) {
   }
 
   return (
-    <DialogContent
-      aria-describedby={undefined}
-      className="inset-x-0 top-auto bottom-0 max-w-none translate-y-0 rounded-b-none md:inset-x-4 md:top-1/2 md:bottom-auto md:max-w-lg md:-translate-y-1/2 md:rounded-b-lg"
-    >
-      <DialogTitle>{t('title')}</DialogTitle>
+    <Sheet title={t('title')}>
       <Choices
         title={t('kind')}
         hidesTitle
@@ -89,7 +111,7 @@ export function ExtrasSheet({ match, crease, onSave }: ExtrasSheetProps) {
       >
         {t(isOffTheBat ? 'addRuns' : 'addExtras', { count: total })}
       </Button>
-    </DialogContent>
+    </Sheet>
   );
 }
 

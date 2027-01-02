@@ -38,7 +38,7 @@ function WhoFaces({ answers, change, pair }: QuestionProps & { pair: readonly st
   );
 }
 
-function Fielder({ answers, change, fielders }: Omit<PeopleProps, 'plan'>) {
+function Fielder({ answers, change, fielders }: Omit<PeopleProps, 'plan' | 'asksWhoFaces'>) {
   const t = useTranslations('scoring.wicket');
   const names = useNames();
   const asked = answers.how && wicketQuestions[answers.how].fielder;
@@ -61,9 +61,10 @@ function Fielder({ answers, change, fielders }: Omit<PeopleProps, 'plan'>) {
 interface PeopleProps extends QuestionProps {
   fielders: readonly string[];
   plan: WicketPlan | null;
+  asksWhoFaces: boolean;
 }
 
-export function People({ answers, change, fielders, plan }: PeopleProps) {
+export function People({ answers, change, fielders, plan, asksWhoFaces }: PeopleProps) {
   const t = useTranslations('scoring.wicket');
   const names = useNames();
   const toOption = (value: string) => ({ value, label: names.player(value) });
@@ -85,7 +86,7 @@ export function People({ answers, change, fielders, plan }: PeopleProps) {
           />
         )}
       </div>
-      <WhoFaces answers={answers} change={change} pair={plan?.pair ?? []} />
+      {asksWhoFaces && <WhoFaces answers={answers} change={change} pair={plan?.pair ?? []} />}
     </>
   );
 }

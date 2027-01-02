@@ -1,7 +1,8 @@
 import { useTranslations } from 'next-intl';
 import { scoreText } from '@/shared/ui/cricket/score-text';
 import { latestOverEnd, locate, type Position, type Replay } from '../domain/replay';
-import { useCricketText, useInningsName } from './cricket-text';
+import { useCricketText } from '@/shared/ui/cricket/use-cricket-text';
+import { useInningsName } from './innings-name';
 
 interface AnnouncerProps {
   replay: Replay;

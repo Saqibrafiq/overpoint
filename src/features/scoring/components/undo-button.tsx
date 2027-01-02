@@ -11,8 +11,8 @@ type UndoButtonProps = Pick<Scoring, 'lastPlay' | 'undo'> & ComponentProps<typeo
 export function UndoButton({ lastPlay, undo, ...props }: UndoButtonProps) {
   const t = useTranslations('scoring.undo');
   const label = () => {
-    if (lastPlay?.type === 'innings_started') return t('start');
-    if (lastPlay?.type !== 'delivery_recorded') return t('last');
+    if (!lastPlay) return t('last');
+    if (lastPlay.type !== 'delivery_recorded') return t(`events.${lastPlay.type}`);
     const { delivery } = lastPlay.payload;
     const { kind } = ballMark(delivery);
     if (kind === 'wicket' || kind === 'extra' || kind === 'dot') return t(kind);

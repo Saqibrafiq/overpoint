@@ -65,12 +65,15 @@ interface ScreenProps {
   aside: ReactNode;
   notice: ReactNode;
   undoButton: ReactNode;
+  correctButton: ReactNode;
 }
 
 interface BreakProps extends ScreenProps {
   innings: MatchInnings;
   chasing: string;
   target: number;
+  /** Overs the chase can have, which rain may have changed since. */
+  overs: number;
   onStart: () => void;
 }
 
@@ -78,13 +81,14 @@ export function InningsBreak({
   innings,
   chasing,
   target,
+  overs,
   onStart,
   undoButton,
+  correctButton,
   ...frame
 }: BreakProps) {
   const t = useTranslations('scoring.break');
   const formatRate = useRate();
-  const { rules } = innings.state;
   return (
     <ScreenFrame
       {...frame}
@@ -94,7 +98,10 @@ export function InningsBreak({
             <Play aria-hidden />
             {t('start')}
           </Button>
-          {undoButton}
+          <div className="grid grid-cols-2 gap-2">
+            {correctButton}
+            {undoButton}
+          </div>
         </>
       }
     >
@@ -102,8 +109,8 @@ export function InningsBreak({
         icon={<Clock aria-hidden />}
         title={t('title', { team: chasing, target })}
         description={t('rate', {
-          rate: formatRate(target / rules.maxOvers),
-          overs: rules.maxOvers,
+          rate: formatRate(target / overs),
+          overs,
         })}
       >
         <div className={boxStyle}>
@@ -131,7 +138,14 @@ interface ResultProps extends ScreenProps {
   sync: SyncStatus;
 }
 
-export function MatchResult({ match, outcome, sync, undoButton, ...frame }: ResultProps) {
+export function MatchResult({
+  match,
+  outcome,
+  sync,
+  undoButton,
+  correctButton,
+  ...frame
+}: ResultProps) {
   const t = useTranslations('scoring.result');
   const { clubId } = useMatch();
   const last = match.innings.at(-1)?.state;
@@ -152,7 +166,10 @@ export function MatchResult({ match, outcome, sync, undoButton, ...frame }: Resu
               {t('finish')}
             </Link>
           </Button>
-          {undoButton}
+          <div className="grid grid-cols-2 gap-2">
+            {correctButton}
+            {undoButton}
+          </div>
         </>
       }
     >

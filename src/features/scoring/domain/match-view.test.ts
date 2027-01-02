@@ -107,6 +107,14 @@ describe('lastPlay', () => {
   });
 });
 
+it('takes back a correction before the ball itself', () => {
+  const match = score(underWay(), 1);
+  const ball = latest(match).balls[0];
+  const corrections = ball ? [{ eventId: ball.eventId, ball: { delivery: ball.delivery } }] : [];
+  const corrected = record(match, { type: 'delivery_corrected', payload: { corrections } });
+  expect(lastPlay(corrected)?.type).toBe('delivery_corrected');
+});
+
 it('previews an event without changing the match', () => {
   const match = underWay();
   expect(preview(match, secondInnings)).toMatchObject({ ok: false });

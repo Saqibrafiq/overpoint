@@ -1,12 +1,20 @@
 import { countsInOver, countsAsWicket } from '@/domain/delivery/delivery';
-import type { EventPayloads, MatchEventType, Side } from '@/domain/events/events';
-import { resolveHistory, type PlayEvent } from '@/domain/events/history';
+import type { EventPayloads, MatchEvent, MatchEventType, Side } from '@/domain/events/events';
 import type { MatchInnings, MatchState } from '@/domain/events/state';
 import { type BowlingError, checkBowler } from '@/domain/innings/bowling';
 import type { BowlerCard, InningsState } from '@/domain/innings/state';
 import { targetFor } from '@/domain/match/match';
 import { type EventError, canApply } from '@/domain/validate/can-apply';
 import type { Result } from '@/domain/result';
+
+type LastEvent = MatchEvent<
+  Exclude<MatchEventType, 'match_started' | 'delivery_undone' | 'scoring_lock_transferred'>
+>;
+const staysForever: ReadonlySet<MatchEventType> = new Set([
+  'match_started',
+  'delivery_undone',
+  'scoring_lock_transferred',
+]);
 
 /** An event that has no number yet. */
 export type EventDraft<Type extends MatchEventType = MatchEventType> = {
@@ -63,6 +71,13 @@ export function targetOf(match: MatchState | null): number | null {
   return first ? targetFor(first.state, match.revisedTarget ?? undefined) : null;
 }
 
+/** The target that fewer overs can change. Null while the first innings goes on. */
+export function changeableTarget(match: MatchState): number | null {
+  const [first, second] = match.innings;
+  if (second) return second.state.target;
+  return first?.state.end ? targetOf(match) : null;
+}
+
 export interface BowlerOption {
   player: string;
   card: BowlerCard | undefined;
@@ -94,6 +109,18 @@ export function ballsOfOver({ balls, state }: MatchInnings, over: number) {
   });
 }
 
+/** What each ball of an innings is called: 14.3 is the third ball of the fifteenth over. */
+export function numberBalls({ balls, state }: MatchInnings) {
+  const { ballsPerOver } = state.rules;
+  let legalBalls = 0;
+  return balls.map((ball) => {
+    const over = Math.floor(legalBalls / ballsPerOver);
+    const label = `${String(over)}.${String((legalBalls % ballsPerOver) + 1)}`;
+    if (countsInOver(ball.delivery, state.rules)) legalBalls += 1;
+    return { ...ball, over, label };
+  });
+}
+
 /** Overs as cricketers write them: 14.3 is fourteen overs and three balls. */
 export const oversText = ({ completedOvers, currentOver }: InningsState) =>
   currentOver.legalBalls > 0
@@ -106,9 +133,13 @@ export const bowlerOversText = (legalBalls: number, ballsPerOver = 6) => {
   return rest > 0 ? `${overs}.${String(rest)}` : overs;
 };
 
-/** The last thing that undo would take back. The start of the match itself stays. */
-export function lastPlay(match: MatchState | null): PlayEvent | null {
-  const history = resolveHistory(match?.events ?? []);
-  const last = history.ok ? history.value.at(-1) : undefined;
-  return last && last.type !== 'match_started' ? last : null;
+/** The last event that undo would take back. The start of the match itself stays. */
+export function lastPlay(match: MatchState | null): LastEvent | null {
+  const undone = new Set<string>();
+  for (const event of match?.events ?? []) {
+    if (event.type === 'delivery_undone') undone.add(event.payload.eventId);
+  }
+  const isLive = (event: MatchEvent): event is LastEvent =>
+    !undone.has(event.id) && !staysForever.has(event.type);
+  return match?.events.findLast(isLive) ?? null;
 }

@@ -9,7 +9,8 @@ import { Slider } from '@/shared/ui/slider';
 import type { Position } from '../domain/replay';
 import { oversText } from '../domain/scorecard';
 import { type Player, type Speed, speeds } from '../hooks/use-player';
-import { useCricketText, useInningsName } from './cricket-text';
+import { useCricketText } from '@/shared/ui/cricket/use-cricket-text';
+import { useInningsName } from './innings-name';
 
 interface PlayerBarProps {
   player: Player;

@@ -7,7 +7,7 @@ import { scoreText } from '@/shared/ui/cricket/score-text';
 import { Stat } from '@/shared/ui/cricket/stat';
 import { useOutcome } from '@/shared/ui/cricket/use-outcome';
 import type { Situation, scoreboard } from '../domain/scoreboard';
-import { useInningsName } from './cricket-text';
+import { useInningsName } from './innings-name';
 
 type Board = ReturnType<typeof scoreboard>;
 

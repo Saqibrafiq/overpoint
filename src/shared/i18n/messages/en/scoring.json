@@ -40,18 +40,36 @@
     "runs": "Undo {count, plural, one {# run} other {# runs}}",
     "extra": "Undo extra",
     "wicket": "Undo wicket",
-    "start": "Undo start",
-    "last": "Undo"
+    "last": "Undo",
+    "events": {
+      "innings_started": "Undo start",
+      "innings_ended": "Undo end",
+      "match_ended": "Undo end",
+      "delivery_corrected": "Undo correction",
+      "batter_retired": "Undo retired",
+      "player_replaced": "Undo change",
+      "penalty_runs": "Undo penalty",
+      "overs_reduced": "Undo overs"
+    }
   },
   "extras": {
     "title": "Extras",
     "kind": "Kind of extra",
-    "kinds": { "wide": "Wide", "noBall": "No-ball", "bye": "Bye", "legBye": "Leg bye" },
+    "kinds": {
+      "wide": "Wide",
+      "noBall": "No-ball",
+      "bye": "Bye",
+      "legBye": "Leg bye"
+    },
     "runsAsWell": "Runs they ran as well",
     "runsOnBall": "Runs on this ball",
     "runsRun": "Runs they ran",
     "source": "How were they scored?",
-    "sources": { "bat": "Off the bat", "byes": "Byes", "legByes": "Leg byes" },
+    "sources": {
+      "bat": "Off the bat",
+      "byes": "Byes",
+      "legByes": "Leg byes"
+    },
     "summary": {
       "wide": "{penalty} for the wide.",
       "wideWithRuns": "{penalty} for the wide + {runs, plural, one {# run} other {# runs}}.",
@@ -151,5 +169,123 @@
     "unsent": "{count, plural, one {# entry was} other {# entries were}} never sent from this device. If you take over, the score of the other device counts and yours stays stored here.",
     "takeOver": "Take over scoring",
     "setAside": "You are scoring now. {count, plural, one {# entry} other {# entries}} of this device stayed out of the score."
+  },
+  "more": {
+    "title": "More",
+    "groups": {
+      "players": "Players",
+      "match": "Match",
+      "finish": "Finish"
+    },
+    "items": {
+      "retired": "Retired batter",
+      "injured": "Injured player",
+      "changeBowler": "Change bowler",
+      "penalty": "Penalty runs",
+      "overs": "Fewer overs",
+      "handOver": "Hand over scoring",
+      "correct": "Correct a ball",
+      "endInnings": "End innings",
+      "endMatch": "End match"
+    }
+  },
+  "retired": {
+    "title": "Retired batter",
+    "who": "Who leaves?",
+    "why": "Why?",
+    "hurt": "Hurt or ill",
+    "out": "Retired out",
+    "hurtHint": "Not out, and can bat again later.",
+    "outHint": "Counts as a wicket, and can’t bat again.",
+    "next": "Next batter",
+    "save": "Save"
+  },
+  "injured": {
+    "title": "Injured player",
+    "who": "Who can’t go on?",
+    "batting": "{name} (batting)",
+    "bowling": "{name} (bowling)",
+    "comesIn": "Who comes in?",
+    "finishes": "Who finishes the over?",
+    "batterHint": "Not out, and can bat again later.",
+    "bowlerHint": "The balls bowled so far stay with the first bowler.",
+    "save": "Save"
+  },
+  "penalty": {
+    "title": "Penalty runs",
+    "who": "Which team gets them?",
+    "runs": "Runs",
+    "hint": "The Laws give 5",
+    "save": "Add {count, plural, one {# penalty run} other {# penalty runs}}"
+  },
+  "overs": {
+    "title": "Fewer overs",
+    "overs": "Overs per side",
+    "oversHint": "Now {overs}",
+    "limit": "Overs per bowler",
+    "limitHint": "At most",
+    "targetLater": "You can enter a new target after the first innings.",
+    "target": "Runs needed to win",
+    "targetHint": "The umpires work out the new target. Without one, leave it as it is.",
+    "invalidTarget": "Enter a number of runs, at least 1.",
+    "save": "Save"
+  },
+  "handOver": {
+    "title": "Hand over scoring",
+    "steps": {
+      "wait": "Wait until this device shows “All saved”.",
+      "open": "Open this match on the other device. That person needs to be a scorer of your club.",
+      "take": "Tap “Take over scoring” there. This device stops scoring."
+    },
+    "ready": "Everything is saved. The other device can take over.",
+    "waiting": "Some entries still wait on this device. Wait before you hand over.",
+    "send": "Send link",
+    "copied": "Link copied",
+    "failed": "Your browser didn’t allow copying. Copy the address of this page yourself."
+  },
+  "endInnings": {
+    "title": "End innings",
+    "score": "{team} are {score} after {overs} overs.",
+    "why": "Why does it end?",
+    "reasons": {
+      "all-out": "No batters left",
+      "ended-early": "Stopped early"
+    },
+    "hints": {
+      "all-out": "For example when someone is injured and can’t bat.",
+      "ended-early": "For example because of rain, or when the captain declares."
+    },
+    "save": "End innings"
+  },
+  "endMatch": {
+    "title": "End match",
+    "description": "Use this only when the match stops before it is decided. Otherwise the result comes by itself.",
+    "result": "How does it end?",
+    "noResult": "No result",
+    "awarded": "{team} win",
+    "save": "End match"
+  },
+  "correct": {
+    "title": "Correct a ball",
+    "hint": "Choose the ball that is wrong",
+    "back": "Back to scoring",
+    "over": "Over {over}",
+    "overOf": "Over {over} · {team}",
+    "showOlder": "Show older overs"
+  },
+  "edit": {
+    "title": "Ball {ball}: {bowler} to {batter}",
+    "saved": "Saved as {outcome}",
+    "what": "What really happened?",
+    "facing": "Who faced?",
+    "bowler": "Bowler of this over",
+    "changes": "What changes",
+    "total": "Total",
+    "from": "{was} → {is}",
+    "swapped": "The batters also change ends here: {balls}",
+    "contradicts": "The balls after this one don’t fit with that. Correct those first, or undo back to this ball.",
+    "wicket": "Wicket",
+    "use": "Use this wicket",
+    "save": "Save correction"
   }
 }

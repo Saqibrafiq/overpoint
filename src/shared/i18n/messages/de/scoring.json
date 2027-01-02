@@ -40,18 +40,36 @@
     "runs": "{count, plural, one {# Run} other {# Runs}} zurück",
     "extra": "Extra zurück",
     "wicket": "Wicket zurück",
-    "start": "Start zurück",
-    "last": "Rückgängig"
+    "last": "Rückgängig",
+    "events": {
+      "innings_started": "Start zurück",
+      "innings_ended": "Ende zurück",
+      "match_ended": "Ende zurück",
+      "delivery_corrected": "Korrektur zurück",
+      "batter_retired": "Retired zurück",
+      "player_replaced": "Wechsel zurück",
+      "penalty_runs": "Strafruns zurück",
+      "overs_reduced": "Overs zurück"
+    }
   },
   "extras": {
     "title": "Extras",
     "kind": "Art des Extras",
-    "kinds": { "wide": "Wide", "noBall": "No-Ball", "bye": "Bye", "legBye": "Leg Bye" },
+    "kinds": {
+      "wide": "Wide",
+      "noBall": "No-Ball",
+      "bye": "Bye",
+      "legBye": "Leg Bye"
+    },
     "runsAsWell": "Zusätzlich gelaufene Runs",
     "runsOnBall": "Runs bei diesem Ball",
     "runsRun": "Gelaufene Runs",
     "source": "Wie kamen sie zustande?",
-    "sources": { "bat": "Vom Schläger", "byes": "Byes", "legByes": "Leg Byes" },
+    "sources": {
+      "bat": "Vom Schläger",
+      "byes": "Byes",
+      "legByes": "Leg Byes"
+    },
     "summary": {
       "wide": "{penalty} für das Wide.",
       "wideWithRuns": "{penalty} für das Wide + {runs, plural, one {# Run} other {# Runs}}.",
@@ -151,5 +169,123 @@
     "unsent": "{count, plural, one {# Eintrag wurde} other {# Einträge wurden}} von diesem Gerät nie gesendet. Wenn du übernimmst, zählt der Stand des anderen Geräts, und deine Einträge bleiben hier gespeichert.",
     "takeOver": "Scoring übernehmen",
     "setAside": "Du scorst jetzt. {count, plural, one {# Eintrag} other {# Einträge}} dieses Geräts zählen nicht zum Spielstand."
+  },
+  "more": {
+    "title": "Mehr",
+    "groups": {
+      "players": "Spieler",
+      "match": "Spiel",
+      "finish": "Beenden"
+    },
+    "items": {
+      "retired": "Batter geht vom Feld",
+      "injured": "Verletzter Spieler",
+      "changeBowler": "Bowler ändern",
+      "penalty": "Strafruns",
+      "overs": "Weniger Overs",
+      "handOver": "Scoring übergeben",
+      "correct": "Ball korrigieren",
+      "endInnings": "Innings beenden",
+      "endMatch": "Spiel beenden"
+    }
+  },
+  "retired": {
+    "title": "Batter geht vom Feld",
+    "who": "Wer geht?",
+    "why": "Warum?",
+    "hurt": "Verletzt oder krank",
+    "out": "Retired out",
+    "hurtHint": "Nicht out und kann später wieder schlagen.",
+    "outHint": "Zählt als Wicket und kann nicht wieder schlagen.",
+    "next": "Nächster Batter",
+    "save": "Speichern"
+  },
+  "injured": {
+    "title": "Verletzter Spieler",
+    "who": "Wer kann nicht weiterspielen?",
+    "batting": "{name} (schlägt)",
+    "bowling": "{name} (bowlt)",
+    "comesIn": "Wer kommt rein?",
+    "finishes": "Wer bowlt das Over zu Ende?",
+    "batterHint": "Nicht out und kann später wieder schlagen.",
+    "bowlerHint": "Die bisherigen Bälle bleiben beim ersten Bowler.",
+    "save": "Speichern"
+  },
+  "penalty": {
+    "title": "Strafruns",
+    "who": "Welches Team bekommt sie?",
+    "runs": "Runs",
+    "hint": "Laut Regeln 5",
+    "save": "{count, plural, one {# Strafrun} other {# Strafruns}} eintragen"
+  },
+  "overs": {
+    "title": "Weniger Overs",
+    "overs": "Overs pro Team",
+    "oversHint": "Jetzt {overs}",
+    "limit": "Overs pro Bowler",
+    "limitHint": "Höchstens",
+    "targetLater": "Ein neues Ziel kannst du nach dem ersten Innings eintragen.",
+    "target": "Runs zum Sieg",
+    "targetHint": "Die Umpires berechnen das neue Ziel. Wenn es keins gibt, lass es so.",
+    "invalidTarget": "Gib eine Anzahl Runs ein, mindestens 1.",
+    "save": "Speichern"
+  },
+  "handOver": {
+    "title": "Scoring übergeben",
+    "steps": {
+      "wait": "Warte, bis dieses Gerät „Gespeichert“ anzeigt.",
+      "open": "Öffne dieses Spiel auf dem anderen Gerät. Die Person muss Scorer in deinem Verein sein.",
+      "take": "Tippe dort auf „Scoring übernehmen“. Dieses Gerät kann dann nicht mehr scoren."
+    },
+    "ready": "Alles ist gespeichert. Das andere Gerät kann übernehmen.",
+    "waiting": "Einige Einträge warten noch auf diesem Gerät. Warte mit der Übergabe.",
+    "send": "Link senden",
+    "copied": "Link kopiert",
+    "failed": "Dein Browser hat das Kopieren nicht erlaubt. Kopiere die Adresse dieser Seite selbst."
+  },
+  "endInnings": {
+    "title": "Innings beenden",
+    "score": "{team}: {score} nach {overs} Overs.",
+    "why": "Warum endet es?",
+    "reasons": {
+      "all-out": "Keine Batter mehr",
+      "ended-early": "Vorzeitig beendet"
+    },
+    "hints": {
+      "all-out": "Zum Beispiel, wenn jemand verletzt ist und nicht schlagen kann.",
+      "ended-early": "Zum Beispiel wegen Regen oder wenn der Captain das Innings beendet."
+    },
+    "save": "Innings beenden"
+  },
+  "endMatch": {
+    "title": "Spiel beenden",
+    "description": "Nur nötig, wenn das Spiel vor der Entscheidung endet. Sonst kommt das Ergebnis von selbst.",
+    "result": "Wie endet es?",
+    "noResult": "Kein Ergebnis",
+    "awarded": "Sieg für {team}",
+    "save": "Spiel beenden"
+  },
+  "correct": {
+    "title": "Ball korrigieren",
+    "hint": "Wähle den falschen Ball",
+    "back": "Zurück zum Scoring",
+    "over": "Over {over}",
+    "overOf": "Over {over} · {team}",
+    "showOlder": "Ältere Overs anzeigen"
+  },
+  "edit": {
+    "title": "Ball {ball}: {bowler} zu {batter}",
+    "saved": "Gespeichert als {outcome}",
+    "what": "Was ist wirklich passiert?",
+    "facing": "Wer war dran?",
+    "bowler": "Bowler dieses Overs",
+    "changes": "Was sich ändert",
+    "total": "Gesamt",
+    "from": "{was} → {is}",
+    "swapped": "Hier tauschen die Batter auch die Seiten: {balls}",
+    "contradicts": "Die Bälle danach passen nicht dazu. Korrigiere zuerst diese, oder geh mit Rückgängig bis zu diesem Ball zurück.",
+    "wicket": "Wicket",
+    "use": "Wicket übernehmen",
+    "save": "Korrektur speichern"
   }
 }

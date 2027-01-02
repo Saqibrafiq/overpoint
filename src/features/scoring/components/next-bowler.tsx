@@ -34,12 +34,13 @@ interface NextBowlerProps {
   match: MatchState;
   back: ReactNode;
   notice: ReactNode;
+  aside: ReactNode;
   undoButton: ReactNode;
   onPick: (bowler: string) => void;
 }
 
 /** After every over: what it brought, and who bowls the next one (FR-SC-06). */
-export function NextBowler({ match, back, notice, undoButton, onPick }: NextBowlerProps) {
+export function NextBowler({ match, undoButton, onPick, ...frame }: NextBowlerProps) {
   const t = useTranslations('scoring.bowler');
   const names = useNames();
   const describe = useBowlerText(match);
@@ -64,8 +65,9 @@ export function NextBowler({ match, back, notice, undoButton, onPick }: NextBowl
       subtitle={
         needed === null ? score : t('chase', { score, runs: needed, balls: ballsLeft(state) })
       }
-      back={back}
-      notice={notice}
+      back={frame.back}
+      notice={frame.notice}
+      aside={frame.aside}
       footer={
         <>
           <Button
