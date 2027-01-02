@@ -120,6 +120,40 @@ test('no ball is lost or counted twice on a bad connection', async ({ page, cont
   await expectEvents(matchId, 8);
 });
 
+test('mistakes can be corrected, and a match can end early', async ({ page }) => {
+  test.slow();
+  const { matchId, url } = await openMatch(page);
+  await page.goto(url);
+  await startInnings(page, /Fox 1/);
+  await bowl(page, [4, 0]);
+
+  await tap(page, 'More');
+  await tap(page, 'Correct a ball');
+  await page.getByRole('button', { name: /^0\.1/ }).click();
+  await tap(page, '1 run');
+  await expect(page.getByText('The batters also change ends here: 0.2')).toBeVisible();
+  await tap(page, 'Save correction');
+  await score(page, '1/0');
+
+  await tap(page, 'More');
+  await tap(page, 'Retired batter');
+  await tap(page, 'Save');
+  await expect(page.getByText('Player C', { exact: true })).toBeVisible();
+  await allSaved(page);
+
+  // The server works out the same match from the events.
+  await page.reload();
+  await score(page, '1/0');
+  const more = page.getByRole('button', { name: 'More', exact: true });
+  await waitForHydration(more);
+  await more.click();
+  await tap(page, 'End match');
+  await page.getByRole('dialog').getByRole('button', { name: 'End match' }).click();
+  await expect(page.getByRole('heading', { name: 'No result' })).toBeVisible();
+  await allSaved(page);
+  await expectEvents(matchId, 7);
+});
+
 test('another device takes over with every ball', async ({ page, browser }) => {
   test.slow();
   const { matchId, url } = await openMatch(page);

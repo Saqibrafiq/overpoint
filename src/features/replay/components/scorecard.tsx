@@ -9,7 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import type { Position, Replay } from '../domain/replay';
 import { battingRows, bowlingRows, extrasIn, oversText } from '../domain/scorecard';
 import { useViewedInnings } from '../hooks/use-viewed-innings';
-import { useCricketText, useInningsName } from './cricket-text';
+import { useCricketText } from '@/shared/ui/cricket/use-cricket-text';
+import { useInningsName } from './innings-name';
 import { InningsSwitch } from './innings-switch';
 import { ScoreTable } from './score-table';
 

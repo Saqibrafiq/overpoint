@@ -1205,7 +1205,8 @@ Options considered:
    - `delivery_undone` can take back any scoring event, not only a ball.
    - One `delivery_corrected` can change several balls at once, because some mistakes (the wrong batter given out) only make sense when the balls after them change too.
    - A correction that later balls contradict is refused, and the error names the ball. Bowler limits apply to new balls only, so the scorecard can show what really happened.
-   - Batters are part of each recorded ball. Correcting the runs of an old ball does not swap the batters of later ones.
+   - The scoring screen uses this to change what went wrong because of the corrected ball: the batters of the rest of the over, up to the next wicket, and the bowler of the whole over. If someone else stayed in, later balls get that name. The scorer sees every change before saving.
+   - Batters are part of each recorded ball. In the domain, correcting the runs of an old ball does not swap the batters of later ones.
    - When the scorer swaps the ends by hand, no event is needed: the next ball says who faced. Until then the device remembers the swap.
 6. **Events hold player ids, never names.** Names are looked up when they are shown, so consent (FR-CL-04) applies to past events as well.
 7. **Schemas live beside the domain.** The domain may not import packages (ADR-0003), so it defines the event types and `src/shared/match-events` holds the versioned Zod schemas. The compiler checks that both agree.

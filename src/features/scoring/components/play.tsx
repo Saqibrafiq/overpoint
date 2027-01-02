@@ -2,7 +2,7 @@
 
 import { ChevronLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import type { MatchState } from '@/domain/events/state';
 import { Link } from '@/shared/i18n/navigation';
 import { useOnline } from '@/shared/lib/use-online';
@@ -16,7 +16,7 @@ import { useMatch, useNames } from './match-context';
 import { ScoringPad } from './scoring-pad';
 import { Scoreboard } from './scoreboard';
 import { ScreenFrame } from './screen-frame';
-import { SyncChip, SyncNotice } from './sync-status';
+import { SyncNotice } from './sync-status';
 import { UndoButton } from './undo-button';
 import { WicketScreen } from './wicket-screen';
 
@@ -52,10 +52,11 @@ interface PlayProps {
   scoring: Scoring;
   match: MatchState;
   bowler: string;
+  aside: ReactNode;
 }
 
 /** While balls are bowled: the score and the pad, with a sheet or a screen for the rest. */
-export function Play({ scoring, match, bowler }: PlayProps) {
+export function Play({ scoring, match, bowler, aside }: PlayProps) {
   const names = useNames();
   const { competition } = useMatch();
   const [open, setOpen] = useState<'extras' | 'wicket' | null>(null);
@@ -79,14 +80,22 @@ export function Play({ scoring, match, bowler }: PlayProps) {
       title={names.title}
       subtitle={competition ?? undefined}
       back={<BackLink />}
-      aside={<SyncChip sync={scoring.sync} />}
+      aside={aside}
       notice={<Notices scoring={scoring} />}
     >
       <Scoreboard innings={innings} crease={crease} />
       <ScoringPad
         onRuns={(runs) => {
-          const delivery = createBall(crease, { kind: 'normal', runs }, match.rules);
-          save({ type: 'delivery_recorded', payload: { delivery } });
+          void scoring.record((now) => {
+            const state = now.match?.innings.at(-1)?.state;
+            // A faster tap just ended the over or the innings: this ball needs a bowler first.
+            if (!state || state.end || state.completedOvers !== innings.state.completedOvers) {
+              return [];
+            }
+            const facing = creaseOf(state, bowler, now.isSwapped);
+            const delivery = createBall(facing, { kind: 'normal', runs }, match.rules);
+            return [{ type: 'delivery_recorded', payload: { delivery } }];
+          });
         }}
         onExtras={() => {
           setOpen('extras');

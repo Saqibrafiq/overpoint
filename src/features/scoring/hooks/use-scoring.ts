@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import type { MatchEvent } from '@/domain/events/events';
 import type { MatchState } from '@/domain/events/state';
 import { AppError, toAppError } from '@/shared/lib/errors';
@@ -52,6 +52,36 @@ function applyAll(match: MatchState | null, drafts: readonly EventDraft[]) {
   }, match);
 }
 
+const keepEnds: ReadonlySet<EventDraft['type']> = new Set([
+  'batter_retired',
+  'player_replaced',
+  'penalty_runs',
+  'overs_reduced',
+  'delivery_corrected',
+]);
+
+const strikerOf = (match: MatchState | null) => match?.innings.at(-1)?.state.ends.striker;
+
+/** Whether ends that were swapped by hand stay swapped after these events. */
+function keepsSwap(drafts: readonly EventDraft[], was: MatchState | null, is: MatchState | null) {
+  return drafts.every(
+    ({ type }) =>
+      keepEnds.has(type) && (type !== 'delivery_corrected' || strikerOf(was) === strikerOf(is)),
+  );
+}
+
+interface Now {
+  match: MatchState | null;
+  isSwapped: boolean;
+}
+
+interface Entry {
+  /** A function gets the match as it is when its turn comes, after the taps before it. */
+  drafts: readonly EventDraft[] | ((now: Now) => readonly EventDraft[]);
+  /** The batters changed ends after it. */
+  isSwapped: boolean;
+}
+
 /** A short buzz, where the device can do that. */
 function vibrate() {
   if ('vibrate' in navigator) navigator.vibrate(10);
@@ -65,8 +95,9 @@ export function useScoring(matchId: string, parts = browserParts) {
   const [swappedAfter, setSwappedAfter] = useState<string | null>(null);
   const [visit, setVisit] = useState(0);
   const runner = useRef<ReturnType<typeof startSync>>(undefined);
-  // Set until the screen shows what the last tap did, so a second tap can't use old names.
+  // Set until the screen shows what the last tap did. Faster taps wait, so none is lost.
   const isBusy = useRef(false);
+  const waiting = useRef<Entry[]>([]);
 
   const reopen = useCallback(() => {
     setVisit((count) => count + 1);
@@ -104,11 +135,9 @@ export function useScoring(matchId: string, parts = browserParts) {
     };
   }, [matchId, parts, visit, reopen]);
 
-  useEffect(() => {
-    isBusy.current = false;
-  }, [state]);
-
   const match = state.phase === 'ready' ? state.match : null;
+  const last = lastPlay(match);
+  const isSwapped = swappedAfter !== null && swappedAfter === last?.id;
 
   async function save(drafts: readonly EventDraft[]) {
     const next = applyAll(match, drafts);
@@ -122,27 +151,51 @@ export function useScoring(matchId: string, parts = browserParts) {
     setSwappedAfter(eventId);
   }
 
-  /** Saves events on the device and then shows them. Swapped: the batters changed ends since. */
-  async function record(drafts: readonly EventDraft[], { isSwapped = false } = {}) {
-    if (isBusy.current) return;
-    isBusy.current = true;
+  /** Saves events on the device and then shows them. */
+  async function saveAndShow(drafts: readonly EventDraft[], swaps: boolean) {
     try {
       const next = await save(drafts);
-      if (isSwapped) swapAfter(lastPlay(next)?.id ?? null);
+      const staysSwapped = isSwapped && keepsSwap(drafts, match, next);
+      if (swaps || staysSwapped) swapAfter(lastPlay(next)?.id ?? null);
       setFailure(null);
       setState({ phase: 'ready', match: next });
       vibrate();
       runner.current?.request();
     } catch (thrown) {
       isBusy.current = false;
+      // What came after it may not fit any more. The scorer sees the error and looks.
+      waiting.current = [];
       const error = toAppError(thrown);
       reportError(error, { feature: 'scoring', matchId });
       setFailure(error.messageKey);
     }
   }
 
-  const last = lastPlay(match);
-  const isSwapped = swappedAfter !== null && swappedAfter === last?.id;
+  /** Null if there is nothing to do any more. */
+  function start({ drafts, isSwapped: swaps }: Entry) {
+    const events = typeof drafts === 'function' ? drafts({ match, isSwapped }) : drafts;
+    if (events.length === 0) return null;
+    isBusy.current = true;
+    return saveAndShow(events, swaps);
+  }
+
+  async function record(drafts: Entry['drafts'], { isSwapped: swaps = false } = {}) {
+    const entry = { drafts, isSwapped: swaps };
+    if (isBusy.current) waiting.current.push(entry);
+    else await start(entry);
+  }
+
+  const goOn = useEffectEvent(() => {
+    isBusy.current = false;
+    let started: Promise<void> | null = null;
+    while (!started && waiting.current.length > 0) {
+      const entry = waiting.current.shift();
+      started = entry ? start(entry) : null;
+    }
+  });
+  useEffect(() => {
+    goOn();
+  }, [state]);
 
   return {
     state,
@@ -151,9 +204,11 @@ export function useScoring(matchId: string, parts = browserParts) {
     isSwapped,
     lastPlay: last,
     record,
-    undo: async () => {
-      if (last) await record([{ type: 'delivery_undone', payload: { eventId: last.id } }]);
-    },
+    undo: () =>
+      record((now) => {
+        const play = lastPlay(now.match);
+        return play ? [{ type: 'delivery_undone', payload: { eventId: play.id } }] : [];
+      }),
     swapEnds: () => {
       swapAfter(isSwapped ? null : (last?.id ?? null));
     },

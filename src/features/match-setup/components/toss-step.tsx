@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { Toss } from '@/domain/events/events';
 import { Link, useRouter } from '@/shared/i18n/navigation';
-import { copyText } from '@/shared/lib/copy-text';
+import { shareLink } from '@/shared/lib/share-link';
 import { useSave } from '@/shared/lib/use-save';
 import { Button } from '@/shared/ui/button';
 import { ChoiceTile } from '@/shared/ui/choice-card';
@@ -21,10 +21,9 @@ function SendLink({ title }: { title: string }) {
   async function send() {
     const { origin, pathname } = window.location;
     const url = `${origin}${pathname}/score`;
-    // Phones offer their own way to send something. Closing it isn't an error.
-    if ('share' in navigator) return navigator.share({ title, url }).catch(() => undefined);
-    if (await copyText(url)) notify.success(t('copied'));
-    else notify.error(t('failed'));
+    const result = await shareLink({ title, url });
+    if (result === 'copied') notify.success(t('copied'));
+    if (result === 'failed') notify.error(t('failed'));
   }
 
   return (

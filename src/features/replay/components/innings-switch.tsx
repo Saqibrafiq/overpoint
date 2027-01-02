@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { teamCode } from '@/shared/lib/team-code';
 import { Segmented } from '@/shared/ui/segmented';
 import type { useViewedInnings } from '../hooks/use-viewed-innings';
-import { useInningsName } from './cricket-text';
+import { useInningsName } from './innings-name';
 
 type InningsSwitchProps = ReturnType<typeof useViewedInnings>;
 

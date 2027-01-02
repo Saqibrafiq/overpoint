@@ -10,7 +10,7 @@ import { OverStrip } from '@/shared/ui/cricket/over-strip';
 import { type OverSummary, oversUpTo } from '../domain/overs';
 import type { Position, Replay } from '../domain/replay';
 import { useViewedInnings } from '../hooks/use-viewed-innings';
-import { useCricketText } from './cricket-text';
+import { useCricketText } from '@/shared/ui/cricket/use-cricket-text';
 import { InningsSwitch } from './innings-switch';
 
 interface BallByBallProps {

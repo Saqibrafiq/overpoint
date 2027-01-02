@@ -73,12 +73,13 @@ export function updateOver(
   delivery: Delivery,
   rules: DeliveryRules,
 ): CurrentOver {
+  // Before the first ball nobody has bowled, so a corrected bowler leaves no trace of the other.
+  const hasBegun = over.legalBalls > 0 || over.conceded > 0;
+  const bowlers = hasBegun ? over.bowlers : [];
   return {
     legalBalls: over.legalBalls + (countsInOver(delivery, rules) ? 1 : 0),
     conceded: over.conceded + runsConceded(delivery),
-    bowlers: over.bowlers.includes(delivery.bowler)
-      ? over.bowlers
-      : [...over.bowlers, delivery.bowler],
+    bowlers: bowlers.includes(delivery.bowler) ? bowlers : [...bowlers, delivery.bowler],
   };
 }
 
